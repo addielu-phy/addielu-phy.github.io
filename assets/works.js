@@ -23,6 +23,22 @@ const CATS = ['自學評量', '錯題詳解', '探究與實作', '課程工具',
 
 const WORKS = [
 {
+  "id": "earth-science-ch5-ch6-gpt",
+  "title": "國三地科第 5、6 章｜圖解複習（GPT 版）",
+  "desc": "地球的環境、板塊運動與岩層紀錄：8 張圖解、18 題自編檢核與 3 題會考導讀，提供詳解、錯題重練與列印。",
+  "url": "https://addielu-phy.github.io/earth-science-ch5-ch6-gpt/",
+  "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/earth-science-ch5-ch6-gpt",
+  "cat": "自學評量",
+  "tags": [
+    "國中地科",
+    "段考複習",
+    "錯題練習",
+    "GPT 版"
+  ],
+  "date": "2026-11",
+  "featured": true
+},
+{
   "id": "claude-sims",
   "title": "Claude 版互動物理模擬總庫",
   "desc": "高中與國中物理的 Claude 版互動教材目錄。滑輪九題、電場五例、木箱傾倒、槓桿、地科圖解與高雄段考古題索引都從這裡進去。",
