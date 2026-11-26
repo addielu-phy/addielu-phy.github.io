@@ -5,8 +5,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>繩子斷掉之後｜斜面連結體模擬（GPT 版）</title>
 <style>
-:root{color-scheme:dark;--bg:#0d1420;--panel:#151f2e;--line:#2b3a51;--text:#edf4fb;--muted:#b1bdd0;--mint:#6df5c7;--gold:#ffd080;--blue:#92beff;--red:#ff9d99}
+:root{color-scheme:dark;--bg:#0d1420;--panel:#151f2e;--line:#2b3a51;--text:#edf4fb;--muted:#b1bdd0;--mint:#6df5c7;--gold:#ffd080;--blue:#92beff;--red:#ff9d99;--violet:#dcadff}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#20324b,transparent 55%),var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:34px 24px 60px}header{margin-bottom:24px}.eyebrow{color:var(--mint);font-weight:700;letter-spacing:.1em}h1{font-size:clamp(2rem,5vw,3.45rem);letter-spacing:-.045em;line-height:1.12;margin:8px 0 12px}p{margin:0 0 12px}.muted,small{color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,2.55fr) minmax(245px,1fr);gap:16px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}.stage-head,.controls,.settings,.data,details{padding:16px 19px}.stage-head,.row,.timeline-label,.stats{display:flex;align-items:center;justify-content:space-between;gap:12px}.stage-head strong{color:var(--mint)}.stage-head output,.mono{font-variant-numeric:tabular-nums}canvas{width:100%;height:clamp(245px,41vw,390px);display:block;background:#101a29}.controls{border-top:1px solid var(--line)}.buttons{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:15px}button,select{font:inherit;border:1px solid #536882;border-radius:9px;padding:8px 12px;background:#213149;color:var(--text)}button{cursor:pointer}button:hover:not(:disabled){border-color:white}button:disabled{opacity:.5;cursor:default}.primary{background:var(--mint);color:#10271f;font-weight:800;border-color:var(--mint)}:focus-visible{outline:2px solid var(--gold);outline-offset:3px}input[type=range]{width:100%;accent-color:var(--mint);margin:7px 0;cursor:pointer}h2{font-size:1.13rem;margin:0 0 12px}.settings .field{margin:11px 0}.row output{color:var(--mint);white-space:nowrap}.settings .row:last-child{margin-top:12px}.data,details{margin-top:16px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}.stat{border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}.stat strong{display:block;font-size:1.08rem}.stat span{display:block;font-variant-numeric:tabular-nums}.mass3{color:var(--gold)}.mass2{color:var(--blue)}.mass1{color:var(--mint)}.readout{display:flex;gap:8px 20px;flex-wrap:wrap;margin-top:12px}summary{cursor:pointer;font-weight:750}li{margin:7px 0}#phaseNote{margin:8px 0 0;min-height:3.1em}.choices{padding-left:24px}@media(max-width:730px){main{padding:22px 12px 36px}.layout{grid-template-columns:1fr}.stage-head,.controls,.settings,.data,details{padding:13px}.stats{gap:6px}.stat{padding:8px 6px;font-size:.86rem}}
+.stage-head,.stage-status{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.force-toggle{display:inline-flex;align-items:center;gap:7px;min-height:28px;white-space:nowrap;cursor:pointer}
+.force-toggle input{width:17px;height:17px;margin:0;accent-color:var(--mint)}
+#scene{height:clamp(270px,41vw,390px)}
+.force-readout{padding:14px 19px 18px;border-top:1px solid var(--line)}
+.force-readout h2{margin-bottom:4px}
+.force-readout p{margin-bottom:10px;font-size:.875rem}
+.force-table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums;font-size:.94rem}
+.force-table th,.force-table td{padding:5px 8px;text-align:center;border-bottom:1px solid var(--line)}
+.force-table th:first-child{width:35%;text-align:left;padding-left:0}
+.force-table tfoot th,.force-table tfoot td{font-weight:700;border-bottom:0}
+.force-symbol{display:inline-block;width:1.3em;color:var(--force-color);font-weight:800}
+[data-force="weight"]{--force-color:var(--red)}
+[data-force="normal"]{--force-color:var(--blue)}
+[data-force="tension"]{--force-color:var(--gold)}
+[data-force="spring"]{--force-color:var(--violet)}
+[data-force="pull"]{--force-color:var(--mint)}
+@media(max-width:730px){.force-readout{padding:13px}.force-table th,.force-table td{padding:5px 4px}}
 </style>
 </head>
 <body>
@@ -14,11 +32,14 @@
 <header>
 <div class="eyebrow">高中物理 · 牛頓運動定律 · GPT 版</div>
 <h1>繩子斷掉之後</h1>
-<p class="muted">定力 F 沿光滑斜面拉動三個木塊。切斷 3m 與 2m 之間的細繩，觀察木塊的速度和加速度如何改變。</p>
+<p class="muted">定力 F 沿光滑斜面拉動三個木塊。切斷 3m 與 2m 之間的細繩，觀察木塊的受力、速度與加速度如何改變。</p>
 </header>
 <div class="layout">
 <section class="panel" aria-label="斜面動畫">
-<div class="stage-head"><strong id="phase">斷繩前</strong><output id="time" aria-label="相對斷繩時間"></output></div>
+<div class="stage-head">
+<div class="stage-status"><strong id="phase">斷繩前</strong><output id="time" aria-label="相對斷繩時間"></output></div>
+<label class="force-toggle"><input id="showForces" type="checkbox" checked>顯示受力箭頭</label>
+</div>
 <canvas id="scene" role="img" aria-label="斜面由左下往右上，3m 與 2m 以細繩相連，2m 與 m 以彈簧相連，沿斜面向上拉 m"></canvas>
 <div class="controls">
 <div class="buttons">
@@ -31,6 +52,21 @@
 <input id="scrub" type="range" step="any">
 <p class="muted" id="phaseNote"></p>
 </div>
+<section class="force-readout" aria-labelledby="force-title">
+<h2 id="force-title">各木塊受力（N）</h2>
+<p class="muted" id="force-note">箭頭標示受力大小，長度與力成正比。沿斜面向上的合力為正。</p>
+<table class="force-table" aria-labelledby="force-title" aria-describedby="force-note">
+<thead><tr><th scope="col">作用力</th><th scope="col" class="mass3">3m</th><th scope="col" class="mass2">2m</th><th scope="col" class="mass1">m</th></tr></thead>
+<tbody>
+<tr data-force="weight"><th scope="row"><span class="force-symbol">W</span> 重力</th><td></td><td></td><td></td></tr>
+<tr data-force="normal"><th scope="row"><span class="force-symbol">N</span> 支持力</th><td></td><td></td><td></td></tr>
+<tr data-force="tension"><th scope="row"><span class="force-symbol">T</span> 繩張力</th><td></td><td></td><td></td></tr>
+<tr data-force="spring"><th scope="row"><span class="force-symbol">S</span> 彈簧力</th><td></td><td></td><td></td></tr>
+<tr data-force="pull"><th scope="row"><span class="force-symbol">F</span> 外加拉力</th><td></td><td></td><td></td></tr>
+</tbody>
+<tfoot><tr id="netForce"><th scope="row">沿面合力</th><td></td><td></td><td></td></tr></tfoot>
+</table>
+</section>
 </section>
 <aside class="panel settings">
 <h2>調整實驗</h2>
@@ -61,7 +97,7 @@
 <li><b>正確。</b> 斷繩瞬間，彈簧長度連續，m 所受的彈簧力仍是 5F/6，所以 m 的合力與加速度都維持原值。2m 與 3m 的沿面加速度立即改變。</li>
 <li><b>正確。</b> 3m 帶著速度 v 繼續上滑，沿面加速度為 −g sin θ。令末速為零，得到沿斜面滑行距離 v²/(2g sin θ)。</li>
 </ol>
-<p class="muted">斷繩後，彈簧以 F/(3k) 為新的平衡伸長量，角頻率為 √[3k/(2m)]。動畫的相對位移用解析解計算，斜面視野隨木塊移動，木塊大小為示意。伸長量為負時，彈簧受壓。</p>
+<p class="muted">斷繩後，m 與 2m 的加速度相同時，F − kΔℓ = kΔℓ/2。彈簧以 2F/(3k) 為新的平衡伸長量，在 F/(2k) 和 5F/(6k) 之間振盪，角頻率為 √[3k/(2m)]。斜面視野隨木塊移動，木塊大小為示意。</p>
 </details>
 </main>
 <script>
@@ -69,9 +105,20 @@
 const $ = id => document.getElementById(id);
 const g = 9.81;
 const m = 1;
+const masses = [3*m, 2*m, m];
+const massLabels = ['3m', '2m', 'm'];
 const ids = ['angle','speed','force','spring'];
 const canvas = $('scene');
 const ctx = canvas.getContext('2d');
+const showForces = $('showForces');
+const forceRows = Object.fromEntries(Array.from(document.querySelectorAll('[data-force]'), row => [
+  row.dataset.force,
+  {color: getComputedStyle(row).getPropertyValue('--force-color').trim(), cells: row.cells}
+]));
+const netCells = $('netForce').cells;
+const forceLabelOffsets = [13, 26, -13, 39, -26, 52, -39, -52, 65, -65].flatMap(dy =>
+  [0, -12, 12, -24, 24, -36, 36, -48, 48, -60, 60].map(dx => ({dx, dy, cost:Math.hypot(dx,dy) + (dy < 0 ? 12 : 0)}))
+).sort((a,b) => a.cost - b.cost);
 let p, t, playing = false, last = null;
 
 function parameters() {
@@ -85,7 +132,7 @@ function parameters() {
     start: -Math.min(.65, v / (2 * a)),
     end: peak + Math.min(.55, peak),
     stretch: 5 * F / (6 * k),
-    equilibrium: F / (3 * k),
+    equilibrium: 2 * F / (3 * k),
     omega: Math.sqrt(3 * k / (2 * m))
   };
 }
@@ -124,12 +171,108 @@ function line(points, color, width = 2) {
   ctx.stroke();
 }
 
-function arrow(x, y, length, color) {
-  line([[x,y],[x+length,y],[x+length-7,y-5]],color,2);
-  line([[x+length,y],[x+length-7,y+5]],color,2);
+function forcesOnBlocks(state, model) {
+  const spring = model.k * state.stretch;
+  const normalG = g * Math.cos(model.theta);
+  return masses.map((mass, i) => ({
+    weight: [-mass * model.slopeG, mass * normalG],
+    normal: [0, -mass * normalG],
+    tension: i === 2 ? null : [(i === 0 ? 1 : -1) * state.tension, 0],
+    spring: i === 0 ? null : [(i === 1 ? 1 : -1) * spring, 0],
+    pull: i === 2 ? [model.F, 0] : null
+  }));
 }
 
-function draw(s) {
+function forceArrow(x, y, vector, scale, color) {
+  const magnitude = Math.hypot(...vector);
+  if (magnitude < .005) return null;
+  const [fx, fy] = vector;
+  const dx = fx / magnitude;
+  const dy = fy / magnitude;
+  const tipX = x + fx * scale;
+  const tipY = y + fy * scale;
+  const head = Math.min(8, magnitude * scale * .42);
+  const baseX = tipX - head * dx;
+  const baseY = tipY - head * dy;
+  const wing = head * .58;
+  line([[x,y],[baseX,baseY]],color,2.4);
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(tipX, tipY);
+  ctx.lineTo(baseX - dy*wing, baseY + dx*wing);
+  ctx.lineTo(baseX + dy*wing, baseY - dx*wing);
+  ctx.closePath();
+  ctx.fill();
+  return {x:tipX, y:tipY, magnitude, color};
+}
+
+function drawForces(vectors, center, size, scale, theta, i) {
+  // Offset along-slope arrows from the connectors so both forces on a pair stay visible.
+  const tangentLevels = { tension: i === 0 ? .3 : .72, spring: i === 1 ? .75 : .32, pull: .65 };
+  const labels = [];
+  for (const [kind, vector] of Object.entries(vectors)) {
+    if (!vector) continue;
+    let x = center;
+    let y = -size;
+    if (kind === 'weight') {
+      x -= size * Math.tan(theta) / 2;
+      y = 0;
+    } else if (kind !== 'normal') {
+      x += Math.sign(vector[0]) * size / 2;
+      y = -size * tangentLevels[kind];
+    }
+    const tip = forceArrow(x, y, vector, scale, forceRows[kind].color);
+    if (tip) labels.push({...tip, kind, side: y > -size/2 ? 1 : -1});
+  }
+  return labels;
+}
+
+function drawForceLabels(labels, centers, size, project, width, height, angle) {
+  const half = size / 2;
+  const extent = half * (Math.cos(angle) + Math.sin(angle));
+  const occupied = centers.map(center => {
+    const [x,y] = project(center,-half);
+    return {left:x-extent, right:x+extent, top:y-extent, bottom:y+extent};
+  });
+  const tips = labels.map(label => project(label.x,label.y));
+  for (const [x,y] of tips) {
+    occupied.push({left:x-3, right:x+3, top:y-3, bottom:y+3});
+  }
+  ctx.font = width < 350 ? '600 12px system-ui' : '600 13px system-ui';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.lineWidth = 3;
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#101a29';
+  labels.forEach((label,i) => {
+    const text = label.magnitude.toFixed(1) + ' N';
+    const halfWidth = ctx.measureText(text).width/2 + 3;
+    const [tipX,tipY] = tips[i];
+    for (const {dx,dy} of forceLabelOffsets) {
+      const x = Math.max(halfWidth, Math.min(width-halfWidth, tipX+dx));
+      const y = Math.max(8, Math.min(height-8, tipY+dy*label.side));
+      const box = {left:x-halfWidth, right:x+halfWidth, top:y-8, bottom:y+8};
+      if (occupied.some(other => box.left < other.right && box.right > other.left &&
+          box.top < other.bottom && box.bottom > other.top)) continue;
+      if (Math.hypot(x-tipX,y-tipY) > 25) {
+        const edgeX = Math.max(box.left, Math.min(box.right,tipX));
+        const edgeY = Math.max(box.top, Math.min(box.bottom,tipY));
+        ctx.save();
+        ctx.globalAlpha = .55;
+        line([[tipX,tipY],[edgeX,edgeY]],label.color,1);
+        ctx.restore();
+      }
+      ctx.strokeText(text,x,y);
+      ctx.fillStyle = label.color;
+      ctx.fillText(text,x,y);
+      occupied.push(box);
+      break;
+    }
+  });
+  ctx.lineJoin = 'miter';
+}
+
+function draw(s, vectors) {
   const {width:w,height:h} = canvas.getBoundingClientRect();
   if (w === 0 || h === 0) return;
   const dpr = window.devicePixelRatio || 1;
@@ -139,30 +282,43 @@ function draw(s) {
   }
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.clearRect(0,0,w,h);
-  const block = .72;
-  const x = [s.x[0], 2.28+s.x[1], 4.18+p.stretch+s.x[2]];
-  const span = x[2]-x[0];
   const sin = Math.sin(p.theta), cos = Math.cos(p.theta);
-  const scale = Math.min(63,(w-14)/((span+2.8)*cos+1.1*sin),(h-27)/((span+2.8)*sin+1.05*cos));
-  const center = (x[0]+x[2])/2+.38;
-  const y = h*.56;
-  ctx.translate(w*.5,y);
+  const size = Math.min(44, Math.max(24, w * .085));
+  const forceScale = Math.min(1.5, w / 360);
+  const weightReach = masses[0] * g * forceScale;
+  const pullReach = size/2 + p.F * forceScale;
+  // Keep the symbols and arrow scale legible while the camera fits their displacements.
+  const nominalGap = Math.max(2*size, 72*forceScale);
+  const leftPad = 12 + Math.max(size/2*cos + size*sin, (size+weightReach)*sin);
+  const rightPad = 12 + pullReach*cos;
+  const topPad = 20 + Math.max((size+weightReach)*cos, size*cos + pullReach*sin);
+  const bottomPad = 20 + size/2 + weightReach;
+  const shifts = [0, s.x[1]-s.x[0], s.x[2]-s.x[0]+p.stretch];
+  const span = shifts[2];
+  const sceneRoom = Math.min((w-leftPad-rightPad)/cos, (h-topPad-bottomPad)/sin);
+  const scale = Math.max(1, Math.min(63, (sceneRoom-2*nominalGap)/span));
+  const x = shifts.map((shift, i) => i*nominalGap + shift*scale);
+  const width = x[2]*cos + leftPad + rightPad;
+  const height = x[2]*sin + topPad + bottomPad;
+  const originX = (w-width)/2 + leftPad;
+  const originY = (h-height)/2 + topPad + x[2]*sin;
+  ctx.save();
+  ctx.translate(originX, originY);
   ctx.rotate(-p.theta);
-  const at = meters => (meters-center)*scale;
   const left = -Math.hypot(w,h), right = -left;
   ctx.fillStyle='#23354b';
   ctx.fillRect(left,0,right-left,h*2);
   line([[left,0],[right,0]],'#8da6c4',2);
-  const tickMin = Math.floor(center-w/scale);
-  const tickMax = Math.ceil(center+w/scale);
+  const tickMin = Math.floor(s.x[0] - w / scale);
+  const tickMax = Math.ceil(s.x[0] + Math.hypot(w,h) / scale);
   for(let tick=tickMin;tick<=tickMax;tick++) {
-    line([[at(tick),0],[at(tick),8]],'#647e9a',1);
+    const tickX = (tick-s.x[0])*scale;
+    line([[tickX,0],[tickX,8]],'#647e9a',1);
   }
-  const size = block*scale;
-  const springStart = at(x[1]) + size/2;
-  const springEnd = at(x[2]) - size/2;
+  const springStart = x[1] + size/2;
+  const springEnd = x[2] - size/2;
   const linkY = -size/2;
-  const ropeStart = at(x[0])+size/2, ropeEnd = at(x[1])-size/2;
+  const ropeStart = x[0]+size/2, ropeEnd = x[1]-size/2;
   if (t<0) {
     line([[ropeStart,linkY],[ropeEnd,linkY]],'#ffda9d');
   } else {
@@ -182,24 +338,23 @@ function draw(s) {
   coil.push([springEnd,linkY]);
   line(coil,'#d8e9ff',2);
   const colors = ['#ffd080','#92beff','#6df5c7'];
-  const labels = ['3m','2m','m'];
-  x.forEach((pos,i) => {
-    const px=at(pos);
+  x.forEach((px,i) => {
     ctx.fillStyle=colors[i];
     ctx.fillRect(px-size/2,-size,size,size);
     ctx.fillStyle='#102032';
     ctx.font='bold '+Math.max(11,Math.min(18,size*.43))+'px system-ui';
     ctx.textAlign='center';
     ctx.textBaseline='middle';
-    ctx.fillText(labels[i],px,-size*.5,size*.9);
+    ctx.fillText(massLabels[i],px,-size*.5,size*.9);
   });
-  const forceStart=at(x[2])+size/2;
-  const forceLength=Math.max(19,scale*.62);
-  arrow(forceStart,linkY,forceLength,'#6df5c7');
-  ctx.textAlign='center';
-  ctx.fillStyle='#6df5c7';
-  ctx.font='bold 15px system-ui';
-  ctx.fillText('F',forceStart+forceLength*.55,linkY-12);
+  const labels = showForces.checked ? x.flatMap((px,i) => drawForces(vectors[i],px,size,forceScale,p.theta,i)) : [];
+  ctx.restore();
+  if (labels.length) {
+    // The applied force is closest to the right edge and has fewer label positions.
+    labels.sort((a,b) => Number(b.kind === 'pull') - Number(a.kind === 'pull'));
+    const project = (px,py) => [originX+px*cos+py*sin, originY-px*sin+py*cos];
+    drawForceLabels(labels,x,size,project,w,h,p.theta);
+  }
 }
 
 function number(value) {
@@ -208,7 +363,14 @@ function number(value) {
 
 function render() {
   const s=state(t,p);
-  draw(s);
+  const vectors = forcesOnBlocks(s,p);
+  draw(s,vectors);
+  vectors.forEach((forces,i) => {
+    for (const [kind, vector] of Object.entries(forces)) {
+      forceRows[kind].cells[i+1].textContent = vector ? number(Math.hypot(...vector)) : '—';
+    }
+    netCells[i+1].textContent = number(masses[i]*s.a[i]);
+  });
   $('scrub').value=t;
   $('time').textContent=number(t)+' s';
   const peak=Math.abs(t-p.peak)<.00001;
@@ -265,6 +427,7 @@ $('cut').addEventListener('click',()=>seek(0));
 $('peak').addEventListener('click',()=>seek(p.peak));
 $('reset').addEventListener('click',()=>seek(p.start));
 $('scrub').addEventListener('input',event=>seek(Number(event.target.value)));
+showForces.addEventListener('change',render);
 ids.forEach(id=>$(id).addEventListener('input',reset));
 new ResizeObserver(render).observe(canvas);
 reset();
