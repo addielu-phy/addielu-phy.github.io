@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>繩子斷掉之後｜斜面連結體模擬（GPT 版）</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1420;--panel:#151f2e;--line:#2b3a51;--text:#edf4fb;--muted:#b1bdd0;--mint:#6df5c7;--gold:#ffd080;--blue:#92beff;--red:#ff9d99}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#20324b,transparent 55%),var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:34px 24px 60px}header{margin-bottom:24px}.eyebrow{color:var(--mint);font-weight:700;letter-spacing:.1em}h1{font-size:clamp(2rem,5vw,3.45rem);letter-spacing:-.045em;line-height:1.12;margin:8px 0 12px}p{margin:0 0 12px}.muted,small{color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,2.55fr) minmax(245px,1fr);gap:16px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}.stage-head,.controls,.settings,.data,details{padding:16px 19px}.stage-head,.row,.timeline-label,.stats{display:flex;align-items:center;justify-content:space-between;gap:12px}.stage-head strong{color:var(--mint)}.stage-head output,.mono{font-variant-numeric:tabular-nums}canvas{width:100%;height:clamp(245px,41vw,390px);display:block;background:#101a29}.controls{border-top:1px solid var(--line)}.buttons{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:15px}button,select{font:inherit;border:1px solid #536882;border-radius:9px;padding:8px 12px;background:#213149;color:var(--text)}button{cursor:pointer}button:hover:not(:disabled){border-color:white}button:disabled{opacity:.5;cursor:default}.primary{background:var(--mint);color:#10271f;font-weight:800;border-color:var(--mint)}:focus-visible{outline:2px solid var(--gold);outline-offset:3px}input[type=range]{width:100%;accent-color:var(--mint);margin:7px 0;cursor:pointer}h2{font-size:1.13rem;margin:0 0 12px}.settings .field{margin:11px 0}.row output{color:var(--mint);white-space:nowrap}.settings .row:last-child{margin-top:12px}.data,details{margin-top:16px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}.stat{border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}.stat strong{display:block;font-size:1.08rem}.stat span{display:block;font-variant-numeric:tabular-nums}.mass3{color:var(--gold)}.mass2{color:var(--blue)}.mass1{color:var(--mint)}.readout{display:flex;gap:8px 20px;flex-wrap:wrap;margin-top:12px}summary{cursor:pointer;font-weight:750}li{margin:7px 0}#phaseNote{margin:8px 0 0;min-height:3.1em}.choices{padding-left:24px}@media(max-width:730px){main{padding:22px 12px 36px}.layout{grid-template-columns:1fr}.stage-head,.controls,.settings,.data,details{padding:13px}.stats{gap:6px}.stat{padding:8px 6px;font-size:.86rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">高中物理 · 牛頓運動定律 · GPT 版</div>
+<h1>繩子斷掉之後</h1>
+<p class="muted">定力 F 沿光滑斜面拉動三個木塊。切斷 3m 與 2m 之間的細繩，觀察木塊的速度和加速度如何改變。</p>
+</header>
+<div class="layout">
+<section class="panel" aria-label="斜面動畫">
+<div class="stage-head"><strong id="phase">斷繩前</strong><output id="time" aria-label="相對斷繩時間"></output></div>
+<canvas id="scene" role="img" aria-label="斜面由左下往右上，3m 與 2m 以細繩相連，2m 與 m 以彈簧相連，沿斜面向上拉 m"></canvas>
+<div class="controls">
+<div class="buttons">
+<button type="button" class="primary" id="play">播放</button>
+<button type="button" id="cut">立即斷繩</button>
+<button type="button" id="peak">跳到 3m 最高點</button>
+<button type="button" id="reset">重設時間</button>
+</div>
+<label class="timeline-label" for="scrub"><span>時間軸</span><span class="muted">0 s = 斷繩</span></label>
+<input id="scrub" type="range" step="any">
+<p class="muted" id="phaseNote"></p>
+</div>
+</section>
+<aside class="panel settings">
+<h2>調整實驗</h2>
+<div class="field"><label class="row" for="angle">斜面角度 θ <output id="angleValue"></output></label><input id="angle" type="range" min="15" max="40" value="25"></div>
+<div class="field"><label class="row" for="speed">斷繩速度 v <output id="speedValue"></output></label><input id="speed" type="range" min="1" max="4" step=".1" value="3"></div>
+<div class="field"><label class="row" for="force">拉力 F <output id="forceValue"></output></label><input id="force" type="range" min="39" max="54" value="42"></div>
+<div class="field"><label class="row" for="spring">彈簧常數 k <output id="springValue"></output></label><input id="spring" type="range" min="25" max="90" value="45"></div>
+<label class="row" for="rate">播放速度 <select id="rate"><option value="1">1×</option><option value=".5" selected>0.5×</option><option value=".25">0.25×</option></select></label>
+<p class="muted" style="margin-top:14px">m = 1 kg，g = 9.81 m/s²。改動參數會重設時間。</p>
+</aside>
+</div>
+<section class="panel data">
+<h2>沿斜面的運動量測</h2>
+<div class="muted">正值表示沿斜面向上。斷繩後，彈簧仍連接 m 與 2m。</div>
+<div id="stats" class="stats">
+<div class="stat"><strong class="mass3">3m 木塊</strong><span id="v3"></span><span id="a3"></span></div>
+<div class="stat"><strong class="mass2">2m 木塊</strong><span id="v2"></span><span id="a2"></span></div>
+<div class="stat"><strong class="mass1">m 木塊</strong><span id="v1"></span><span id="a1"></span></div>
+</div>
+<div class="readout mono"><span id="tension"></span><span id="extension"></span><span id="height"></span></div>
+</section>
+<details class="panel">
+<summary>第 23 題｜答案與推導</summary>
+<ol class="choices" type="A">
+<li><b>正確。</b> 斷繩前，三木塊的共同加速度為 F/(6m) − g sin θ。取下方 2m 與 3m 為系統，得到彈簧力 5F/6，所以伸長量為 5F/(6k)。</li>
+<li><b>錯誤。</b> 以 3m 木塊列式，T − 3mg sin θ = 3ma，得到 T = F/2。</li>
+<li><b>正確。</b> 細繩張力為 F/2。</li>
+<li><b>正確。</b> 斷繩瞬間，彈簧長度連續，m 所受的彈簧力仍是 5F/6，所以 m 的合力與加速度都維持原值。2m 與 3m 的沿面加速度立即改變。</li>
+<li><b>正確。</b> 3m 帶著速度 v 繼續上滑，沿面加速度為 −g sin θ。令末速為零，得到沿斜面滑行距離 v²/(2g sin θ)。</li>
+</ol>
+<p class="muted">斷繩後，彈簧以 F/(3k) 為新的平衡伸長量，角頻率為 √[3k/(2m)]。動畫的相對位移用解析解計算，斜面視野隨木塊移動，木塊大小為示意。伸長量為負時，彈簧受壓。</p>
+</details>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const g = 9.81;
+const m = 1;
+const ids = ['angle','speed','force','spring'];
+const canvas = $('scene');
+const ctx = canvas.getContext('2d');
+let p, t, playing = false, last = null;
+
+function parameters() {
+  const [angle, v, F, k] = ids.map(id => Number($(id).value));
+  const theta = angle * Math.PI / 180;
+  const slopeG = g * Math.sin(theta);
+  const a = F / (6 * m) - slopeG;
+  const peak = v / slopeG;
+  return {
+    theta, v, F, k, slopeG, a, peak,
+    start: -Math.min(.65, v / (2 * a)),
+    end: peak + Math.min(.55, peak),
+    stretch: 5 * F / (6 * k),
+    equilibrium: F / (3 * k),
+    omega: Math.sqrt(3 * k / (2 * m))
+  };
+}
+
+function state(time, model) {
+  const {v, F, k, slopeG, a, stretch, equilibrium, omega} = model;
+  if (time < 0) {
+    const x = v * time + .5 * a * time ** 2;
+    return {x:[x,x,x], v:Array(3).fill(v + a * time), a:Array(3).fill(a), stretch, tension:F/2};
+  }
+  const amplitude = stretch - equilibrium;
+  const phase = omega * time;
+  const spring = equilibrium + amplitude * Math.cos(phase);
+  const relativeX = spring - stretch;
+  const relativeV = -amplitude * omega * Math.sin(phase);
+  const centerA = F / (3 * m) - slopeG;
+  const centerX = v * time + .5 * centerA * time ** 2;
+  const centerV = v + centerA * time;
+  return {
+    x:[v * time - .5 * slopeG * time ** 2, centerX - relativeX/3, centerX + 2*relativeX/3],
+    v:[v - slopeG*time, centerV - relativeV/3, centerV + 2*relativeV/3],
+    a:[-slopeG, k*spring/(2*m)-slopeG, (F-k*spring)/m-slopeG],
+    stretch:spring, tension:0
+  };
+}
+
+function line(points, color, width = 2) {
+  ctx.beginPath();
+  for (let i=0; i<points.length; i++) {
+    const [x,y] = points[i];
+    if (i===0) ctx.moveTo(x,y);
+    else ctx.lineTo(x,y);
+  }
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.stroke();
+}
+
+function arrow(x, y, length, color) {
+  line([[x,y],[x+length,y],[x+length-7,y-5]],color,2);
+  line([[x+length,y],[x+length-7,y+5]],color,2);
+}
+
+function draw(s) {
+  const {width:w,height:h} = canvas.getBoundingClientRect();
+  if (w === 0 || h === 0) return;
+  const dpr = window.devicePixelRatio || 1;
+  const pixels = [Math.round(w*dpr),Math.round(h*dpr)];
+  if (canvas.width !== pixels[0] || canvas.height !== pixels[1]) {
+    [canvas.width,canvas.height] = pixels;
+  }
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,w,h);
+  const block = .72;
+  const x = [s.x[0], 2.28+s.x[1], 4.18+p.stretch+s.x[2]];
+  const span = x[2]-x[0];
+  const sin = Math.sin(p.theta), cos = Math.cos(p.theta);
+  const scale = Math.min(63,(w-14)/((span+2.8)*cos+1.1*sin),(h-27)/((span+2.8)*sin+1.05*cos));
+  const center = (x[0]+x[2])/2+.38;
+  const y = h*.56;
+  ctx.translate(w*.5,y);
+  ctx.rotate(-p.theta);
+  const at = meters => (meters-center)*scale;
+  const left = -Math.hypot(w,h), right = -left;
+  ctx.fillStyle='#23354b';
+  ctx.fillRect(left,0,right-left,h*2);
+  line([[left,0],[right,0]],'#8da6c4',2);
+  const tickMin = Math.floor(center-w/scale);
+  const tickMax = Math.ceil(center+w/scale);
+  for(let tick=tickMin;tick<=tickMax;tick++) {
+    line([[at(tick),0],[at(tick),8]],'#647e9a',1);
+  }
+  const size = block*scale;
+  const springStart = at(x[1]) + size/2;
+  const springEnd = at(x[2]) - size/2;
+  const linkY = -size/2;
+  const ropeStart = at(x[0])+size/2, ropeEnd = at(x[1])-size/2;
+  if (t<0) {
+    line([[ropeStart,linkY],[ropeEnd,linkY]],'#ffda9d');
+  } else {
+    const tail = size*.42, sag = size*.13;
+    line([[ropeStart,linkY],[ropeStart+tail,linkY+sag]],'#ffda9d');
+    line([[ropeEnd-tail,linkY+sag],[ropeEnd,linkY]],'#ffda9d');
+    if(t<.25) {
+      const cutX=(ropeStart+ropeEnd)/2;
+      line([[cutX-5,linkY+7],[cutX+5,linkY-7]],'#ff9d99',3);
+    }
+  }
+  const coil = [[springStart,linkY]];
+  const springLength = springEnd-springStart;
+  for(let j=0;j<14;j++) {
+    coil.push([springStart+springLength*(j+1)/15,linkY+(j%2?1:-1)*size*.17]);
+  }
+  coil.push([springEnd,linkY]);
+  line(coil,'#d8e9ff',2);
+  const colors = ['#ffd080','#92beff','#6df5c7'];
+  const labels = ['3m','2m','m'];
+  x.forEach((pos,i) => {
+    const px=at(pos);
+    ctx.fillStyle=colors[i];
+    ctx.fillRect(px-size/2,-size,size,size);
+    ctx.fillStyle='#102032';
+    ctx.font='bold '+Math.max(11,Math.min(18,size*.43))+'px system-ui';
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+    ctx.fillText(labels[i],px,-size*.5,size*.9);
+  });
+  const forceStart=at(x[2])+size/2;
+  const forceLength=Math.max(19,scale*.62);
+  arrow(forceStart,linkY,forceLength,'#6df5c7');
+  ctx.textAlign='center';
+  ctx.fillStyle='#6df5c7';
+  ctx.font='bold 15px system-ui';
+  ctx.fillText('F',forceStart+forceLength*.55,linkY-12);
+}
+
+function number(value) {
+  return (Math.abs(value)<.005?0:value).toFixed(2);
+}
+
+function render() {
+  const s=state(t,p);
+  draw(s);
+  $('scrub').value=t;
+  $('time').textContent=number(t)+' s';
+  const peak=Math.abs(t-p.peak)<.00001;
+  $('phase').textContent=t<0?'斷繩前':t===0?'斷繩瞬間':peak?'3m 到達最高點':'斷繩後';
+  $('phaseNote').textContent=t<0?'三木塊一起向上加速。播放經過 0 s 時，細繩會自動斷開。':
+    t===0?'三木塊速度仍相同。細繩張力歸零，彈簧伸長量維持連續。':
+    peak?'3m 速度降為零，重力沿斜面的分力仍使它向下加速。':
+    t<p.peak?'3m 仍在上滑，但速度持續減小。':'3m 已開始沿斜面下滑。';
+  ['3','2','1'].forEach((mass,i)=>{
+    $('v'+mass).textContent='v '+number(s.v[i])+' m/s';
+    $('a'+mass).textContent='a '+number(s.a[i])+' m/s²';
+  });
+  $('tension').textContent='繩張力 '+number(s.tension)+' N';
+  $('extension').textContent='彈簧伸長 '+number(s.stretch)+' m';
+  $('height').textContent='3m 自斷繩點上滑 Δs '+(t<0?'—':number(s.x[0])+' m');
+  $('cut').disabled=t>=0;
+  $('play').textContent=playing?'暫停':t>=p.end?'重播':'播放';
+}
+
+function seek(time) {
+  playing=false;
+  last=null;
+  t=time;
+  render();
+}
+
+function reset() {
+  p=parameters();
+  $('scrub').min=p.start;
+  $('scrub').max=p.end;
+  const units=['°',' m/s',' N',' N/m'];
+  ids.forEach((id,i)=>{$(id+'Value').textContent=$(id).value+units[i];});
+  seek(p.start);
+}
+
+function frame(now) {
+  if(playing) {
+    const delta=last===null?0:Math.min(.05,(now-last)/1000)*Number($('rate').value);
+    last=now;
+    t=Math.min(p.end,t+delta);
+    if(t>=p.end) { playing=false; last=null; }
+    render();
+  }
+  requestAnimationFrame(frame);
+}
+
+$('play').addEventListener('click',()=>{
+  if(t>=p.end) t=p.start;
+  playing=!playing;
+  last=null;
+  render();
+});
+$('cut').addEventListener('click',()=>seek(0));
+$('peak').addEventListener('click',()=>seek(p.peak));
+$('reset').addEventListener('click',()=>seek(p.start));
+$('scrub').addEventListener('input',event=>seek(Number(event.target.value)));
+ids.forEach(id=>$(id).addEventListener('input',reset));
+new ResizeObserver(render).observe(canvas);
+reset();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
