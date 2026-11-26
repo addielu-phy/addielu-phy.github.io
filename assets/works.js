@@ -25,7 +25,7 @@ const WORKS = [
 {
   "id": "rope-break",
   "title": "繩子斷掉之後｜斜面連結體模擬（GPT 版）",
-  "desc": "切斷光滑斜面上的細繩，比較三個木塊的速度、加速度、繩張力與彈簧伸長，並跳到 3m 木塊的最高點。",
+  "desc": "切斷光滑斜面上的細繩，觀察三個木塊的受力箭頭與牛頓數，比較斷繩前後的速度、加速度與彈簧伸長。",
   "url": "https://addielu-phy.github.io/rope-break/",
   "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/rope-break",
   "cat": "課程工具",
