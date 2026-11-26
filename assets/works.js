@@ -23,6 +23,22 @@ const CATS = ['自學評量', '錯題詳解', '探究與實作', '課程工具',
 
 const WORKS = [
 {
+  "id": "rope-break",
+  "title": "繩子斷掉之後｜斜面連結體模擬（GPT 版）",
+  "desc": "切斷光滑斜面上的細繩，比較三個木塊的速度、加速度、繩張力與彈簧伸長，並跳到 3m 木塊的最高點。",
+  "url": "https://addielu-phy.github.io/rope-break/",
+  "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/rope-break",
+  "cat": "課程工具",
+  "tags": [
+    "高中物理",
+    "牛頓運動定律",
+    "互動模擬",
+    "GPT 版"
+  ],
+  "date": "2026-11",
+  "featured": true
+},
+{
   "id": "earth-science-ch5-ch6-gpt",
   "title": "國三地科第 5、6 章｜圖解複習（GPT 版）",
   "desc": "地球的環境、板塊運動與岩層紀錄：8 張圖解、18 題自編檢核與 3 題會考導讀，提供詳解、錯題重練與列印。",
