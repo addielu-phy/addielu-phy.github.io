@@ -1,0 +1,2152 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111725">
+<meta name="description" content="高中部定必修物理題庫，支援教師選題、學生掃碼分隊與關卡答題。">
+<title>物理攻防實驗室｜高中必修物理・GPT版</title>
+<style>
+:root{--ink:#171b29;--muted:#566072;--bg:#f1f3f7;--paper:#fff;--line:#dce1ea;--accent:#ffae63;--brand:#25213c;--violet:#5d4ac7;--green:#0b705d;--red:#a52943;--nav:#111725;--radius:18px;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+[hidden]{display:none!important}
+a{color:inherit;text-underline-offset:.2em}
+button,input,select{font:inherit}
+button,a,input,select,summary{touch-action:manipulation}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.53}
+:focus-visible{outline:3px solid #8e6aef;outline-offset:3px}
+.skip{position:fixed;z-index:10;top:-4rem;left:10px;background:white;padding:6px 14px}
+.skip:focus{top:8px}
+.top{background:var(--nav);color:#fff;border-bottom:1px solid #303853}
+.top-in,footer,main{width:min(1192px, calc(100% - 56px));margin:auto}
+.top-in{height:68px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;white-space:nowrap}
+.brandmark{display:grid;place-items:center;width:34px;height:34px;background:#d9d2ff;color:#241e57;border-radius:10px;font-size:24px;line-height:1}
+.brand small{font-size:11px;color:#d8d0ff;border:1px solid #645b85;border-radius:20px;padding:0 7px;letter-spacing:.04em}
+nav{display:flex;align-items:center;gap:10px}
+nav a{text-decoration:none;color:#e4e7f5;border:1px solid transparent;border-radius:9px;padding:6px 12px;font-weight:700;font-size:14px;white-space:nowrap}
+nav a:hover,nav a[aria-current]{border-color:#555876;background:#222a41}
+main{padding:36px 0 54px;min-height:calc(100dvh - 150px)}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;padding:17px 0 27px;color:var(--muted);font-size:13px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(31px,5vw,52px);letter-spacing:-.065em;line-height:1.17}
+h2{font-size:23px;line-height:1.35;letter-spacing:-.04em}
+h3{font-size:17px;line-height:1.4}
+.lede{color:var(--muted);margin-top:9px}
+.kicker{color:#a899ec;display:block;font-size:12px;font-weight:900;letter-spacing:.15em;margin-bottom:10px}
+.kicker.dark{color:var(--violet)}
+.hero{isolation:isolate;min-height:407px;position:relative;overflow:hidden;display:flex;align-items:center;background:radial-gradient(ellipse at 78% 53%,#33204d 0,#191d3c 40%,#101726 74%);border-radius:26px;color:white;border:1px solid #303958;box-shadow:0 20px 48px #20284524}
+.hero::after{position:absolute;inset:0;content:"";pointer-events:none;z-index:-1;background:linear-gradient(90deg,#101725 0%,#111726f0 20%,#12182943 58%,transparent 75%)}
+.hero canvas{position:absolute;right:0;top:0;width:69%;height:100%;z-index:-2}
+.hero-copy{padding:42px 56px;max-width:645px}
+.hero h1{font-size:clamp(40px,6.4vw,75px);line-height:1.05;letter-spacing:-.07em}
+.hero h1 strong{display:block;color:#ffc58d;font-weight:850}
+.hero p{color:#ddd9ee;margin:17px 0 23px;max-width:440px}
+.controls{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border:1px solid transparent;border-radius:10px;text-decoration:none;font-weight:800;line-height:1.3;color:#fff;background:var(--brand);text-align:center}
+.button:hover{filter:brightness(1.08)}
+.button.primary{background:var(--accent);color:#23192e}
+.button.alt{background:#eeeaff;border-color:#ddd5ff;color:#402a92}
+.button.outline{background:#fff;border-color:var(--line);color:#30374b}
+.button.glass{color:#fff;background:#ffffff16;border-color:#ffffff4d}
+.button.small{min-height:34px;padding:5px 10px;font-size:13px}
+.button.danger{background:#fff1f3;border-color:#efc7cf;color:#98263d}
+.surface{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px;min-width:0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:19px}
+.home-card{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.home-card small{color:var(--muted);font-size:14px}
+.home-card a{font-size:14px;font-weight:850;color:var(--violet);margin-top:auto}
+.tile-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;background:#eeeaff;color:#4b36a0;font-size:22px;font-weight:800}
+.tile-icon.or{background:#fff0df;color:#873f0e}.tile-icon.te{background:#dff6f0;color:#04614f}
+.pagehead{margin:1px 0 22px}
+.pagehead .controls{margin-top:14px}
+.columns{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(275px,1fr);gap:16px;align-items:start}
+.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.stack{display:grid;gap:12px}
+.setting label{display:grid;gap:4px;font-weight:750}
+.setting select,.field{width:100%;background:#fafbfe;border:1px solid #abb4c6;border-radius:10px;padding:10px 12px;color:var(--ink);min-height:44px}
+.chapters{display:grid;gap:8px;margin-top:14px}
+details{background:#f9faff;border:1px solid var(--line);border-radius:11px}
+summary{padding:10px 12px;cursor:pointer;font-weight:750}
+summary small{color:var(--muted);font-weight:500;margin-left:8px}
+.chapter-body{padding:0 12px 12px}
+.qline{display:flex;gap:9px;align-items:flex-start;background:#fff;padding:8px 9px;border-top:1px solid #eeeef5;font-size:14px}
+.qline input{flex-shrink:0;width:17px;height:17px;margin:4px 0 0;accent-color:var(--violet)}
+.qline label{cursor:pointer;flex:1}
+.qline button{flex-shrink:0}
+.chapter-top{padding:0 0 8px}
+.question-dialog{border:1px solid var(--line);border-radius:17px;width:min(550px,calc(100% - 30px));max-height:90dvh;padding:22px;color:var(--ink)}
+.question-dialog::backdrop{background:#131a2bb5}
+.question-dialog ol{padding-left:25px}
+.question-dialog li{padding:2px 0}
+.status{margin-top:12px;padding:10px 12px;border-radius:10px;background:#f0edff;color:#3a2b7e;font-size:14px}
+.status.error{background:#ffedf2;color:#9b283b}
+.hint{font-size:13px;color:var(--muted)}
+.sticky{position:sticky;top:12px}
+.panel-title{padding-bottom:12px;border-bottom:1px solid var(--line)}
+.pill{display:inline-flex;align-items:center;border-radius:100px;padding:3px 10px;background:#eeebff;color:#483591;font-size:12px;font-weight:800;white-space:nowrap}
+.pill.green{background:#dcf6ee;color:#086450}
+.pill.orange{background:#fff0df;color:#813f0a}
+.room-code{font:800 clamp(25px,5vw,42px)/1.2 ui-monospace,monospace;letter-spacing:.12em;text-align:center;color:#261d58;padding:8px 0;word-break:break-all}
+.qr{display:grid;place-items:center;padding:8px}
+.qr canvas{max-width:100%;height:auto;image-rendering:pixelated;border:1px solid var(--line);border-radius:8px}
+.center{text-align:center}
+.center .controls{justify-content:center}
+.narrow{max-width:575px;margin:auto}
+.join-form label{font-weight:800;display:grid;gap:5px}
+.join-form .room-input{text-transform:uppercase;font-family:ui-monospace,monospace;letter-spacing:.18em}
+.room-header{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.room-header h1{font-size:clamp(27px,4.4vw,41px)}
+.room-header .kicker{margin-bottom:6px}
+.room-header .controls{justify-content:flex-end}
+.room-status{font-size:13px;color:var(--muted);min-height:1.6em;margin-top:6px}
+.room-status.warning{color:var(--red)}
+.boss{background:radial-gradient(ellipse at 100% 0,#472262,#1c2341 60%,#151b2f 100%);color:white;border-color:#303657;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;margin-bottom:12px}
+.boss h2{font-size:clamp(22px,4.2vw,31px)}
+.boss .kicker{margin-bottom:4px}
+.boss-icon{width:72px;height:72px;display:grid;place-items:center;border-radius:21px;background:#dcbdf128;box-shadow:inset 0 0 32px #eab1f730;color:#ffe5f2;font-size:46px;line-height:1}
+.boss .meter{margin:8px 0 2px;background:#ffffff27}.boss .meter span{background:linear-gradient(90deg,#f777a5,#ffd189)}
+.meter{height:9px;background:#e5e7f1;border-radius:20px;overflow:hidden}
+.meter span{height:100%;display:block;background:#6852cc;border-radius:20px;transition:width .25s ease}
+.boss .hint{color:#efe0fd}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
+.team{border:1px solid var(--line);border-left:4px solid var(--team);background:white;border-radius:11px;padding:10px}
+.team.mine{box-shadow:0 0 0 2px var(--team)}
+.team b{font-size:14px}
+.team span{font-size:13px;color:var(--muted)}
+.team .meter{margin:4px 0}.team .meter span{background:var(--team)}
+.playhead{margin-bottom:10px}
+.timer{display:inline-flex;padding:4px 11px;background:#edf0fa;border-radius:8px;color:#333952;font-weight:850;font-variant-numeric:tabular-nums;font-size:13px}
+.timer.low{background:#ffe4e9;color:#8e2540}
+.question{font-size:clamp(19px,3vw,27px);font-weight:820;line-height:1.5;margin:10px 0 16px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choice{display:flex;min-height:55px;text-align:left;align-items:center;gap:10px;border:1px solid #d7d9e6;border-radius:11px;background:#f9f9ff;color:#262442;padding:8px 10px;line-height:1.5}
+button.choice:hover:not(:disabled){border-color:#7d66e5;background:#ede7ff}
+.choice:disabled{opacity:1;color:#4f5568}
+.choice b{flex:none;display:grid;place-items:center;width:29px;height:29px;border-radius:8px;background:#e7e2ff;color:#443494}
+.choice.correct{border-color:#57ae92;background:#e7f8f1;color:#115845}
+.choice.correct b{background:#176b54;color:#fff}
+.choice.wrong{border-color:#d48398;background:#ffeef2;color:#8b2740}
+.choice.wrong b{background:#a62d48;color:white}
+.choice small{font-size:12px;color:inherit;margin-left:auto;white-space:nowrap}
+.result{margin-top:12px;background:#f3f0ff;padding:12px;border-radius:11px;color:#33266c;border-left:3px solid #8166e7}
+.result b{display:block;margin-bottom:3px}
+.attacks{margin:14px 0}
+.attacks fieldset{border:0;padding:0;margin:0}
+.attacks legend{font-size:13px;font-weight:800;margin-bottom:5px}
+.attacks label{display:inline-flex;gap:4px;align-items:center;padding:4px 8px;border:1px solid var(--line);border-radius:8px;font-size:13px;cursor:pointer}
+.attacks label:has(input:checked){background:#eeeaff;border-color:#b2a1f3;color:#39277b}
+.attacks input{accent-color:var(--violet)}
+.board{width:100%;border-collapse:collapse;font-size:14px}
+.board th,.board td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.board th{background:#f2f0fa;color:#3e345d;white-space:nowrap}
+.scroll-table{overflow-x:auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.stat{background:#f5f2ff;border:1px solid #e5ddfa;padding:10px;border-radius:10px;font-size:13px}
+.stat strong{display:block;font-size:22px;color:#37267a}
+.toast{position:fixed;right:16px;bottom:16px;z-index:20;max-width:calc(100% - 32px);padding:10px 16px;background:#231c48;color:white;box-shadow:0 10px 35px #0003;border-radius:10px;font-size:14px}
+@media(max-width:780px){main,.top-in,footer{width:calc(100% - 30px)}main{padding-top:20px}.hero{min-height:360px}.hero-copy{padding:30px}.hero canvas{width:77%;opacity:.8}.hero::after{background:linear-gradient(90deg,#101725 0%,#111726ed 24%,#1218293b 93%)}.columns{grid-template-columns:1fr}.sticky{position:static}}
+@media(max-width:530px){.top-in{height:60px;gap:6px}.brand{font-size:13px;gap:5px}.brandmark{width:25px;height:25px;font-size:17px;border-radius:7px}.brand small{font-size:9px;padding:0 3px}nav{gap:0}nav a{padding:5px 5px;font-size:12px}nav a span{display:none}.hero{min-height:405px;align-items:flex-end}.hero canvas{width:100%;height:70%;top:0;opacity:.86}.hero::after{background:linear-gradient(0deg,#111726 4%,#111726ec 42%,#11172638 75%,transparent)}.hero-copy{padding:21px}.hero p{font-size:14px;margin:12px 0 17px}.cards{grid-template-columns:1fr}.surface{padding:16px}.qline{padding:7px 5px}.qline button{padding:4px 6px}.options{grid-template-columns:1fr}.room-header .controls{justify-content:flex-start}.room-header{align-items:flex-start}.boss-icon{width:50px;height:50px;font-size:34px}.teams{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:7px}.stat strong{font-size:18px}footer{font-size:11px}.student .boss{padding:12px}.student .teams{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="./" aria-label="返回物理攻防實驗室首頁"><span class="brandmark" aria-hidden="true">◈</span><span>物理攻防實驗室</span><small>GPT版</small></a>
+    <nav aria-label="主要選單"><a id="nav-join" href="?join">學生入口</a><a id="nav-teacher" href="?teacher">教師介面 <span aria-hidden="true">↗</span></a></nav>
+  </div>
+</header>
+<main id="main" tabindex="-1"></main>
+<footer><span>盧政良教學網站 · GPT版</span><a href="https://www.naer.edu.tw/PageDoc/Detail?fid=55&id=1290" target="_blank" rel="noopener">108 課綱自然科學領域 ↗</a></footer>
+<div id="toast" class="toast" role="status" hidden></div>
+<script>
+/*
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+==============================================================
+This product also include the following software:
+==============================================================
+
+ QRCode for JavaScript
+
+ Copyright (c) 2009 Kazuhiko Arase
+
+ URL: http://www.d-project.com/
+
+ Licensed under the MIT license:
+   http://www.opensource.org/licenses/mit-license.php
+
+ The word "QR Code" is registered trademark of 
+ DENSO WAVE INCORPORATED
+   http://www.denso-wave.com/qrcode/faqpatent-e.html
+
+Located in ./vendor/QRCode
+- project has been modified to work in Node and some refactoring was done for code cleanup
+
+
+QRCode for JavaScript — Copyright (c) 2009 Kazuhiko Arase.
+Used under the MIT License. Adapted for this page with a module loader and Canvas rendering.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+*/
+const QRCode = (()=>{const modules = {"./QR8bitByte": function(module, exports, require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+},
+"./QRBitBuffer": function(module, exports, require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+},
+"./QRErrorCorrectLevel": function(module, exports, require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+},
+"./QRMaskPattern": function(module, exports, require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+},
+"./QRMath": function(module, exports, require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+},
+"./QRMode": function(module, exports, require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+},
+"./QRPolynomial": function(module, exports, require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+},
+"./QRRSBlock": function(module, exports, require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+},
+"./QRUtil": function(module, exports, require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+},
+"./index": function(module, exports, require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+}};
+const cache = {};
+function require(id) {
+  if (cache[id]) return cache[id].exports;
+  const module = { exports: {} };
+  cache[id] = module;
+  modules[id](module, module.exports, require);
+  return module.exports;
+}
+return require('./index');
+})();
+const CHAPTERS = [{"id":"measurement","title":"測量與物質","detail":"物理量、實驗設計、原子尺度"},{"id":"motion","title":"運動與牛頓定律","detail":"平移運動、自由落體、受力"},{"id":"forces","title":"萬有引力與基本交互作用","detail":"克卜勒定律、重力、庫侖力、強力與弱作用"},{"id":"energy","title":"能量與熱","detail":"能量轉換、守恆、溫度、核能"},{"id":"em","title":"電磁現象","detail":"電磁感應、電流磁效應、電磁波應用"},{"id":"waves","title":"波動、聲與光","detail":"波速、都卜勒效應、反射折射、干涉繞射"},{"id":"quantum","title":"量子現象","detail":"光子、光電效應、原子能階、波粒二象性"}];
+const BANK = [{"id":"measurement-01","chapter":"measurement","text":"學校測得操場直線長度為 80 m。這個結果使用的 SI 基本單位是？","options":["公尺","公斤","秒","牛頓"],"answer":0,"explanation":"長度的 SI 基本單位是公尺（m）。","code":"PEa-Vc-1"},{"id":"measurement-02","chapter":"measurement","text":"量得長方形桌面長 1.20 m、寬 0.50 m，求得面積約為多少？","options":["0.60 m","1.70 m²","0.60 m²","2.40 m²"],"answer":2,"explanation":"面積由長度和寬度間接計算，1.20 × 0.50 = 0.60 m²。","code":"PEa-Vc-2"},{"id":"measurement-03","chapter":"measurement","text":"原子直徑約 10⁻¹⁰ m，原子核直徑約 10⁻¹⁵ m。前者約為後者的幾倍？","options":["10⁻⁵","10⁵","10¹⁵","10²⁵"],"answer":1,"explanation":"相除時指數相減：−10 − (−15) = 5。","code":"PEa-Vc-3"},{"id":"measurement-04","chapter":"measurement","text":"測得一個物體的質量為 60 g，排開水的體積為 20 cm³。其平均密度為何？","options":["0.33 g/cm³","40 g/cm³","1,200 g/cm³","3.0 g/cm³"],"answer":3,"explanation":"密度＝質量 ÷ 體積，60 ÷ 20 = 3.0 g/cm³。","code":"PEa-Vc-2"},{"id":"measurement-05","chapter":"measurement","text":"若把原子直徑放大到 10 m，原子核直徑約為多少？","options":["1 m","0.1 m","0.0001 m","0.001 m"],"answer":2,"explanation":"原子核直徑約是原子的 10⁻⁵ 倍，10 × 10⁻⁵ m = 0.0001 m。","code":"PEa-Vc-3"},{"id":"measurement-06","chapter":"measurement","text":"用碼錶估計單擺週期，哪一個做法有助於降低手按碼錶延遲對每週期結果的影響？","options":["計時 20 次完整往返，再除以 20","只測最快的半次往返","每一次往返都換一具碼錶","改變擺長後再把兩組時間相加"],"answer":0,"explanation":"計時多週期時，按鍵誤差分攤到每一週期，對週期估計的影響較小。","code":"PMc-Vc-3"},{"id":"measurement-07","chapter":"measurement","text":"想檢驗同一顆球在不同斜面角度下到達終點所需時間。最合適的比較方式為何？","options":["每次換球也換角度","固定球、起點到終點的斜面距離與釋放方式，只改角度","角度較大時先把球推一下","只記錄其中一個角度"],"answer":1,"explanation":"控制球、路徑長度與釋放方式，才能區分角度造成的差異。","code":"PMc-Vc-3"},{"id":"measurement-08","chapter":"measurement","text":"已知物體的長度是 3.20 cm。換成 SI 基本單位後如何表示？","options":["320 m","0.320 m","0.00320 m","0.0320 m"],"answer":3,"explanation":"1 cm＝10⁻² m，因此 3.20 cm＝0.0320 m。","code":"PEa-Vc-1"},{"id":"motion-01","chapter":"motion","text":"同學先向東走 40 m，再向西走 15 m。相對起點的位移為何？","options":["向東 55 m","向東 25 m","向西 25 m","向西 55 m"],"answer":1,"explanation":"取東為正，位移為 +40 − 15 = +25 m。","code":"PEb-Vc-2"},{"id":"motion-02","chapter":"motion","text":"水平桌面上的物體做直線等速度運動。它所受合力為何？","options":["一定向前","與速度反向","向上且等於重力","為零"],"answer":3,"explanation":"速度向量不變，因此加速度為零。依牛頓第二定律，合力也為零。","code":"PEb-Vc-4"},{"id":"motion-03","chapter":"motion","text":"質量 2.0 kg 的小車受到向右 8.0 N 與向左 2.0 N 的水平力，其水平加速度為何？","options":["向右 3.0 m/s²","向右 5.0 m/s²","向左 3.0 m/s²","向右 6.0 m/s²"],"answer":0,"explanation":"水平合力向右 6.0 N，除以質量 2.0 kg，得向右 3.0 m/s²。","code":"PEb-Vc-4"},{"id":"motion-04","chapter":"motion","text":"物理課在真空管中讓鐵片與羽毛自同一高度、同時由靜止放開。兩物的落地時間如何？","options":["鐵片先落地","羽毛先落地","兩者相同","必須先知道兩者質量"],"answer":2,"explanation":"真空中無空氣阻力，同一位置的重力加速度相同，且兩者初始條件相同。","code":"PEb-Vc-2"},{"id":"motion-05","chapter":"motion","text":"桌面對書的正向力，其牛頓第三定律的反作用力是哪個力？","options":["書對桌面的作用力","地球對書的重力","桌面對地板的作用力","地板對桌面的作用力"],"answer":0,"explanation":"這對力是桌推書與書推桌，同時作用於兩個不同物體。","code":"PEb-Vc-4"},{"id":"motion-06","chapter":"motion","text":"人向右用 5 N 推一個箱子，箱子在粗糙水平地板上仍靜止。地板對箱子的水平摩擦力為何？","options":["向右 5 N","向左 5 N","0 N","向左且必定大於 5 N"],"answer":1,"explanation":"箱子靜止，水平合力為零，靜摩擦力大小 5 N、向左。","code":"PEb-Vc-5"},{"id":"motion-07","chapter":"motion","text":"以向右為正，小車 2.0 s 內從 +6.0 m/s 變成 +2.0 m/s。平均加速度為何？","options":["+2.0 m/s²","−4.0 m/s²","−2.0 m/s²","+4.0 m/s²"],"answer":2,"explanation":"平均加速度＝速度變化 ÷ 時間，(2.0 − 6.0) ÷ 2.0 = −2.0 m/s²。","code":"PEb-Vc-2"},{"id":"motion-08","chapter":"motion","text":"學生搭公車，公車突然向前加速時，站立的學生相對車廂傾向向哪裡偏？","options":["向前，因身體立即比公車更快","向右，因輪胎轉動","不偏移，因人沒有慣性","向後，因身體傾向維持原先速度"],"answer":3,"explanation":"車廂及腳部較快被加速，上身因慣性傾向維持原先運動狀態。","code":"PEb-Vc-4"},{"id":"forces-01","chapter":"forces","text":"兩球質量不變，兩者質心距離增加為原本 2 倍。萬有引力大小變為原本的多少？","options":["2 倍","1/2","1/4","4 倍"],"answer":2,"explanation":"萬有引力大小與距離平方成反比，故變為 1/2²＝1/4。","code":"PKb-Vc-1"},{"id":"forces-02","chapter":"forces","text":"依克卜勒第一定律，行星的橢圓軌道上，太陽位於何處？","options":["橢圓的一個焦點","橢圓的幾何中心","橢圓長軸的端點","行星繞行一半的弧長位置"],"answer":0,"explanation":"行星沿橢圓軌道運動，太陽位在其中一個焦點。","code":"PEb-Vc-3"},{"id":"forces-03","chapter":"forces","text":"同一顆行星繞太陽運行，何時運動較快？","options":["在遠日點","在近日點","近日點與遠日點相同","克卜勒第二定律無法比較"],"answer":1,"explanation":"等時掃過等面積。在近日點距離較近，同樣時間內行星通過的弧長較長。","code":"PEb-Vc-3"},{"id":"forces-04","chapter":"forces","text":"原先兩點電荷相距 r。若只將其中一個電荷量的大小加倍，距離不變，兩者間電力大小如何改變？","options":["變四倍","不變","變一半","變兩倍"],"answer":3,"explanation":"固定距離時，庫侖力大小與兩電荷量大小的乘積成正比。","code":"PKc-Vc-1"},{"id":"forces-05","chapter":"forces","text":"中性原子的電子與原子核間，主要依靠哪一種基本交互作用吸引？","options":["重力","弱作用","電磁交互作用","強交互作用"],"answer":2,"explanation":"電子帶負電，原子核帶正電，兩者互相吸引屬於電磁交互作用。","code":"PKc-Vc-2"},{"id":"forces-06","chapter":"forces","text":"原子核中，克服質子彼此電力排斥並束縛核子的作用主要是哪一種？","options":["強交互作用","弱作用","重力","靜電吸引"],"answer":0,"explanation":"核子在核尺度內受強交互作用的束縛，雖然質子同時彼此電斥。","code":"PKe-Vc-1"},{"id":"forces-07","chapter":"forces","text":"自由中子可發生 β 衰變。此過程涉及哪種基本交互作用？","options":["只有重力","弱作用","只有強交互作用","只有靜電力"],"answer":1,"explanation":"自由中子的 β 衰變涉及弱作用，產物包含質子、電子與反電子微中子。","code":"PKe-Vc-2"},{"id":"forces-08","chapter":"forces","text":"同樣繞太陽公轉，若行星甲的軌道半長軸比乙大，甲的週期如何？","options":["較短","相同","與半長軸無關","較長"],"answer":3,"explanation":"克卜勒第三定律給出 T² 與 a³ 成正比，因此半長軸越大，週期越長。","code":"PEb-Vc-3"},{"id":"energy-01","chapter":"energy","text":"小球從靜止落下且忽略空氣阻力。落下時小球的動能增加，主要由何種能量轉換而來？","options":["熱能","化學能","電能","重力位能"],"answer":3,"explanation":"在此近似下，球與地球系統的重力位能減少，同時小球動能增加。","code":"PBa-Vc-2"},{"id":"energy-02","chapter":"energy","text":"粗糙水平面上滑行的木塊最後停下，將地面與木塊一起視為系統，減少的機械能主要轉成什麼？","options":["熱能，系統總能量仍守恆","質量，系統總能量消失","重力位能","系統的總動能"],"answer":0,"explanation":"摩擦使巨觀機械能轉換為熱能。能量可轉換形式，總量仍守恆。","code":"PBa-Vc-2"},{"id":"energy-03","chapter":"energy","text":"一顆 2.0 kg 球由靜止落下 5.0 m，忽略空氣阻力，取 g＝10 m/s²。動能增加多少？","options":["25 J","50 J","100 J","200 J"],"answer":2,"explanation":"重力位能少了 mgh＝2.0 × 10 × 5.0＝100 J，等於動能增加量。","code":"PBa-Vc-2"},{"id":"energy-04","chapter":"energy","text":"兩杯同種水分別為 60 °C 與 20 °C，讓它們隔著導熱薄壁接觸。熱淨傳遞的初始方向為何？","options":["20 °C 向 60 °C","60 °C 向 20 °C","沒有，因兩杯是同種水","必須先知道水量才可判定方向"],"answer":1,"explanation":"自發的熱淨傳遞由高溫物體流向低溫物體。","code":"PBb-Vc-4"},{"id":"energy-05","chapter":"energy","text":"某物從 20 °C 升高到 35 °C。以克氏溫標表示，此溫差為多少？","options":["258 K","308 K","35 K","15 K"],"answer":3,"explanation":"攝氏與克氏溫標零點不同，但刻度間距相同，溫差為 15 K。","code":"PBb-Vc-1"},{"id":"energy-06","chapter":"energy","text":"風力發電機帶動發電。從風到送入電網的能量，主要轉換過程為何？","options":["風的動能 → 葉片轉動的動能 → 電能","風的化學能 → 核能 → 電能","電能 → 風的動能 → 葉片動能","風的內能 → 重力位能 → 電能"],"answer":0,"explanation":"風推動葉片旋轉，再由發電機將機械能轉換成電能。","code":"PBa-Vc-2"},{"id":"energy-07","chapter":"energy","text":"核反應後，靜止產物的總質量小於初始原子核與粒子的總靜止質量。若質量差為 Δm，釋出的總能量為何？","options":["Δm/c²","Δm × c²","Δm × c","c²/Δm"],"answer":1,"explanation":"依質能關係，質量差對應的釋出能量是 Δm c²，可成為動能、輻射等。","code":"PBa-Vc-3"},{"id":"energy-08","chapter":"energy","text":"下列何者是核融合的例子？","options":["重核分成較輕原子核","鋰離子通過電解液","輕原子核結合成較重原子核","原子電子由高能階回到低能階"],"answer":2,"explanation":"融合是較輕的原子核結合。重核分裂是另一類核反應。","code":"PBa-Vc-4"},{"id":"em-01","chapter":"em","text":"通電直導線旁的指南針偏轉，最能直接支持哪個推論？","options":["指南針會製造重力","導線兩端都變成固定磁極","電流會產生磁場","磁場只在真空中存在"],"answer":2,"explanation":"指南針的指針受到導線電流產生的磁場影響。","code":"PKc-Vc-3"},{"id":"em-02","chapter":"em","text":"將磁鐵快速靠近接上電流計的閉合線圈，指針短暫偏轉。其原因為何？","options":["穿過線圈的磁通量正在改變","線圈的電阻在磁鐵接近時變成零","磁鐵直接提供自由電子","線圈的質量突然增加"],"answer":0,"explanation":"穿過線圈的磁通量改變，會產生感應電動勢；閉合迴路中有感應電流。","code":"PKc-Vc-3"},{"id":"em-03","chapter":"em","text":"磁鐵與閉合線圈位置、方向保持固定，外部磁場也穩定。為何電流計無持續偏轉？","options":["磁鐵失去磁性","線圈變成絕緣體","所有磁場都被電流計吸收","穿過線圈的磁通量未改變"],"answer":3,"explanation":"電磁感應需要磁通量隨時間改變，穩定的磁通量不產生感應電動勢。","code":"PKc-Vc-3"},{"id":"em-04","chapter":"em","text":"手機與基地臺在無線傳輸資料時，主要利用什麼傳遞訊號？","options":["聲波","電磁波","空氣的穩定流動","連接手機的實體電纜"],"answer":1,"explanation":"手機以電磁波傳遞訊號，電磁波也可攜帶能量。","code":"PBa-Vc-1"},{"id":"em-05","chapter":"em","text":"下列哪一個排序是由頻率低到高？","options":["無線電波 → 紅外線 → 可見光 → 紫外線","紫外線 → 可見光 → 紅外線 → 無線電波","紅外線 → 無線電波 → 紫外線 → 可見光","可見光 → 紅外線 → 紫外線 → 無線電波"],"answer":0,"explanation":"在電磁波譜中，這四個頻段的頻率依序上升。","code":"PKc-Vc-6"},{"id":"em-06","chapter":"em","text":"太陽發出的可見光穿越近真空的太空抵達地球，這說明什麼？","options":["光和聲音都必須有空氣","光在真空必定停止","電磁波可在真空傳播","真空中只能傳播聲音"],"answer":2,"explanation":"電磁波不靠物質介質也可在真空傳播。","code":"PKc-Vc-5"},{"id":"em-07","chapter":"em","text":"為何需要避免同一延長線同時接許多高功率電器？","options":["會讓用電器的電阻一律變成零","總電流過大可能使導線過熱","會使牆上插座的額定電壓無上限提高","電器會因接在旁邊而失去接地線"],"answer":1,"explanation":"總負載過大容易使電流超過額定值，導線因此過熱。","code":"PMc-Vc-1"},{"id":"em-08","chapter":"em","text":"以手搖發電機帶動燈泡。下列何者有助於說明線圈的感應電動勢從何而來？","options":["只要磁鐵靜置在線圈旁便有持續電流","線圈停止轉動時感應電動勢最大","線圈導線的長度隨每一圈持續變長","轉動使穿過線圈的磁通量隨時間改變"],"answer":3,"explanation":"發電機利用旋轉改變穿過線圈的磁通量，因而產生感應電動勢。","code":"PKc-Vc-3"},{"id":"waves-01","chapter":"waves","text":"水波槽中的週期波，頻率 5.0 Hz、波長 0.20 m。波速為何？","options":["0.040 m/s","1.0 m/s","5.2 m/s","25 m/s"],"answer":1,"explanation":"波速 v＝fλ＝5.0 × 0.20＝1.0 m/s。","code":"PKa-Vc-1"},{"id":"waves-02","chapter":"waves","text":"聲源朝靜止的聽者接近，環境與聲源振動頻率維持不變。聽者測到的頻率如何？","options":["較聲源頻率低","與聲源頻率相同","頻率變為零","較聲源頻率高"],"answer":3,"explanation":"聲源接近時，前方波峰間距縮短，聽者每秒收到更多波峰。","code":"PKa-Vc-2"},{"id":"waves-03","chapter":"waves","text":"雷射光射向平面鏡，入射光線與法線夾角為 35°。反射光線與法線的夾角為何？","options":["35°","55°","70°","145°"],"answer":0,"explanation":"反射角等於入射角。兩角都是以界面法線為基準。","code":"PKa-Vc-4"},{"id":"waves-04","chapter":"waves","text":"光從空氣斜射入水中，下列何者正確？","options":["頻率降低，光速不變","頻率升高，波長不變","頻率不變，光速與波長變小","頻率與光速都變大"],"answer":2,"explanation":"跨介質時頻率由光源決定而維持不變；光在水中較慢，故波長變小。","code":"PKa-Vc-4"},{"id":"waves-05","chapter":"waves","text":"雙狹縫實驗在屏幕上出現規律明暗條紋。哪一個概念最適合解釋？","options":["光在狹縫只能直線傳播","兩狹縫出射的光波發生干涉","光的速度在暗紋變為零","屏幕使暗紋位置失去光速"],"answer":1,"explanation":"兩束保持固定相位關係的光波可在不同位置增強或減弱，形成明暗條紋。","code":"PKa-Vc-5"},{"id":"waves-06","chapter":"waves","text":"用同一光源比較兩條不同寬度的單狹縫，在其他條件相同時，哪一條通常使中央亮紋更寬？","options":["較寬的狹縫","兩者一定一樣","只有無狹縫時會變寬","較窄的狹縫"],"answer":3,"explanation":"同波長下，狹縫愈窄，繞射愈明顯，中央亮紋角寬愈大。","code":"PKa-Vc-5"},{"id":"waves-07","chapter":"waves","text":"按惠更斯原理，波前上的每一點可視為什麼？","options":["可發出次波的波源","完全吸收全部波的點","能改變振源頻率的點","只會反射完全相同波的鏡面"],"answer":0,"explanation":"每個波前點可視為次波源，新波前是次波的包絡。","code":"PKa-Vc-6"},{"id":"waves-08","chapter":"waves","text":"繩波在同一條受張力穩定的理想繩上傳遞。若波源頻率加倍，波速可視為不變，則波長如何？","options":["加倍","增加到四倍","減半","不變"],"answer":2,"explanation":"固定 v 時，由 v＝fλ 可知 f 與 λ 成反比。","code":"PKa-Vc-1"},{"id":"quantum-01","chapter":"quantum","text":"光子能量與頻率的關係為何？","options":["與頻率成正比","與頻率平方成反比","與頻率無關","與頻率成反比"],"answer":0,"explanation":"光子能量 E＝hf，其中 h 是普朗克常數。","code":"PKd-Vc-1"},{"id":"quantum-02","chapter":"quantum","text":"比較真空中的紅光與藍光，哪種光的單一光子能量較高？","options":["紅光","輻射強度相同時，兩者一定相同","藍光","無法從顏色得知"],"answer":2,"explanation":"藍光頻率較高，所以每個光子的能量較高。","code":"PKd-Vc-1"},{"id":"quantum-03","chapter":"quantum","text":"以頻率低於底限頻率的單色光照射一金屬。在通常單光子光電效應下，僅提高光強度會如何？","options":["一定有光電子逸出","仍無光電子逸出","光電子最大動能加倍","底限頻率提高到光源頻率"],"answer":1,"explanation":"單一光子的能量仍低於逸出功，提高光強度不會提高單一光子的能量。","code":"PKd-Vc-2"},{"id":"quantum-04","chapter":"quantum","text":"同一金屬以相同頻率、且高於底限頻率的光照射。光強度增加時，通常會怎樣？","options":["最大動能提高，每秒逸出數不變","最大動能降低","底限頻率變小","每秒逸出光電子數有機會增加，最大動能不變"],"answer":3,"explanation":"同頻率的單一光子能量相同；光強度升高可增加入射光子數與逸出光電子數。","code":"PKd-Vc-2"},{"id":"quantum-05","chapter":"quantum","text":"一原子從能量 5 eV 的能階躍遷到能量 2 eV 的能階，若只放出一個光子，其能量為何？","options":["3 eV","7 eV","2 eV","10 eV"],"answer":0,"explanation":"單一光子帶走能階差 5 − 2＝3 eV。","code":"PKd-Vc-4"},{"id":"quantum-06","chapter":"quantum","text":"稀薄氣體受激後可出現數條離散的發射光譜線，主要原因是什麼？","options":["所有原子的能階是連續的","真空只允許少數波長的光傳播","原子具有離散能階，可發出特定躍遷頻率的光","光譜儀把各種光強度變得相同"],"answer":2,"explanation":"特定能階落差決定光子能量及頻率，因此出現離散光譜線。","code":"PKd-Vc-3"},{"id":"quantum-07","chapter":"quantum","text":"電子一顆顆通過雙狹縫，未量測路徑，且長時間累積後出現干涉圖樣。該實驗顯示什麼？","options":["電子沒有質量","電子有波動性","電子在途中變成可見光","電子的電荷量可任意變化"],"answer":1,"explanation":"電子在屏上逐點被偵測，累積的分布卻呈現干涉，顯示電子有波動性。","code":"PKd-Vc-5"},{"id":"quantum-08","chapter":"quantum","text":"金屬逸出功為 2.0 eV，入射單色光的每個光子能量為 3.5 eV。單光子光電效應下的最大光電子動能為何？","options":["2.0 eV","3.5 eV","5.5 eV","1.5 eV"],"answer":3,"explanation":"由能量守恆，最大動能＝光子能量 − 逸出功＝1.5 eV。","code":"PKd-Vc-2"}];
+
+'use strict';
+const API = 'https://physics-lab-room-api-gpt.cylc.chatgpt.site';
+const root = document.querySelector('main');
+const query = new URLSearchParams(location.search);
+const bankMap = new Map(BANK.map(q=>[q.id,q]));
+const chapterMap = new Map(CHAPTERS.map(c=>[c.id,c]));
+const phases = {lobby:'集結中',question:'作答中',closing:'統計中',reveal:'答案揭曉',summary:'課堂戰報',closed:'房間已結束'};
+const colors = ['#754dd7','#128a82','#bd612f','#315bba','#c04573','#626627'];
+const draftKey = 'physics-arena-gpt-draft';
+const letter = n=>'ABCD'[n] ?? '—';
+const roomPattern = /^[A-HJ-NP-Z2-9]{8}$/;
+const escape = value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const random = size=>crypto.getRandomValues(new Uint8Array(size));
+const makeToken = ()=>Array.from(random(24),n=>n.toString(16).padStart(2,'0')).join('');
+const makeCode = ()=>Array.from(random(8),n=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[n%32]).join('');
+const canStore = (()=>{try{ localStorage.setItem('arena-test','1');localStorage.removeItem('arena-test');return true; }catch{return false;}})();
+const get = key=>canStore ? localStorage.getItem(key) : null;
+const save = (key,value)=>{if(canStore)localStorage.setItem(key,value);};
+const keyFor = (mode,code)=>'physics-arena-gpt:'+mode+':'+code;
+const defaultIds = ['motion-03','motion-05','energy-03','energy-04','em-02','waves-01','quantum-05','quantum-07'];
+
+function readDraft(){
+  try{
+    const data=JSON.parse(get(draftKey));
+    if(data && Array.isArray(data.ids) && data.ids.every(id=>bankMap.has(id))) return data;
+  }catch{}
+  return {ids:defaultIds,timer:45,groups:4};
+}
+function url(args) {
+  const result = new URL(location.href);
+  result.search = new URLSearchParams(args).toString();
+  result.hash = '';
+  return result.href;
+}
+function status(id,message,error=false) {
+  const el=document.getElementById(id);
+  if(!el) return;
+  el.textContent=message;
+  el.hidden=!message;
+  el.classList.toggle('error',error);
+}
+let toastTimer;
+function toast(message){
+  const el=document.getElementById('toast');
+  el.textContent=message;el.hidden=false;
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>{el.hidden=true;},3800);
+}
+async function copy(value) {
+  try {await navigator.clipboard.writeText(value);toast('連結已複製');}
+  catch{
+    const t=document.createElement('textarea');t.value=value;document.body.append(t);t.select();
+    const copied=document.execCommand('copy');t.remove();
+    if(copied) toast('連結已複製'); else window.prompt('複製這個連結',value);
+  }
+}
+function intro(title,desc,kicker='高中部定必修物理'){
+  return `<div class="pagehead"><span class="kicker dark">${kicker}</span><h1>${title}</h1><p class="lede">${desc}</p></div>`;
+}
+function meter(n,label,max=100){
+  const val=Math.max(0,Math.min(max,n));
+  return `<div class="meter" role="meter" aria-label="${label}" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${val}"><span style="width:${100*val/max}%"></span></div>`;
+}
+function drawCore(canvas) {
+  const ctx=canvas.getContext('2d');
+  const width=780,height=420;
+  canvas.width=width;canvas.height=height;
+  const x=493,y=195;
+  const background=ctx.createRadialGradient(x,y,6,x,y,255);
+  background.addColorStop(0,'#bc61bb65');background.addColorStop(.42,'#824f9c44');background.addColorStop(1,'#18203800');
+  ctx.fillStyle=background;ctx.fillRect(0,0,width,height);
+  for(let i=0;i<78;i++){
+    const a=(i*193.771)%width,b=(i*109.193)%height;
+    ctx.fillStyle=i%5?'#b9bcf143':'#ffeeaca8';ctx.beginPath();ctx.arc(a,b,i%5?1:1.9,0,Math.PI*2);ctx.fill();
+  }
+  for(let i=0;i<8;i++){
+    ctx.beginPath();ctx.ellipse(x,y,125+i*10,50+i*5,(-.45+i*.29),0,Math.PI*2);
+    ctx.strokeStyle=['#ccb1ff55','#bc8ce650','#ffaa7755','#ffcab244'][i%4];ctx.lineWidth=1.1;ctx.stroke();
+  }
+  const facets=[
+    [[0,-108],[87,-41],[34,-13],[0,0],['#fff5d1','#de7dba']],
+    [[0,-108],[-67,-41],[-30,-13],[0,0],['#d4d7ff','#604ebc']],
+    [[87,-41],[76,54],[32,31],[0,0],['#ffae86','#a646a1']],
+    [[-67,-41],[-80,49],[-30,25],[0,0],['#a28bf7','#332c91']],
+    [[76,54],[0,113],[32,31],[0,0],['#f57eb4','#413083']],
+    [[-80,49],[0,113],[-30,25],[0,0],['#7867e9','#39276b']]
+  ];
+  ctx.shadowColor='#e0a4ff';ctx.shadowBlur=22;
+  for(const [a,b,c,d,[from,to]] of facets){
+    const g=ctx.createLinearGradient(x+a[0],y+a[1],x+d[0],y+d[1]);
+    g.addColorStop(0,from);g.addColorStop(1,to);ctx.fillStyle=g;
+    ctx.beginPath();ctx.moveTo(x+a[0],y+a[1]);[b,c,d].forEach(p=>ctx.lineTo(x+p[0],y+p[1]));ctx.closePath();ctx.fill();
+    ctx.strokeStyle='#ffe2f69a';ctx.stroke();
+  }
+  ctx.shadowBlur=0;
+  for(const [a,b,r,tint] of [[345,111,4,'#ed98c9'],[617,87,5,'#fff0a0'],[620,284,4,'#c0acef'],[310,303,5,'#fbb08e']]){
+    ctx.fillStyle=tint;ctx.beginPath();ctx.arc(a,b,r,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle=tint+'55';ctx.beginPath();ctx.arc(a,b,r+7,0,Math.PI*2);ctx.stroke();
+  }
+}
+function home(){
+  root.innerHTML=`<div class="hero"><canvas id="hero-core" aria-hidden="true"></canvas><div class="hero-copy">
+  <span class="kicker">高中部定必修物理</span><h1>物理攻防<strong>實驗室</strong></h1>
+  <p>老師選題、學生掃碼分隊。用物理知識擊破稜鏡核心，一起看懂每一道題。</p>
+  <div class="controls"><a class="button primary" href="?teacher">建立課堂挑戰 ↗</a><a class="button glass" href="?join">學生加入</a></div></div></div>
+  <div class="cards">
+    <article class="surface home-card"><span class="tile-icon" aria-hidden="true">≡</span><h2>教師備課</h2><small>從 7 個單元、56 道原創單選題中勾選本堂課的範圍，預覽附解題的題目。</small><a href="?teacher">選擇章節與試題 →</a></article>
+    <article class="surface home-card"><span class="tile-icon or" aria-hidden="true">◈</span><h2>課堂攻防</h2><small>手機掃碼進場，答對可為隊伍得分。教師投影顯示作答進度與解析。</small><a href="?join">輸入課堂房號 →</a></article>
+    <article class="surface home-card"><span class="tile-icon te" aria-hidden="true">✓</span><h2>個人練習</h2><small>依章節練習、即時對答案，最後集中複習答錯的題目。</small><a href="?practice">開始單人練習 →</a></article>
+  </div>`;
+  drawCore(document.getElementById('hero-core'));
+}
+async function api(path,token, payload) {
+  const headers={};
+  if(token) headers.Authorization='Bearer '+token;
+  if(payload!==undefined) headers['Content-Type']='application/json';
+  let response;
+  try{
+    response=await fetch(API+path,{
+      method:payload===undefined?'GET':'POST',headers,body:payload===undefined?undefined:JSON.stringify(payload),
+      signal:AbortSignal.timeout(10000),cache:'no-store'
+    });
+  }catch{ throw new Error('目前無法連到課堂服務。請檢查網路，稍後再試。'); }
+  const data=await response.json().catch(()=>null);
+  if(!response.ok || !data) {
+    const error=new Error(data?.error ?? '課堂服務暫時無法使用。');
+    error.status=response.status;throw error;
+  }
+  return data;
+}
+function picker(teacher){
+  const draft=teacher ? readDraft() : {ids:[],timer:0,groups:4};
+  const picked=new Set(draft.ids);
+  const field=(name,values,current,label)=>`<label>${label}<select id="${name}">${values.map(([value,title])=>`<option value="${value}" ${value===current?'selected':''}>${title}</option>`).join('')}</select></label>`;
+  root.innerHTML=intro(teacher?'教師介面':'個人練習',teacher?'選好章節與試題，再開房讓學生掃碼加入。':'勾選要複習的章節或題目。作答後立刻看解析。')+
+    `<div class="columns"><section class="surface"><div class="row panel-title"><div><h2>選擇試題</h2><p class="hint">56 道原創單選題 · 可跨章 · 每回合最多 24 題</p></div><button class="button small outline" id="clear-pick">清空勾選</button></div><div class="chapters">
+    ${CHAPTERS.map((c,i)=>`<details data-chapter="${c.id}"><summary>${i+1}. ${c.title}<small id="count-${c.id}"></small></summary><div class="chapter-body"><div class="row chapter-top"><span class="hint">${c.detail}</span><button data-all="${c.id}" class="button small outline">勾選整章</button></div>
+    ${BANK.filter(q=>q.chapter===c.id).map(q=>`<div class="qline"><input type="checkbox" id="q-${q.id}" value="${q.id}"><label for="q-${q.id}">${escape(q.text)}</label>${teacher?`<button class="button small outline" data-preview="${q.id}" aria-label="預覽：${escape(q.text)}">預覽</button>`:''}</div>`).join('')}
+    </div></details>`).join('')}
+    </div></section><section class="surface stack sticky"><div class="row"><h2>${teacher?'開房設定':'練習設定'}</h2><span class="pill" id="pick-count"></span></div>
+    ${teacher?`<div class="stack setting">${field('timer',[[0,'不限時，由教師揭曉'],...[15,30,45,60,90].map(n=>[n,n+' 秒／題'])],draft.timer,'每題作答時間')}${field('groups',[1,2,3,4,5,6].map(n=>[n,n+' 隊']),draft.groups,'自動分隊')}</div>`:''}
+    <div class="controls">${teacher?'<button class="button primary" id="create-room">建立房間</button><button class="button outline" id="practice-action">預演所選題目</button>':'<button class="button primary" id="practice-action">開始練習</button>'}${teacher?'<button class="button alt" id="copy-pack">複製練習連結</button>':''}</div>
+    <p class="hint">${teacher?'每房最多 60 人，並於開房 8 小時後失效。教師控制權保存在原開房瀏覽器。學生以座號或代號加入。':'練習結果會在本頁顯示。'}</p>
+    <div class="status" id="pick-status" role="status" hidden></div>
+    ${teacher?'<div id="resume-room"></div>':''}
+    </section></div><dialog class="question-dialog" id="preview"><div id="preview-content"></div><form method="dialog"><button class="button outline" autofocus>關閉</button></form></dialog>`;
+  const read=()=>({ids:BANK.filter(q=>picked.has(q.id)).map(q=>q.id),timer:Number(document.getElementById('timer')?.value??0),groups:Number(document.getElementById('groups')?.value??4)});
+  function refresh(){
+    document.getElementById('pick-count').textContent='已選 '+picked.size+' 題';
+    for(const c of CHAPTERS){
+      const n=BANK.filter(q=>q.chapter===c.id&&picked.has(q.id)).length;
+      document.getElementById('count-'+c.id).textContent=n+' / 8';
+      document.querySelector('[data-all="'+c.id+'"]').textContent=n===8?'取消此章':'勾選整章';
+    }
+    for(const el of root.querySelectorAll('input[type=checkbox]')) el.checked=picked.has(el.value);
+    if(teacher) save(draftKey,JSON.stringify(read()));
+  }
+  root.addEventListener('change',e=>{
+    const el=e.target;
+    if(el.type==='checkbox'){
+      if(el.checked && picked.size>=24) status('pick-status','最多可勾選 24 題。',true);
+      else{if(el.checked)picked.add(el.value);else picked.delete(el.value);status('pick-status','');}
+    }
+    refresh();
+  });
+  root.addEventListener('click',e=>{
+    const button=e.target.closest('button');if(!button)return;
+    if(button.dataset.all){
+      const ids=BANK.filter(q=>q.chapter===button.dataset.all).map(q=>q.id);
+      if(ids.every(id=>picked.has(id))) ids.forEach(id=>picked.delete(id));
+      else if(new Set([...picked,...ids]).size>24){status('pick-status','勾選整章將超過 24 題，請先取消部分題目。',true);return;}
+      else ids.forEach(id=>picked.add(id));
+      status('pick-status','');refresh();
+    }
+    if(button.id==='clear-pick'){picked.clear();status('pick-status','');refresh();}
+    if(button.dataset.preview){
+      const q=bankMap.get(button.dataset.preview);
+      document.getElementById('preview-content').innerHTML=`<span class="pill">${escape(chapterMap.get(q.chapter).title)} · ${escape(q.code)}</span><h2 class="question">${escape(q.text)}</h2><ol type="A">${q.options.map(o=>`<li>${escape(o)}</li>`).join('')}</ol><p class="result"><b>答案 ${letter(q.answer)}</b>${escape(q.explanation)}</p><br>`;
+      document.getElementById('preview').showModal();
+    }
+  });
+  function prepared(){
+    const cfg=read();
+    if(!cfg.ids.length){status('pick-status','請至少勾選 1 題。',true);return null;}
+    return cfg;
+  }
+  document.getElementById('practice-action').onclick=()=>{
+    const cfg=prepared();if(cfg)location.href=url({practice:cfg.ids.join(',')});
+  };
+  if(teacher){
+    document.getElementById('copy-pack').onclick=()=>{
+      const cfg=prepared();if(cfg)copy(url({practice:cfg.ids.join(',')}));
+    };
+    const last=get('physics-arena-gpt-host');
+    if(roomPattern.test(last??'')){
+      document.getElementById('resume-room').innerHTML=`<a class="button small outline" href="${escape(url({host:last}))}">回到最近的房間 ${last}</a>`;
+    }
+    let pending=null;
+    const button=document.getElementById('create-room');
+    button.onclick=async()=>{
+      const cfg=prepared();if(!cfg)return;
+      if(location.protocol==='file:'){status('pick-status','請開啟 APG 上的網站建立連線房間。',true);return;}
+      if(!canStore){status('pick-status','目前瀏覽器無法儲存主持憑證，請允許此網站儲存資料。',true);return;}
+      pending??={code:makeCode(),token:makeToken(),cfg};
+      button.disabled=true;status('pick-status','正在建立課堂房間…');
+      try{
+        const {code,token}=pending;
+        save(keyFor('host',code),token);
+        await api('/rooms',token,{code,...pending.cfg});
+        save('physics-arena-gpt-host',code);
+        location.href=url({host:code});
+      } catch(error){
+        if(error.status) pending=null;
+        status('pick-status',error.message,true);button.disabled=false;
+      }
+    };
+  }
+  refresh();
+}
+function questionChoices(q,{clickable=false,correct=-1,mine=-1,counts=[]}={}) {
+  return `<div class="options">${q.options.map((option,i)=>{
+    const cls='choice'+(i===correct?' correct':i===mine&&correct>=0?' wrong':'');
+    const inner=`<b aria-hidden="true">${letter(i)}</b><span>${escape(option)}</span>${counts.length?`<small>${counts[i]} 人</small>`:''}${i===mine&&correct<0?'<small>已送出</small>':''}`;
+    return clickable ? `<button class="${cls}" data-pick="${i}" aria-label="${letter(i)}. ${escape(option)}" ${mine>=0?'disabled':''}>${inner}</button>` : `<div class="${cls}">${inner}</div>`;
+  }).join('')}</div>`;
+}
+function practice(ids) {
+  let i=0;const choices=[];
+  function show(){
+    if(i===ids.length){
+      const n=choices.filter((v,k)=>v===bankMap.get(ids[k]).answer).length;
+      const wrong=ids.map((id,k)=>[bankMap.get(id),choices[k]]).filter(([q,pick])=>q.answer!==pick);
+      root.innerHTML=intro('練習完成',`答對 ${n} / ${ids.length} 題`,'個人練習')+`<section class="surface narrow stack"><h2>${wrong.length?'錯題回顧':'全部答對'}</h2>${wrong.map(([q,pick])=>`<details><summary>${escape(q.text)}</summary><div class="chapter-body"><p>你的答案 ${letter(pick)}. ${escape(q.options[pick])}</p><p class="result"><b>正確答案 ${letter(q.answer)}. ${escape(q.options[q.answer])}</b>${escape(q.explanation)}</p></div></details>`).join('')}
+      <div class="controls">${wrong.length?'<button class="button primary" id="wrong-only">重練錯題</button>':''}<a class="button outline" href="?practice">選擇其他章節</a><a class="button outline" href="./">回首頁</a></div></section>`;
+      const redo=document.getElementById('wrong-only');if(redo)redo.onclick=()=>location.href=url({practice:wrong.map(([q])=>q.id).join(',')});
+      return;
+    }
+    const q=bankMap.get(ids[i]), done=choices[i]!==undefined;
+    root.innerHTML=`<section class="surface narrow"><div class="row playhead"><span class="pill">${escape(chapterMap.get(q.chapter).title)}</span><span class="timer">第 ${i+1} / ${ids.length} 題</span></div>
+    <h1 class="question">${escape(q.text)}</h1>${questionChoices(q,{clickable:!done,correct:done?q.answer:-1,mine:choices[i]??-1})}
+    ${done?`<div class="result" role="status"><b>${choices[i]===q.answer?'答對了':'答案 '+letter(q.answer)}</b>${escape(q.explanation)}</div><div class="controls" style="margin-top:12px"><button class="button primary" id="practice-next">${i+1===ids.length?'看練習結果':'下一題'}</button></div>`:''}</section>`;
+    for(const btn of root.querySelectorAll('[data-pick]'))btn.onclick=()=>{choices[i]=Number(btn.dataset.pick);show();document.getElementById('practice-next')?.focus();};
+    const next=document.getElementById('practice-next');if(next)next.onclick=()=>{i++;show();root.focus({preventScroll:true});};
+  }
+  show();
+}
+
+function joinPage(code='') {
+  root.innerHTML=`<div class="narrow">${intro('加入課堂挑戰','掃碼進場後，輸入你的座號或老師指定的代號。','學生入口')}
+  <form class="surface stack join-form" id="join-form"><label>房號<input id="room-code" class="field room-input" required minlength="8" maxlength="8" pattern="[A-HJ-NP-Za-hj-np-z2-9]{8}" value="${escape(code)}" placeholder="老師投影上的 8 碼" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+  <label>座號／代號<input id="seat" class="field" inputmode="numeric" type="text" maxlength="2" pattern="[0-9]{1,2}" placeholder="例如 7" autocomplete="off"></label>
+  <p id="seat-hint" class="hint" hidden></p>
+  <div class="controls"><button class="button primary" id="enter-room">加入房間</button><a class="button outline" href="?practice">個人練習</a></div><div class="status" id="join-status" role="status" hidden></div></form></div>`;
+  const form=document.getElementById('join-form'), codeInput=document.getElementById('room-code');
+  function allowRejoin(){
+    const clean=codeInput.value.toUpperCase().trim();
+    const known=!!get(keyFor('player',clean));
+    document.getElementById('seat').required=!known;
+    const hint=document.getElementById('seat-hint');
+    hint.textContent='這部裝置有本房間的加入紀錄，可直接回到原小隊。';
+    hint.hidden=!known;
+    document.getElementById('enter-room').textContent=known?'回到房間':'加入房間';
+  }
+  codeInput.addEventListener('input',allowRejoin);allowRejoin();
+  form.onsubmit=async e=>{
+    e.preventDefault();const clean=codeInput.value.toUpperCase().trim();const name=document.getElementById('seat').value;
+    if(!roomPattern.test(clean)){status('join-status','房號應為 8 碼英數字。',true);return;}
+    const saved=get(keyFor('player',clean)), token=saved??makeToken();
+    const button=document.getElementById('enter-room');
+    button.disabled=true;status('join-status','連線中…');
+    try{
+      const found=await api('/rooms/'+clean,token);
+      if(!found.me){
+        if(!+name)throw new Error('請輸入 1–99 的座號或代號。');
+        save(keyFor('player',clean),token);
+        await api('/rooms/'+clean+'/join',token,{name:String(Number(name))});
+      }
+      if(canStore)location.href=url({room:clean});
+      else roomPage('player',clean,token);
+    }catch(error){status('join-status',error.message,true);button.disabled=false;}
+  };
+}
+function drawQr(canvas, destination){
+  const qr=new QRCode(-1,0);
+  qr.addData(destination);qr.make();
+  const n=qr.getModuleCount(),scale=5,quiet=4;
+  canvas.width=canvas.height=(n+2*quiet)*scale;
+  const ctx=canvas.getContext('2d');
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle='#151b32';
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++){
+    if(qr.isDark(r,c))ctx.fillRect((c+quiet)*scale,(r+quiet)*scale,scale,scale);
+  }
+}
+function teamCards(state){
+  return `<div class="teams">${state.teams.map((t,i)=>`<div class="team ${state.me?.team===i?'mine':''}" style="--team:${colors[i]}"><div class="row"><b>${escape(t.name)}隊</b><span>${t.score} 分</span></div>${meter(t.shield,'隊伍護盾')}<span>護盾 ${t.shield}%</span></div>`).join('')}</div>`;
+}
+function core(state){
+  return `<section class="surface boss" aria-label="共同挑戰"><div><span class="kicker">全班共同挑戰</span><h2>${state.boss.hp?'稜鏡核心':'稜鏡核心已擊破'}</h2>${meter(state.boss.hp,'核心耐久',state.boss.max)}<p class="hint">核心耐久 ${state.boss.hp.toLocaleString()} / ${state.boss.max.toLocaleString()}</p></div><div class="boss-icon" aria-hidden="true">◈</div></section>`;
+}
+function roomPage(mode,code,token){
+  const host=mode==='host';
+  if(!token){
+    if(!host){joinPage(code);return;}
+    root.innerHTML=intro('需要主持憑證','請在原本開房的瀏覽器開啟教師房間。','教師介面')+'<a href="?teacher" class="button primary">回教師介面</a>';
+    return;
+  }
+  let latest=null,signature='',timerId,clockSkew=0,syncing=false,frozen=false,busy=false,style='pulse',failures=0,choiceIndex=null;
+  let verifyAgain=false;
+  const endpoint='/rooms/'+code;
+  const share=url({room:code});
+  const reportName='physics-arena-'+code+'-GPT.csv';
+  root.classList.add(host?'host':'student');
+  root.innerHTML=`<div class="room-header"><div><span class="kicker dark">${host?'教師投影':'學生手機'} · GPT版</span><h1>物理攻防實驗室</h1><p class="room-status" id="room-status" role="status">正在同步房間…</p></div><div class="controls"><a href="${host?'?teacher':'?join'}" class="button outline small">${host?'教師介面':'學生入口'}</a>${host?'<button class="button small outline" id="fullscreen">投影全螢幕</button>':''}</div></div><div id="room-body"></div>`;
+  const pane=document.getElementById('room-body');
+  const connection=document.getElementById('room-status');
+  const full=document.getElementById('fullscreen');
+  if(full)full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{toast('這個瀏覽器未提供全螢幕。');}};
+  function lobby(state){
+    const roster=state.players?.map(p=>`<span class="pill" style="margin:0 4px 4px 0">${escape(p.name)} · ${escape(state.teams[p.team].name)}隊</span>`).join('');
+    if(!host)return `<section class="surface narrow center stack"><span class="pill green">已加入</span><h2>${escape(state.teams[state.me.team].name)}隊 · 座號 ${escape(state.me.name)}</h2><p>等老師開始後，題目會自動出現在手機上。</p><p class="hint">房號 ${code} · 已加入 ${state.playerCount} 人</p></section>`;
+    const counts=CHAPTERS.map(c=>[c.title,state.ids.filter(id=>bankMap.get(id)?.chapter===c.id).length]).filter(([,n])=>n);
+    return `<div class="columns"><section class="surface center stack"><h2>掃碼加入</h2><div class="qr"><canvas id="join-qr" aria-label="房間加入二維碼"></canvas></div><p class="room-code">${code}</p><div class="controls"><button class="button outline" data-copy>複製學生連結</button><a class="button outline" target="_blank" rel="noopener" href="${escape(share)}">打開學生入口 ↗</a></div></section>
+      <section class="surface stack"><div class="row"><h2>課堂大廳</h2><span class="pill green">${state.playerCount} 人已加入</span></div><p class="hint">${state.total} 題 · ${state.teams.length} 隊 · ${state.timer?state.timer+' 秒／題':'手動揭曉'}</p>
+      <div>${counts.map(([title,n])=>`<p>${escape(title)} · ${n} 題</p>`).join('')}</div>
+      <div>${roster||'<p class="hint">等候學生加入。</p>'}</div><p class="hint">答對固定得 100 分。選擇脈衝、聚焦或護盾，分別造成 100、125 或 65 點傷害；選護盾且答對時可回復小隊護盾。</p>
+      <div class="controls"><button class="button primary" data-act="start" ${state.playerCount?'':'disabled'}>開始第一題</button><button class="button danger small" data-act="close">關閉房間</button></div></section></div>`;
+  }
+  function question(state){
+    const live=state.phase==='question', q=state.question, ans=state.result, me=state.me;
+    const pick=live?(state.mine?.pick??-1):(ans.mine?.[0]??-1);
+    const technique=[['pulse','脈衝 · 傷害 100'],['focus','聚焦 · 傷害 125'],['shield','護盾 · 傷害 65／回盾 12']];
+    return core(state)+teamCards(state)+`<section class="surface"><div class="row playhead"><div class="controls"><span class="pill">第 ${state.index+1} / ${state.total} 題</span><span class="pill orange">${escape(chapterMap.get(q.chapter)?.title)}</span>${me?`<span class="pill green">${escape(state.teams[me.team].name)}隊 · ${me.score} 分</span>`:''}</div><span class="timer" id="countdown">${live?(state.deadline?'':'不限時'):'已揭曉'}</span></div>
+      <h2 class="question">${escape(q.text)}</h2>
+      ${live&&!host&&pick<0?`<div class="attacks"><fieldset><legend>答題前可選擇出招方式</legend><div class="controls">${technique.map(([id,title])=>`<label><input type="radio" name="style" value="${id}" ${style===id?'checked':''}>${title}</label>`).join('')}</div></fieldset></div>`:''}
+      ${questionChoices(q,{clickable:live&&!host,correct:ans?.answer??-1,mine:pick,counts:host&&ans?ans.counts:[]})}
+      ${!live?`<div class="result"><b>${host?'正確答案 '+letter(ans.answer)+' · '+ans.correct+' 人答對':pick===ans.answer?'答對了 · +100 分':pick<0?'本題未作答 · 答案 '+letter(ans.answer):'你選了 '+letter(pick)+' · 正確答案 '+letter(ans.answer)}</b>${escape(ans.explanation)}</div>`:''}
+      <div class="row" style="margin-top:13px"><p class="hint">${host?`已作答 ${state.answered} / ${state.playerCount} 人`:live?(pick>=0?'已送出，等待老師揭曉。':'選一個答案後即送出。'):'等老師切換下一個畫面。'}</p>
+      ${host?`<div class="controls"><button class="button primary" data-act="${live?'reveal':'next'}">${live?'結束作答並揭曉':state.index+1===state.total?'查看課堂戰報':'下一題'}</button><button class="button danger small" data-act="close">關閉房間</button></div>`:''}</div></section>`;
+  }
+  function summary(state){
+    const hist=state.history;
+    const pct=(n,d)=>d?Math.round(100*n/d)+'%':'—';
+    const statsFor=host ? [...new Set(hist.map(h=>h.chapter))].map(id=>{
+      const questions=hist.filter(h=>h.chapter===id);
+      const correct=questions.reduce((sum,q)=>sum+q.correct,0);
+      const total=questions.length*state.playerCount;
+      return {title:chapterMap.get(id).title,correct,total};
+    }) : [];
+    const right=host?hist.reduce((sum,h)=>sum+h.correct,0):hist.filter(h=>h.mine?.[0]===h.answer).length;
+    const attempts=host?hist.reduce((sum,h)=>sum+h.counts.reduce((a,b)=>a+b,0),0):hist.filter(h=>h.mine).length;
+    const total=hist.length*(host?state.playerCount:1);
+    return core(state)+teamCards(state)+`<section class="surface stack"><div class="row"><h2>${host?'課堂戰報':'我的作答戰報'}</h2><span class="pill green">${hist.length} 題</span></div>
+    <div class="stats"><div class="stat"><strong>${pct(right,total)}</strong>${host?'全班答對率':'我的答對率'}</div><div class="stat"><strong>${right} / ${total}</strong>答對／應答題數</div><div class="stat"><strong>${total-attempts}</strong>未作答</div></div>
+    <p class="hint">答對率以應答題數為分母，未作答計入分母。</p>
+    ${host?`<div class="stack"><h3>章節表現</h3>${statsFor.map(h=>`<div class="row"><span>${escape(h.title)}</span><b>${h.correct} / ${h.total} · ${pct(h.correct,h.total)}</b></div>`).join('')}</div>`:''}
+    <div class="scroll-table"><table class="board"><thead><tr><th>試題</th><th>答案</th><th>${host?'答對／應答':'我的答案'}</th><th>${host?'未作答':'結果'}</th></tr></thead><tbody>
+    ${hist.map((h,i)=>`<tr><td>${i+1}. ${escape(h.question)}</td><td>${letter(h.answer)}</td><td>${host?h.correct+' / '+state.playerCount:letter(h.mine?.[0])}</td><td>${host?state.playerCount-h.counts.reduce((a,b)=>a+b,0):h.mine?(h.mine[0]===h.answer?'答對':'答錯'):'未作答'}</td></tr>`).join('')}
+    </tbody></table></div>
+    ${host?`<details><summary>個人作答與平均作答時間</summary><div class="chapter-body scroll-table"><table class="board"><thead><tr><th>代號</th><th>小隊</th><th>答對</th><th>平均時間</th></tr></thead><tbody>${state.players.map(p=>{
+      const timed=hist.map(h=>h.responses.find(r=>r.name===p.name)?.ms).filter(n=>n!==null&&n!==undefined);
+      const avg=timed.length?(timed.reduce((a,b)=>a+b,0)/timed.length/1000).toFixed(1)+' 秒':'—';
+      return `<tr><td>${escape(p.name)}</td><td>${escape(state.teams[p.team].name)}</td><td>${p.score/100}</td><td>${avg}</td></tr>`;
+    }).join('')}</tbody></table></div></details>
+    <div class="controls"><button class="button alt" data-export>下載作答 CSV</button><button class="button primary" data-act="reset">保留學生，再玩一場</button><button class="button danger small" data-act="close">關閉房間</button></div>`
+    :`<div class="controls"><a class="button primary" href="${escape(url({practice:hist.filter(h=>h.mine?.[0]!==h.answer).map(h=>h.id).join(',')||hist.map(h=>h.id).join(',')}))}">${right===total?'再練一次':'重練答錯與未作答題'}</a></div>`}</section>`;
+  }
+  function csv(state){
+    const rows=[['場次','代號','小隊','題號','章節','試題','作答','正解','結果','秒數']];
+    for(const [i,h] of state.history.entries())for(const r of h.responses)rows.push([state.match,r.name,state.teams[r.team].name,i+1,chapterMap.get(h.chapter).title,h.question,letter(r.choice),letter(h.answer),r.choice===null?'未作答':r.choice===h.answer?'答對':'答錯',r.ms===null?'':(r.ms/1000).toFixed(2)]);
+    const encoded='\uFEFF'+rows.map(row=>row.map(value=>'"'+String(value).replaceAll('"','""')+'"').join(',')).join('\r\n');
+    const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([encoded],{type:'text/csv;charset=utf-8'}));
+    link.download=reportName;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+  }
+  function updateClock(){
+    const el=document.getElementById('countdown');
+    if(!el||!latest||latest.phase!=='question')return;
+    const rem=latest.deadline?Math.max(0,Math.ceil((latest.deadline-Date.now()-clockSkew)/1000)):null;
+    el.textContent=rem===null?'不限時':rem?rem+' 秒':'時間到';
+    el.classList.toggle('low',rem!==null&&rem<=10);
+    if(!host)for(const option of pane.querySelectorAll('[data-pick]'))option.disabled=busy||!!latest.mine||rem===0;
+  }
+  function render(state){
+    if(state.phase==='closed'){
+      frozen=true;pane.innerHTML=`<section class="surface narrow center stack"><h2>房間已結束</h2><div class="controls"><a class="button primary" href="${host?'?teacher':'?practice'}">${host?'回教師介面':'開始個人練習'}</a></div></section>`;return;
+    }
+    const active = document.activeElement?.dataset;
+    const content=state.phase==='lobby'?lobby(state):state.phase==='question'||state.phase==='reveal'?question(state):state.phase==='summary'?summary(state):'<div class="surface">正在結算本題…</div>';
+    if(content===signature){updateClock();return;}
+    signature=content;pane.innerHTML=content;
+    const qr=document.getElementById('join-qr');if(qr)drawQr(qr,share);
+    if(active?.act)pane.querySelector('[data-act="'+active.act+'"]')?.focus({preventScroll:true});
+    updateClock();
+  }
+  async function sync(){
+    if(frozen)return;
+    if(syncing){verifyAgain=true;return;}
+    syncing=true;clearTimeout(timerId);
+    try{
+      const state=await api(endpoint,token);
+      clockSkew=state.serverTime-Date.now();
+      if(state.phase!=='closed' && (host?!state.host:!state.me)){
+        frozen=true;
+        if(host)location.href=url({teacher:''});
+        else joinPage(code);
+        return;
+      }
+      failures=0;
+      if(latest?.match!==state.match||latest?.index!==state.index){style='pulse';choiceIndex=null;}
+      if(state.mine)choiceIndex=null;
+      latest=state;
+      connection.classList.remove('warning');
+      connection.textContent=`房號 ${code} · ${phases[state.phase]} · ${state.playerCount??0} 人`;
+      render(state);
+    }catch(error){
+      failures++;
+      connection.classList.add('warning');connection.textContent=error.message;
+      if(error.status===404){frozen=true;pane.innerHTML='<div class="surface">房間已失效。請使用最新的學生連結或重新開房。</div>';}
+    }finally{
+      syncing=false;if(!frozen)timerId=setTimeout(sync,verifyAgain?0:failures?Math.min(15000,2500*failures):host?1750:2800);verifyAgain=false;
+    }
+  }
+  pane.addEventListener('change',e=>{if(e.target.name==='style')style=e.target.value;});
+  pane.addEventListener('click',async e=>{
+    const b=e.target.closest('button');if(!b||busy||!latest)return;
+    if(b.hasAttribute('data-copy')){copy(share);return;}
+    if(b.hasAttribute('data-export')){csv(latest);return;}
+    const a=b.dataset.act, pick=b.dataset.pick;
+    if(a===undefined&&pick===undefined)return;
+    if(a==='close'&&!window.confirm('關閉後學生將無法再作答。確定關閉房間？'))return;
+    if(a==='reset'&&!window.confirm('新一場將清除介面上的本場戰報。若需留存，請先下載 CSV。'))return;
+    const {index,match}=latest;
+    busy=true;b.disabled=true;
+    if(pick!==undefined)choiceIndex??=Number(pick);
+    updateClock();
+    try{
+      if(a)await api(endpoint+'/action',token,{type:a,index,match});
+      else{
+        const result=await api(endpoint+'/answer',token,{pick:choiceIndex,style,index,match});
+        latest={...latest,mine:result.accepted};
+        choiceIndex=null;render(latest);
+      }
+    }catch(error){toast(error.message);if(error.status)choiceIndex=null;else if(pick!==undefined)toast('尚未確認是否送達。再點一次會重送原選項。');}
+    finally{busy=false;b.disabled=false;updateClock();sync();}
+  });
+  const clock=setInterval(()=>{if(frozen)clearInterval(clock);else updateClock();},250);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!frozen)sync();});
+  sync();
+}
+
+const cleanRoom=String(query.get('room')??'').trim().toUpperCase();
+const cleanHost=String(query.get('host')??'').trim().toUpperCase();
+if(roomPattern.test(cleanHost)){
+  document.getElementById('nav-teacher').setAttribute('aria-current','page');
+  roomPage('host',cleanHost,get(keyFor('host',cleanHost)));
+} else if(roomPattern.test(cleanRoom)||query.has('join')||query.has('room')){
+  document.getElementById('nav-join').setAttribute('aria-current','page');
+  const key=roomPattern.test(cleanRoom)?get(keyFor('player',cleanRoom)):null;
+  if(key)roomPage('player',cleanRoom,key);
+  else joinPage(roomPattern.test(cleanRoom)?cleanRoom:'');
+} else if(query.has('teacher')){
+  document.getElementById('nav-teacher').setAttribute('aria-current','page');
+  picker(true);
+} else if(query.has('practice')){
+  const ids=[...new Set(query.get('practice').split(','))].filter(id=>bankMap.has(id)).slice(0,24);
+  if(ids.length)practice(ids);else picker(false);
+} else home();
+
+</script>
+</body>
+</html>
