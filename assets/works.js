@@ -23,6 +23,22 @@ const CATS = ['自學評量', '錯題詳解', '探究與實作', '課程工具',
 
 const WORKS = [
 {
+  "id": "physics-arena-gpt",
+  "title": "物理攻防實驗室｜高中必修物理（GPT版）",
+  "desc": "教師跨章選題、投影 QR Code，學生手機分隊答題。內建 56 題與解析，提供章節戰報、CSV 與個人練習。",
+  "url": "https://addielu-phy.github.io/physics-arena-gpt/",
+  "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/physics-arena-gpt",
+  "cat": "課程工具",
+  "tags": [
+    "高中物理",
+    "課堂答題",
+    "分隊競賽",
+    "GPT版"
+  ],
+  "date": "2026-11",
+  "featured": true
+},
+{
   "id": "rope-break",
   "title": "繩子斷掉之後｜斜面連結體模擬（GPT 版）",
   "desc": "切斷光滑斜面上的細繩，觀察三個木塊的受力箭頭與牛頓數，比較斷繩前後的速度、加速度與彈簧伸長。",
