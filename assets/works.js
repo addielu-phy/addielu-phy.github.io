@@ -23,6 +23,22 @@ const CATS = ['自學評量', '錯題詳解', '探究與實作', '課程工具',
 
 const WORKS = [
 {
+  "id": "electrostatics-12-3-gpt",
+  "title": "12-3 電位能、電位與電位差｜互動例題（GPT 版）",
+  "desc": "依第 12 章講義整理 8 道例題，逐題展開分步推導，並操作電荷運動、電場與電位、同心球殼及電子偏向模擬。",
+  "url": "https://addielu-phy.github.io/electrostatics-12-3-gpt/",
+  "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/electrostatics-12-3-gpt",
+  "cat": "課程工具",
+  "tags": [
+    "靜電學",
+    "互動模擬",
+    "例題詳解",
+    "GPT 版"
+  ],
+  "date": "2026-12",
+  "featured": true
+},
+{
   "id": "physics-arena-gpt",
   "title": "物理攻防實驗室｜高中必修物理（GPT版）",
   "desc": "教師跨章選題、投影 QR Code，學生手機分隊答題。內建 7 個單元共 140 題，含 84 道學測改編、官方原卷連結與解題說明，提供課堂戰報、CSV 與個人練習。",
