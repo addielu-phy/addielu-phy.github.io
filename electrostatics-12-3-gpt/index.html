@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="高二物理 12-3 電位能、電位與電位差，8 道例題的分步詳解與互動模擬。">
+<title>12-3 電位能、電位與電位差｜8 道互動例題｜GPT 版</title><style>
+:root{color-scheme:light;--ink:#193239;--paper:#f5f4ed;--muted:#496068;--line:#d4ded8;--green:#006452;--teal:#dbefe5;--white:#fffefa}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:14px}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.75 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+a{color:var(--green);text-underline-offset:.2em}:focus-visible{outline:3px solid #087297;outline-offset:3px}
+.wrap{width:min(1110px,calc(100% - 40px));margin:auto}
+header{background:#122e34;color:#f6fff9;border-bottom:5px solid #59b89d;padding:26px 0 37px}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.86rem;color:#a8e1cf}header a{color:#d9f5ed}
+h1{font-size:clamp(1.95rem,5.2vw,4rem);line-height:1.15;letter-spacing:-.045em;margin:17px 0 9px}header p{margin:0;color:#cae3df}
+main{display:grid;grid-template-columns:210px minmax(0,1fr);gap:24px;padding:25px 0 34px}
+nav,article{background:var(--white);border:1px solid var(--line);border-radius:13px}
+nav{position:sticky;top:15px;align-self:start;padding:12px}nav h2{font-size:.92rem;margin:1px 5px 7px;color:var(--muted)}
+nav ol{list-style:none;padding:0;margin:0}nav a{line-height:1.45;display:flex;gap:8px;padding:7px 5px;text-decoration:none;color:var(--ink);border-radius:6px;font-size:.86rem}nav a:hover{background:var(--teal)}
+nav b,.number{font:700 .82rem ui-monospace,Consolas,monospace;color:var(--green)}nav b{margin-top:3px}
+article{padding:clamp(16px,3.6vw,29px);margin-bottom:13px}article:target{border-color:#168d72}
+.meta{display:flex;gap:11px;align-items:center;color:var(--muted);font-size:.84rem}.number{padding:3px 7px;background:var(--teal);border-radius:4px}
+article h2{line-height:1.25;margin:10px 0 8px;font-size:clamp(1.22rem,3vw,1.68rem)}article p{margin:0 0 11px}
+summary,button,select{font:inherit}
+summary,button{list-style:none;cursor:pointer;border:1px solid var(--green);border-radius:7px;padding:6px 12px;background:var(--green);color:white;font-weight:700}
+summary{width:max-content}summary::-webkit-details-marker{display:none}summary:before{content:"＋";margin-right:.35em}details[open] summary:before{content:"−"}
+.hide-label,details[open] .show-label{display:none}details[open] .hide-label{display:inline}
+.sol{border-top:1px solid var(--line);margin-top:16px;padding-top:17px}.sol ol{margin:0;padding-left:1.45rem}.sol li{padding:0 0 9px .27rem}.sol li::marker{color:var(--green);font-weight:700}.sol strong{display:block}.sol li p{margin:3px 0}
+math{display:block;max-width:100%;overflow-x:auto;font-size:1.12em;margin:4px 0 10px}
+figure{margin:7px 0 0;background:#edf5f0;border:1px solid var(--line);border-radius:10px;padding:clamp(10px,3vw,17px)}
+figure h3{font-size:1.04rem;margin:0 0 3px}figure p{font-size:.88rem;color:var(--muted)}canvas{display:block;width:100%;height:auto;aspect-ratio:2;border-radius:8px;background:#122e34}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:7px 11px;margin-top:10px}.controls label{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:.87rem}.controls button{font-size:.86rem}.controls input{width:130px;accent-color:var(--green)}select{max-width:100%;border:1px solid #8fa89e;border-radius:6px;padding:5px;color:var(--ink);background:white}[data-reset]{background:white;color:var(--green)}
+output{display:block;margin-top:8px;font-size:.86rem;font-variant-numeric:tabular-nums;min-height:1.75em}
+footer{padding:16px 0 25px;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr);gap:12px;padding-top:12px}nav{position:static}nav ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.wrap{width:calc(100% - 21px)}header{padding:16px 0 25px}nav a{font-size:.79rem}.controls label{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body><header><div class="wrap"><div class="top"><strong>224 教學・選修物理・GPT 版</strong><a href="https://addielu-phy.github.io/electrostatics-gpt/">回到 12-1・12-2 ↗</a></div>
+<h1>12-3 電位能、<wbr>電位與電位差</h1><p>8 道互動例題。先試作，再展開詳解並操作模擬。</p></div></header>
+<main class="wrap"><nav aria-label="例題目錄"><h2>例題目錄</h2><ol><li><a href="#example-1"><b>01</b>路徑與外力功</a></li><li><a href="#example-2"><b>02</b>兩個正電荷排斥後的速率</a></li><li><a href="#example-3"><b>03</b>小球穿過帶電金屬球</a></li><li><a href="#example-4"><b>04</b>圓軌道與橢圓軌道</a></li><li><a href="#example-5"><b>05</b>電場零點與電位零點</a></li><li><a href="#example-6"><b>06</b>把試驗電荷移入同心金屬球</a></li><li><a href="#example-7"><b>07</b>讓電子束在螢幕上的偏移加倍</a></li><li><a href="#example-8"><b>08</b>接通導線後兩球如何分配電荷</a></li></ol></nav>
+<section aria-label="例題與詳解"><article id="example-1"><div class="meta"><span class="number">例題 1</span><span>講義 12-25～12-26</span></div>
+<h2>路徑與外力功</h2><p>固定電荷 Q＝−2.0×10⁻⁶ C，移動的電荷 q＝＋4.0×10⁻³ C。A、B 都距 Q 5 m，C 距 Q 15 m。求緩慢移動 q 時，（1）A → C 的外力功，（2）A → C → B 的外力總功。</p>
+<details><summary><span class="show-label">顯示詳解</span><span class="hide-label">收合詳解</span></summary>
+<div class="sol"><ol><li><strong>判斷功的正負</strong><p>緩慢移動時動能不變，外力功等於電位能的增量。Q 與 q 異號，庫侖力朝內；由 A 往外移到 C，外力需沿移動方向分量做正功。</p><math display="block"><mrow><msub><mi>W</mi><mrow><mtext>外</mtext></mrow></msub><mo>=</mo><mo>−</mo><msub><mi>W</mi><mrow><mtext>電</mtext></mrow></msub><mo>=</mo><mo>Δ</mo><mi>U</mi><mo>,</mo><mo> </mo><mi>U</mi><mo>(</mo><mi>r</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>k</mi><mi>Q</mi><mi>q</mi></mrow><mrow><mi>r</mi></mrow></mfrac></mrow></math></li>
+<li><strong>算出兩個半徑的電位能</strong><p>取無窮遠的電位能為零。用 k＝9.0×10⁹ N·m²/C² 得 kQq＝−72 J·m，因此 A、B 的電位能都是 −14.4 J，C 的電位能為 −4.8 J。</p><math display="block"><mrow><msub><mi>W</mi><mrow><mi>A</mi><mo>→</mo><mi>C</mi></mrow></msub><mo>=</mo><mo>(</mo><mo>−</mo><mn>4.8</mn><mo>)</mo><mo>−</mo><mo>(</mo><mo>−</mo><mn>14.4</mn><mo>)</mo><mo>=</mo><mo>+</mo><mn>9.6</mn><mspace width="0.22em"/><mrow><mtext>J</mtext></mrow></mrow></math></li>
+<li><strong>兩段功相加</strong><p>C → B 的外力功為 −9.6 J，總功為 0 J。也可以直接用終點減起點。只要起迄相同，外力緩慢搬運所需的功就相同。</p><math display="block"><mrow><msub><mi>W</mi><mrow><mi>A</mi><mo>→</mo><mi>C</mi><mo>→</mo><mi>B</mi></mrow></msub><mo>=</mo><msub><mi>U</mi><mi>B</mi></msub><mo>−</mo><msub><mi>U</mi><mi>A</mi></msub><mo>=</mo><mn>0</mn></mrow></math></li></ol>
+<figure class="lab" aria-labelledby="lab-1"><h3 id="lab-1">互動模擬</h3><p>選擇經過 C 或沿等位圓的路徑，查看途中累計功。</p>
+<canvas width="620" height="310" role="img" aria-label="A、B、C 的位置與庫侖力">A、B、C 的位置與庫侖力</canvas>
+<div class="controls"><label>模擬條件 <select><option value="0">A → C → B</option><option value="1">等位圓 A → B</option></select></label>
+<label>模擬進度 <input type="range" min="0" max="1" step="0.001" value="0"></label>
+<button type="button" data-play>播放</button><button type="button" data-reset>重設</button></div><output aria-live="off"></output></figure>
+</div></details></article>
+<article id="example-2"><div class="meta"><span class="number">例題 2</span><span>講義 12-26</span></div>
+<h2>兩個正電荷排斥後的速率</h2><p>兩個點電荷都是 ＋Q，其中一個固定。另一個質量為 m，由距固定電荷 r 處靜止釋放。它到達距離 8r 時，速率為何？</p>
+<details><summary><span class="show-label">顯示詳解</span><span class="hide-label">收合詳解</span></summary>
+<div class="sol"><ol><li><strong>列初態與末態</strong><p>初態動能為零，電位能為 kQ²/r。斥力向外，距離增長使電位能降低，固定電荷的位置不動。</p><math display="block"><mrow><msub><mi>U</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><mi>k</mi><msup><mi>Q</mi><mn>2</mn></msup></mrow><mrow><mi>r</mi></mrow></mfrac><mo>,</mo><mo> </mo><msub><mi>U</mi><mi>f</mi></msub><mo>=</mo><mfrac><mrow><mi>k</mi><msup><mi>Q</mi><mn>2</mn></msup></mrow><mrow><mn>8</mn><mi>r</mi></mrow></mfrac></mrow></math></li>
+<li><strong>使用能量守恆</strong><p>位能減少量全部變成移動電荷的動能。</p><math display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mn>7</mn><mi>k</mi><msup><mi>Q</mi><mn>2</mn></msup></mrow><mrow><mn>8</mn><mi>r</mi></mrow></mfrac><mo>,</mo><mo> </mo><mi>v</mi><mo>=</mo><mfrac><mrow><mi>Q</mi></mrow><mrow><mn>2</mn></mrow></mfrac><msqrt><mrow><mfrac><mrow><mn>7</mn><mi>k</mi></mrow><mrow><mi>m</mi><mi>r</mi></mrow></mfrac></mrow></msqrt></mrow></math></li>
+<li><strong>用無窮遠速率檢查</strong><p>無窮遠仍有有限的速率上限。達到 8r 時已取得初始電位能的 7/8，所以速率約為上限的 93.5%。</p><math display="block"><mrow><mfrac><mrow><mi>v</mi></mrow><mrow><msub><mi>v</mi><mo>∞</mo></msub></mrow></mfrac><mo>=</mo><msqrt><mrow><mfrac><mrow><mn>7</mn></mrow><mrow><mn>8</mn></mrow></mfrac></mrow></msqrt></mrow></math></li></ol>
+<figure class="lab" aria-labelledby="lab-2"><h3 id="lab-2">互動模擬</h3><p>拖動進度，觀察排斥力與能量長條。兩個長條使用相同尺度。</p>
+<canvas width="620" height="310" role="img" aria-label="排斥力和兩種能量長條">排斥力和兩種能量長條</canvas>
+<div class="controls">
+<label>模擬進度 <input type="range" min="0" max="1" step="0.001" value="0"></label>
+<button type="button" data-play>播放</button><button type="button" data-reset>重設</button></div><output aria-live="off"></output></figure>
+</div></details></article>
+<article id="example-3"><div class="meta"><span class="number">例題 3</span><span>講義 12-27</span></div>
+<h2>小球穿過帶電金屬球</h2><p>半徑 3 m 的金屬球帶 ＋0.2 C。將質量 3.0×10⁻⁸ kg、電量 −1.0 μC 的小球從距球心 4 m 處靜止釋放。球上有一條沿直徑的理想細孔，求小球從一側球面穿到另一側球面的時間。</p>
+<details><summary><span class="show-label">顯示詳解</span><span class="hide-label">收合詳解</span></summary>
+<div class="sol"><ol><li><strong>球外加速到球面</strong><p>球外電位為 kQ/r。負電荷靠近時電位上升，電位能下降。由電位能的減少量得到進入球面時的動能。</p><math display="block"><mrow><mi>K</mi><mo>=</mo><mi>k</mi><mi>Q</mi><mo>|</mo><mi>q</mi><mo>|</mo><mo>(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn><mspace width="0.22em"/><mrow><mtext>m</mtext></mrow></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn><mspace width="0.22em"/><mrow><mtext>m</mtext></mrow></mrow></mfrac><mo>)</mo><mo>=</mo><mn>150</mn><mspace width="0.22em"/><mrow><mtext>J</mtext></mrow></mrow></math></li>
+<li><strong>孔內近似等速</strong><p>採用題目的細孔模型，忽略開口邊緣場，孔內軸向電場近似為零，速度維持入孔時的數值。</p><math display="block"><mrow><mi>v</mi><mo>=</mo><msqrt><mrow><mfrac><mrow><mn>2</mn><mi>K</mi></mrow><mrow><mi>m</mi></mrow></mfrac></mrow></msqrt><mo>=</mo><mn>1.0</mn><mo>×</mo><msup><mn>10</mn><mn>5</mn></msup><mspace width="0.22em"/><mrow><mtext>m/s</mtext></mrow></mrow></math></li>
+<li><strong>以直徑除以速率</strong><p>題目計時起點在球面，釋放點到近側球面的時間另計。</p><math display="block"><mrow><mi>t</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>R</mi></mrow><mrow><mi>v</mi></mrow></mfrac><mo>=</mo><mn>6.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>5</mn></mrow></msup><mspace width="0.22em"/><mrow><mtext>s</mtext></mrow></mrow></math></li></ol>
+<figure class="lab" aria-labelledby="lab-3"><h3 id="lab-3">互動模擬</h3><p>觀察球外加速、孔內等速。橘色表示電力，淺藍色表示速度。</p>
+<canvas width="620" height="310" role="img" aria-label="穿過球體時的速度與受力">穿過球體時的速度與受力</canvas>
+<div class="controls">
+<label>模擬進度 <input type="range" min="0" max="1" step="0.001" value="0"></label>
+<button type="button" data-play>播放</button><button type="button" data-reset>重設</button></div><output aria-live="off"></output></figure>
+</div></details></article>
+<article id="example-4"><div class="meta"><span class="number">例題 4</span><span>講義 12-27～12-28</span></div>
+<h2>圓軌道與橢圓軌道</h2><p>固定 ＋Q 在紙面，質量 m 的 −Q 由相距 b 處沿切線順時針射出。（1）若軌道為圓，求速率。（2）若初速為 v₀、橢圓的最遠距離為 a，說明角動量守恆並求其量值與方向。（3）若初速為圓軌道速率的 √(3/2) 倍，求最遠點速率與 a。</p>
+<details><summary><span class="show-label">顯示詳解</span><span class="hide-label">收合詳解</span></summary>
+<div class="sol"><ol><li><strong>圓軌道的庫侖力提供向心加速度</strong><p>庫侖吸引力的大小等於所需向心力。</p><math display="block"><mrow><mfrac><mrow><mi>k</mi><msup><mi>Q</mi><mn>2</mn></msup></mrow><mrow><msup><mi>b</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>m</mi><msubsup><mi>v</mi><mi>c</mi><mn>2</mn></msubsup></mrow><mrow><mi>b</mi></mrow></mfrac><mo>,</mo><mo> </mo><msub><mi>v</mi><mi>c</mi></msub><mo>=</mo><msqrt><mrow><mfrac><mrow><mi>k</mi><msup><mi>Q</mi><mn>2</mn></msup></mrow><mrow><mi>m</mi><mi>b</mi></mrow></mfrac></mrow></msqrt></mrow></math></li>
+<li><strong>橢圓軌道同時守恆 L 與能量</strong><p>庫侖力平行位置向量，對 ＋Q 的力矩為零。所以 L＝mbv₀，順時針對應垂直進入紙面。兩拱點速度皆切向，故 av_A＝bv₀。帶入能量方程並約去 a−b（橢圓時非零）。</p><math display="block"><mrow><mfrac><mrow><mi>m</mi><msubsup><mi>v</mi><mn>0</mn><mn>2</mn></msubsup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>−</mo><mfrac><mrow><mi>k</mi><msup><mi>Q</mi><mn>2</mn></msup></mrow><mrow><mi>b</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>m</mi><msubsup><mi>v</mi><mi>A</mi><mn>2</mn></msubsup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>−</mo><mfrac><mrow><mi>k</mi><msup><mi>Q</mi><mn>2</mn></msup></mrow><mrow><mi>a</mi></mrow></mfrac></mrow></math></li>
+<li><strong>代入題設的初速</strong><p>由能量式得 v₀²＝2kQ²a/[mb(a＋b)]。因此 L 也可寫成第一式。令 β 為初速平方除以圓軌道速率的平方，本題 β＝3/2，代入第二式求得 a＝3b、v_A＝v₀/3。</p><math display="block"><mrow><mi>L</mi><mo>=</mo><msqrt><mrow><mfrac><mrow><mn>2</mn><mi>m</mi><mi>k</mi><msup><mi>Q</mi><mn>2</mn></msup><mi>a</mi><mi>b</mi></mrow><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></mfrac></mrow></msqrt><mo>,</mo><mo> </mo><mfrac><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>β</mi></mrow><mrow><mn>2</mn><mo>−</mo><mi>β</mi></mrow></mfrac></mrow></math></li></ol>
+<figure class="lab" aria-labelledby="lab-4"><h3 id="lab-4">互動模擬</h3><p>比較圓與橢圓軌道。橘箭頭指向力心，藍箭頭沿軌跡切線。</p>
+<canvas width="620" height="310" role="img" aria-label="軌跡及速度和庫侖力箭頭">軌跡及速度和庫侖力箭頭</canvas>
+<div class="controls"><label>模擬條件 <select><option value="0">圓軌道</option><option value="1">題設橢圓</option><option value="2">較長橢圓</option></select></label>
+<label>模擬進度 <input type="range" min="0" max="1" step="0.001" value="0"></label>
+<button type="button" data-play>播放</button><button type="button" data-reset>重設</button></div><output aria-live="off"></output></figure>
+</div></details></article>
+<article id="example-5"><div class="meta"><span class="number">例題 5</span><span>講義 12-28</span></div>
+<h2>電場零點與電位零點</h2><p>判斷哪些敘述正確。（A）電場是零的點，電位必為零。（B）電位是零的點，電場必為零。（C）電位為零時仍可能有電場。（D）若同一連通區域處處電場為零，則區域內電位相同。（E）同一點可以同時有零電場與零電位。</p>
+<details><summary><span class="show-label">顯示詳解</span><span class="hide-label">收合詳解</span></summary>
+<div class="sol"><ol><li><strong>兩個等量正電荷檢查 A</strong><p>中點的電場向量等大反向，但以無窮遠為零時，兩項電位同號。a 是中點到任一電荷的距離。A 錯。</p><math display="block"><mrow><mi>E</mi><mo>=</mo><mn>0</mn><mo>,</mo><mo> </mo><mi>V</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>k</mi><mi>Q</mi></mrow><mrow><mi>a</mi></mrow></mfrac></mrow></math></li>
+<li><strong>等量異號電荷檢查 B、C</strong><p>中點的電位互相抵消，兩個電場都指向負電荷。B 錯、C 對。</p><math display="block"><mrow><mi>V</mi><mo>=</mo><mn>0</mn><mo>,</mo><mo> </mo><mi>E</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>k</mi><mi>Q</mi></mrow><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac></mrow></math></li>
+<li><strong>連通區域與四電荷對稱</strong><p>若區域內電場處處為零，沿內部路徑積分得到零電位差，D 對。在 x 軸等距放兩個 ＋Q、在 y 軸等距放兩個 −Q，原點電位與電場皆為零，E 對。正確選項 C、D、E。</p><math display="block"><mrow><mo>Δ</mo><mi>V</mi><mo>=</mo><mo>−</mo><mo>∫</mo><mover accent="true"><mrow><mi>E</mi></mrow><mo>→</mo></mover><mo>·</mo><mrow><mtext>d</mtext></mrow><mover accent="true"><mrow><mi>r</mi></mrow><mo>→</mo></mover></mrow></math></li></ol>
+<figure class="lab" aria-labelledby="lab-5"><h3 id="lab-5">互動模擬</h3><p>切換電荷排列，沿 x 軸掃描。注意電場箭頭與電位讀值的差別。</p>
+<canvas width="620" height="310" role="img" aria-label="電荷配置和合電場">電荷配置和合電場</canvas>
+<div class="controls"><label>模擬條件 <select><option value="0">兩個正電荷</option><option value="1">一正一負</option><option value="2">四電荷對稱</option></select></label>
+<label>探測位置 <input type="range" min="0" max="1" step="0.001" value="0.5"></label>
+<button type="button" data-play>播放</button><button type="button" data-reset>重設</button></div><output aria-live="off"></output></figure>
+</div></details></article>
+<article id="example-6"><div class="meta"><span class="number">例題 6</span><span>講義 12-29</span></div>
+<h2>把試驗電荷移入同心金屬球</h2><p>半徑 a 的內導體帶 ＋Q，半徑 b 的同心薄球殼帶 −Q，且 b＞a。將很小的正電荷 ＋q 從無窮遠緩慢送到球心。求外力功。</p>
+<details><summary><span class="show-label">顯示詳解</span><span class="hide-label">收合詳解</span></summary>
+<div class="sol"><ol><li><strong>各球殼分別算電位</strong><p>球殼內任一點的電位等於球面電位。內導體貢獻 kQ/a，外殼貢獻 −kQ/b，兩者加總得到球心電位。</p><math display="block"><mrow><mi>V</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mi>k</mi><mi>Q</mi><mo>(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>a</mi></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>b</mi></mrow></mfrac><mo>)</mo></mrow></math></li>
+<li><strong>以位能差算功</strong><p>令無窮遠電位為零，忽略小試驗電荷及搬運通道的擾動。正電荷由零電位移到正電位，外力功為正。</p><math display="block"><mrow><msub><mi>W</mi><mrow><mtext>外</mtext></mrow></msub><mo>=</mo><mi>q</mi><mo>Δ</mo><mi>V</mi><mo>=</mo><mi>k</mi><mi>Q</mi><mi>q</mi><mo>(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>a</mi></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>b</mi></mrow></mfrac><mo>)</mo></mrow></math></li>
+<li><strong>沿半徑分三段</strong><p>兩球之間，內球的貢獻依 1/r 改變，外殼的貢獻恒為 −kQ/b。內球內部電位固定；殼外總電荷為零，電位也是零。兩個球面上電位連續，電場可能跳變。</p><math display="block"><mrow><mi>V</mi><mo>(</mo><mi>r</mi><mo>)</mo><mo>=</mo><mi>k</mi><mi>Q</mi><mo>(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>r</mi></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>b</mi></mrow></mfrac><mo>)</mo><mo> </mo><mo>(</mo><mi>a</mi><mo>&lt;</mo><mi>r</mi><mo>&lt;</mo><mi>b</mi><mo>)</mo></mrow></math></li></ol>
+<figure class="lab" aria-labelledby="lab-6"><h3 id="lab-6">互動模擬</h3><p>由殼外往內拖曳，對照球體剖面、電場和電位曲線。</p>
+<canvas width="620" height="310" role="img" aria-label="同心球與電位曲線">同心球與電位曲線</canvas>
+<div class="controls"><label>模擬條件 <select><option value="0">a/b＝0.35</option><option value="1">a/b＝0.50</option><option value="2">a/b＝0.70</option></select></label>
+<label>模擬進度 <input type="range" min="0" max="1" step="0.001" value="0"></label>
+<button type="button" data-play>播放</button><button type="button" data-reset>重設</button></div><output aria-live="off"></output></figure>
+</div></details></article>
+<article id="example-7"><div class="meta"><span class="number">例題 7</span><span>講義 12-29</span></div>
+<h2>讓電子束在螢幕上的偏移加倍</h2><p>電子由靜止經電壓 V₁ 加速後平行射入兩金屬板之間。板間電壓量值 V₂、板距 d、板長 L₁、出板至螢幕的距離 L₂。要讓螢幕上的偏向位移加倍，應加倍其中哪一個量？</p>
+<details><summary><span class="show-label">顯示詳解</span><span class="hide-label">收合詳解</span></summary>
+<div class="sol"><ol><li><strong>求水平速率與橫向加速度</strong><p>電子帶負電，加速度方向與板間電場相反。水平速度不變，板內與板外的時間分別等於 L₁/vₓ 與 L₂/vₓ。</p><math display="block"><mrow><msub><mi>v</mi><mi>x</mi></msub><mo>=</mo><msqrt><mrow><mfrac><mrow><mn>2</mn><mi>e</mi><msub><mi>V</mi><mn>1</mn></msub></mrow><mrow><mi>m</mi></mrow></mfrac></mrow></msqrt><mo>,</mo><mo> </mo><mo>|</mo><msub><mi>a</mi><mi>y</mi></msub><mo>|</mo><mo>=</mo><mfrac><mrow><mi>e</mi><msub><mi>V</mi><mn>2</mn></msub></mrow><mrow><mi>m</mi><mi>d</mi></mrow></mfrac></mrow></math></li>
+<li><strong>加上板外的漂移</strong><p>板間偏移為 a_y t₁²/2。出板後維持橫向速度 a_y t₁，漂移再增加 a_y t₁t₂。取偏移的量值。</p><math display="block"><mrow><mi>y</mi><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mn>2</mn></msub></mrow><mrow><mn>2</mn><mi>d</mi><msub><mi>V</mi><mn>1</mn></msub></mrow></mfrac><mo>(</mo><mfrac><mrow><msubsup><mi>L</mi><mn>1</mn><mn>2</mn></msubsup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><msub><mi>L</mi><mn>1</mn></msub><msub><mi>L</mi><mn>2</mn></msub><mo>)</mo></mrow></math></li>
+<li><strong>逐一比較加倍的效果</strong><p>加倍 V₂ 時兩個項都加倍。加倍 V₁ 或 d 會使偏移減半；加倍 L₁ 使偏移超過兩倍，加倍 L₂ 使偏移增加但不到兩倍。結論選 V₂（原題 B），前提為未撞板且可忽略邊緣電場。</p></li></ol>
+<figure class="lab" aria-labelledby="lab-7"><h3 id="lab-7">互動模擬</h3><p>逐項加倍。灰色虛線表示基準軌跡，綠色表示當前軌跡。</p>
+<canvas width="620" height="310" role="img" aria-label="板內偏向與板外漂移">板內偏向與板外漂移</canvas>
+<div class="controls"><label>模擬條件 <select><option value="0">基準條件</option><option value="1">V₁ 加倍</option><option value="2">V₂ 加倍</option><option value="3">d 加倍</option><option value="4">L₁ 加倍</option><option value="5">L₂ 加倍</option></select></label>
+<label>模擬進度 <input type="range" min="0" max="1" step="0.001" value="0"></label>
+<button type="button" data-play>播放</button><button type="button" data-reset>重設</button></div><output aria-live="off"></output></figure>
+</div></details></article>
+<article id="example-8"><div class="meta"><span class="number">例題 8</span><span>講義 12-30</span></div>
+<h2>接通導線後兩球如何分配電荷</h2><p>兩相距很遠的金屬球半徑為 r、2r，起初分別帶 −q、Q。用長導線接通並達到靜電平衡，忽略導線上儲存的電荷。求小球最後所帶的電量。</p>
+<details><summary><span class="show-label">顯示詳解</span><span class="hide-label">收合詳解</span></summary>
+<div class="sol"><ol><li><strong>導線接通後達到等電位</strong><p>兩球相距遠，忽略另一球對本球表面電位的貢獻。令 Q_s、Q_L 為兩球最後的有號電量。</p><math display="block"><mrow><mfrac><mrow><mi>k</mi><msub><mi>Q</mi><mi>s</mi></msub></mrow><mrow><mi>r</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>k</mi><msub><mi>Q</mi><mi>L</mi></msub></mrow><mrow><mn>2</mn><mi>r</mi></mrow></mfrac><mo>,</mo><mo> </mo><msub><mi>Q</mi><mi>L</mi></msub><mo>=</mo><mn>2</mn><msub><mi>Q</mi><mi>s</mi></msub></mrow></math></li>
+<li><strong>用電荷守恆解聯立</strong><p>總電量為 Q−q。若 Q＝q，兩球都中和；若 Q＜q，平衡時兩球都帶負電。</p><math display="block"><mrow><msub><mi>Q</mi><mi>s</mi></msub><mo>=</mo><mfrac><mrow><mi>Q</mi><mo>−</mo><mi>q</mi></mrow><mrow><mn>3</mn></mrow></mfrac><mo>,</mo><mo> </mo><msub><mi>Q</mi><mi>L</mi></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mo>(</mo><mi>Q</mi><mo>−</mo><mi>q</mi><mo>)</mo></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math></li>
+<li><strong>由電位判斷電子的移動方向</strong><p>起初小球電位較低、帶負電；大球電位較高、帶正電。電子往大球移動，其電位能降低。達到等電位後停止淨轉移。動畫只呈現分布變化，進度沒有對應實際秒數。</p></li></ol>
+<figure class="lab" aria-labelledby="lab-8"><h3 id="lab-8">互動模擬</h3><p>改變大球初始電荷，比較平衡時的正、負與中和三種結果。</p>
+<canvas width="620" height="310" role="img" aria-label="兩球與電子轉移">兩球與電子轉移</canvas>
+<div class="controls"><label>模擬條件 <select><option value="0">Q/q＝2</option><option value="1">Q/q＝1</option><option value="2">Q/q＝0.4</option></select></label>
+<label>模擬進度 <input type="range" min="0" max="1" step="0.001" value="0"></label>
+<button type="button" data-play>播放</button><button type="button" data-reset>重設</button></div><output aria-live="off"></output></figure>
+</div></details></article></section></main>
+<footer class="wrap">教材依據為張峻輔老師《第十二章 靜電學》（2026-11-18 版），講義頁碼 12-25～12-30。題幹為重述，圖解與動畫為自製。<br>高雄中學物理教學・盧政良・GPT 版</footer>
+<noscript><p class="wrap">啟用 JavaScript 即可操作模擬。</p></noscript>
+<script>
+'use strict';
+const TAU=2*Math.PI;
+const aqua='#57dec2', orange='#ffc193', blue='#8dc8ff', gray='#a6b8bd', pink='#ff9cbb', dark='#122e34';
+const f=(n,d=2)=>(Math.abs(n)<.5*10**(-d)?0:n).toFixed(d);
+
+function motionTime(start,end,speed,base){
+  const distance=Array.from({length:401},(_,i)=>base(i/400));
+  const samples=distance.map(speed), cumulative=[0];
+  for(let i=1;i<distance.length;i++)cumulative.push(cumulative[i-1]+2*Math.abs(distance[i]-distance[i-1])/(samples[i]+samples[i-1]));
+  return t=>{
+    if(t<=0)return start;
+    if(t>=1)return end;
+    const at=t*cumulative.at(-1);
+    let left=0,right=distance.length-1;
+    while(right-left>1){const mid=(left+right)>>1;if(cumulative[mid]<at)left=mid;else right=mid;}
+    return distance[left]+(distance[right]-distance[left])*(at-cumulative[left])/(cumulative[right]-cumulative[left]);
+  };
+}
+const recoil=motionTime(1,8,r=>Math.sqrt(1-1/r),t=>1+7*t*t);
+const tunnelV=x=>Math.sqrt(2*1800*(1/Math.max(3,Math.abs(x))-1/4)/3e-8);
+const tunnel=motionTime(4,-3,tunnelV,t=>t<=.25?4-16*t*t:3-8*(t-.25));
+
+function physics(n,t,j){
+  switch(n){
+    case 0:{const r=j?5:t<.5?5+20*t:25-20*t;
+      return {r, phi:j?-.85*(1-t):t<.5?-.85*(1-2*t):0, U:-72/r, W:14.4-72/r};}
+    case 1:{const r=recoil(t);
+      return {r,U:1/r,K:1-1/r,v:Math.sqrt(1-1/r)};}
+    case 2:{const x=tunnel(t);
+      return {x,v:tunnelV(x),elapsed:Math.max(0,3-x)*10};}
+    case 3:{const s=[1,Math.sqrt(1.5),1.29][j],p=s*s,e=p-1,far=p/(1-e),mean=t*TAU;
+      let eccentric=mean;
+      for(let i=0;i<12;i++) eccentric-=(eccentric-e*Math.sin(eccentric)-mean)/(1-e*Math.cos(eccentric));
+      const theta=Math.atan2(Math.sqrt(1-e*e)*Math.sin(eccentric),Math.cos(eccentric)-e);
+      return {theta,far,p,e,r:p/(1+e*Math.cos(theta)),vx:-Math.sin(theta)/s,vy:(e+Math.cos(theta))/s};}
+    case 4:{const x=1.44*(t-.5),sources=[[-1,0,1],[1,0,j===1?-1:1]];
+      if(j===2)sources.push([0,1,-1],[0,-1,-1]);
+      let V=0,E=0;
+      for(const [a,b,q] of sources){const r=Math.hypot(x-a,b); V+=q/r;E+=q*(x-a)/r**3;}
+      return {x,sources,V,E};}
+    case 5:{const a=[.35,.50,.70][j],r=1.6*(1-t),potential=x=>1/Math.max(a,Math.min(1,x))-1;
+      return {a,r,potential,V:potential(r),E:r>a&&r<1?1/r**2:0,surface:Math.min(Math.abs(r-a),Math.abs(r-1))<.001};}
+    case 6:{const l=j===4?2:1,L=j===5?2:1,d=j===3?2:1,end=l+L,c=.065*(j===2?2:1)/(d*(j===1?2:1));
+      const y=x=>c*(x<=l?x*x/2:l*(x-l/2));
+      return {l,d,end,y,x:t*end,ratio:y(end)/(.065*1.5)};}
+    case 7:{const Q=[2,1,.4][j],move=(1+(Q-1)/3)*t*t*(3-2*t),a=-1+move,b=Q-move;
+      return {a,b,dV:b/2-a};}
+  }
+}
+function draw(c,n,t,j){
+  const s=physics(n,t,j);
+  const text=(value,x,y,color='#e9f7f5',size=17)=>{
+    c.fillStyle=color;c.font='600 '+size+'px system-ui, sans-serif';c.fillText(value,x,y);
+  };
+  function line(points,color=gray,width=2,dash=[]){
+    c.beginPath();c.moveTo(...points[0]);points.slice(1).forEach(p=>c.lineTo(...p));
+    c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.stroke();c.setLineDash([]);
+  }
+  function circle(x,y,r,color,fill=false){
+    c.beginPath();c.arc(x,y,r,0,TAU);c[fill?'fillStyle':'strokeStyle']=color;
+    if(fill)c.fill();else {c.lineWidth=2;c.stroke();}
+  }
+  function charge(x,y,sign,color=pink){
+    circle(x,y,13,color,true);text(sign,x-5,y+6,dark,17);
+  }
+  function arrow(x,y,dx,dy,color=orange){
+    if(Math.hypot(dx,dy)<3)return;
+    const a=Math.atan2(dy,dx),X=x+dx,Y=y+dy;
+    line([[x,y],[X,Y]],color,2.5);
+    line([[X-9*Math.cos(a-.47),Y-9*Math.sin(a-.47)],[X,Y],[X-9*Math.cos(a+.47),Y-9*Math.sin(a+.47)]],color,2.5);
+  }
+  const curve=(fn,max=1)=>Array.from({length:101},(_,i)=>fn(i*max/100));
+  c.fillStyle=dark;c.fillRect(0,0,620,310);
+  switch(n){
+    case 0:{
+      const polar=(r,a)=>[265+15*r*Math.cos(a),175+15*r*Math.sin(a)];
+      circle(265,175,75,'#42656e');
+      line(curve(u=>{const a=physics(0,u,j);return polar(a.r,a.phi);}),aqua,2,[5,5]);
+      charge(265,175,'−',blue);text('Q',244,209);
+      for(const [r,a,id] of [[5,-.85,'A'],[5,0,'B'],[15,0,'C']]){
+        const [x,y]=polar(r,a);circle(x,y,4,gray,true);text(id,x+9,y-14);
+      }
+      const [x,y]=polar(s.r,s.phi);
+      charge(x,y,'+',aqua);arrow(x,y,-36*Math.cos(s.phi),-36*Math.sin(s.phi));
+      text('橘：庫侖力',24,282,orange);
+      return '距 Q '+f(s.r,1)+' m　｜　電位能 '+f(s.U,1)+' J　｜　自 A 累計外力功 '+f(s.W,1)+' J';
+    }
+    case 1:{
+      const x=66+58*s.r;
+      line([[66,110],[575,110]],gray,1);charge(66,110,'+');charge(x,110,'+',aqua);
+      arrow(x+16,110,Math.max(4,47/s.r**2),0);
+      text('固定 ＋Q',35,73);text('橘：排斥力',470,73,orange);
+      for(const [v,y,color,title] of [[s.U,207,pink,'電位能 U'],[s.K,265,aqua,'動能 K']]){
+        c.fillStyle='#385761';c.fillRect(44,y,530,12);c.fillStyle=color;c.fillRect(44,y,530*v,12);
+        text(title,44,y-9,color);
+      }
+      return '距離 '+f(s.r)+' r　｜　U/U₀＝'+f(s.U)+'　｜　K/U₀＝'+f(s.K)+'　｜　v/v∞＝'+f(s.v,3);
+    }
+    case 2:{
+      circle(310,155,130,blue);circle(310,155,128,'#234952',true);
+      c.fillStyle=dark;c.fillRect(177,143,266,24);
+      line([[120,155],[520,155]],gray,1,[4,6]);
+      text('近側',430,127);text('遠側',159,127);text('孔道長度 6 m',249,209);
+      const x=310+130*s.x/3;
+      charge(x,155,'−',aqua);
+      if(s.x>3)arrow(x-9,155,-29,0);
+      if(t>0)arrow(x,184,-42*s.v/1e5,0,blue);
+      return (s.x>3?'球外加速':'孔內等速')+'　｜　速率 '+f(s.v,0)+' m/s　｜　入孔後經過 '+f(s.elapsed,1)+' μs';
+    }
+    case 3:{
+      const scale=Math.min(105,350/(1+s.far),124/Math.sqrt(s.p/(1-s.e*s.e)));
+      const center=[411,151],X=(r,a)=>[center[0]+scale*r*Math.cos(a),center[1]+scale*r*Math.sin(a)];
+      line(curve(a=>X(s.p/(1+s.e*Math.cos(a)),a),TAU),aqua);
+      charge(...center,'+');
+      const pos=X(s.r,s.theta);
+      line([center,pos],gray,1,[4,5]);charge(...pos,'−',aqua);
+      arrow(...pos,s.vx*34,s.vy*34,blue);
+      const len=Math.max(12,48/s.r**2);
+      arrow(...pos,-len*Math.cos(s.theta),-len*Math.sin(s.theta));
+      if(j){const [x,y]=X(s.far,Math.PI);text('A',x-5,y-15);}
+      text('⊗ 角動量入紙面',30,283);
+      return '距力心 '+f(s.r)+' b　｜　速率 '+f(Math.hypot(s.vx,s.vy),3)+' v꜀　｜　最遠距離 '+f(s.far)+' b';
+    }
+    case 4:{
+      line([[80,150],[541,150]],gray,1,[5,5]);line([[310,28],[310,270]],gray,1,[5,5]);
+      s.sources.forEach(([x,y,q])=>charge(310+105*x,150-105*y,q>0?'+':'−',q>0?pink:blue));
+      const x=310+105*s.x;circle(x,150,6,aqua,true);arrow(x,150,Math.sign(s.E)*Math.min(76,25*Math.abs(s.E)),0);
+      text('原點',291,180,gray);text('橘：合電場',26,280,orange);
+      return 'x/a＝'+f(s.x)+'　｜　V/(kQ/a)＝'+f(s.V)+'　｜　Eₓ/(kQ/a²)＝'+f(s.E);
+    }
+    case 5:{
+      circle(133,163,74,blue);circle(133,163,74*s.a,pink);
+      text('外殼 −Q',34,63,blue);text('內球 ＋Q',76,263,pink);
+      const x=133+74*s.r;
+      charge(x,163,'+',aqua);
+      if(s.E)arrow(x+10,163,Math.min(40,12*s.E),0);
+      const X=x=>316+165*x,Y=y=>243-90*y;
+      line([[316,52],[316,243],[589,243]],gray,1);
+      text('V / (kQ/b)',317,40);text('r/b',554,272,gray);
+      line([[X(s.a),53],[X(s.a),241]],pink,1,[4,5]);
+      line([[X(1),53],[X(1),241]],blue,1,[4,5]);
+      line(curve(r=>[X(r),Y(s.potential(r))],1.6),aqua,2.5);circle(X(s.r),Y(s.V),5,aqua,true);
+      text('a',X(s.a)-4,270,pink);text('b',X(1)-4,270,blue);
+      return 'r/b＝'+f(s.r)+'　｜　V/(kQ/b)＝'+f(s.V)+'　｜　外力功/(kQq/b)＝'+f(s.V)+'　｜　'+(s.surface?'球面：兩側場強不同':'E/(kQ/b²)＝'+f(s.E));
+    }
+    case 6:{
+      const X=x=>68+x*157,Y=y=>156-y*161,h=51*s.d;
+      line([[X(0),156],[X(s.end),156]],gray,1,[4,5]);
+      line([[X(0),156-h],[X(s.l),156-h]],pink,4);
+      line([[X(0),156+h],[X(s.l),156+h]],blue,4);
+      text('+',45,162-h,pink);text('−',45,162+h,blue);
+      arrow(104,140,0,39);text('E',116,181,orange);
+      line([[X(s.end),42],[X(s.end),258]],gray,3);
+      text('螢幕',X(s.end)-18,28);
+      if(j){const base=physics(6,0,0);line(curve(x=>[X(x),Y(base.y(x))],2),gray,1.5,[4,5]);}
+      line(curve(x=>[X(x),Y(s.y(x))],s.end),aqua,2.5);
+      charge(X(s.x),Y(s.y(s.x)),'−',aqua);
+      return '板內偏移 / 基準總偏移＝'+f(s.y(s.l)/(.065*1.5),3)+'　｜　螢幕偏移 / 基準總偏移＝'+f(s.ratio,3);
+    }
+    case 7:{
+      const sign=n=>Math.abs(n)<1e-8?'0':n>0?'+':'−';
+      line([[170,149],[392,149]],t?aqua:gray,2,t?[]:[5,5]);
+      circle(128,149,42,blue);circle(476,149,84,pink);
+      charge(128,149,sign(s.a),blue);charge(476,149,sign(s.b),pink);
+      text('小球 r',103,218);text('大球 2r',439,257);
+      if(t>0&&t<1){
+        arrow(202,121,151,0,blue);text('電子移動',230,101,blue);
+        circle(170+222*t,149,5,blue,true);
+      }
+      return 'Q小/q＝'+f(s.a)+'　｜　Q大/q＝'+f(s.b)+'　｜　V小/(kq/r)＝'+f(s.a)+'　｜　V大/(kq/r)＝'+f(s.b/2)+'　｜　有號電位差＝'+f(s.dV);
+    }
+  }
+}
+function attach(document,window){
+  document.querySelectorAll('.lab').forEach((lab,n)=>{
+    const canvas=lab.querySelector('canvas'),context=canvas.getContext('2d');
+    const density=Math.min(window.devicePixelRatio||1,2);
+    canvas.width=620*density;canvas.height=310*density;context.scale(density,density);
+    const select=lab.querySelector('select'),track=lab.querySelector('input'),out=lab.querySelector('output');
+    const play=lab.querySelector('[data-play]'),reset=lab.querySelector('[data-reset]');
+    const initial=n===4?.5:0,duration=n===3?8500:5200;
+    let frame=null,start=null;
+    const paint=()=>{
+      out.textContent=draw(context,n,+track.value,+(select?.value??0));
+      track.setAttribute('aria-valuetext',Math.round(100*track.value)+'%');
+    };
+    function stop(){
+      if(frame!==null)window.cancelAnimationFrame(frame);
+      frame=null;start=null;play.textContent='播放';
+    }
+    function step(now){
+      start??=now-(+track.value)*duration;
+      track.value=String(Math.min(1,(now-start)/duration));paint();
+      if(+track.value===1)stop();else frame=window.requestAnimationFrame(step);
+    }
+    const restart=()=>{stop();track.value=String(initial);paint();};
+    play.addEventListener('click',()=>{
+      if(frame!==null){stop();return;}
+      if(+track.value===1)track.value='0';
+      play.textContent='暫停';frame=window.requestAnimationFrame(step);
+    });
+    reset.addEventListener('click',restart);
+    select?.addEventListener('change',restart);
+    track.addEventListener('input',()=>{stop();paint();});
+    const details=lab.closest('details');
+    details.addEventListener('toggle',()=>{if(!details.open)stop();});
+    restart();
+  });
+}
+
+attach(document,window);</script></body></html>
