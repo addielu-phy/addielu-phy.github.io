@@ -25,7 +25,7 @@ const WORKS = [
 {
   "id": "physics-arena-gpt",
   "title": "物理攻防實驗室｜高中必修物理（GPT版）",
-  "desc": "教師跨章選題、投影 QR Code，學生手機分隊答題。內建 56 題與解析，提供章節戰報、CSV 與個人練習。",
+  "desc": "教師跨章選題、投影 QR Code，學生手機分隊答題。內建 7 個單元共 140 題，含 84 道學測改編、官方原卷連結與解題說明，提供課堂戰報、CSV 與個人練習。",
   "url": "https://addielu-phy.github.io/physics-arena-gpt/",
   "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/physics-arena-gpt",
   "cat": "課程工具",
