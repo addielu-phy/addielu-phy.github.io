@@ -89,7 +89,7 @@ const WORKS = [
 {
   "id": "claude-sims",
   "title": "Claude 版互動物理模擬總庫",
-  "desc": "高中與國中物理的 Claude 版互動教材目錄。滑輪九題、電場五例、木箱傾倒、槓桿、地科圖解與高雄段考古題索引都從這裡進去。",
+  "desc": "高中與國中物理的 Claude 版互動教材目錄。滑輪九題、電場五例、12-3 電位八例題與九類題、木箱傾倒、槓桿、地科圖解與高雄段考古題索引都從這裡進去。",
   "url": "https://addielu-phy.github.io/claude-sims/",
   "repo": "https://github.com/addielu-phy/claude-sims",
   "cat": "課程工具",
@@ -99,7 +99,7 @@ const WORKS = [
     "高中物理",
     "總目錄"
   ],
-  "date": "2026-11",
+  "date": "2026-12",
   "spotlight": true,
   "featured": false
 },
