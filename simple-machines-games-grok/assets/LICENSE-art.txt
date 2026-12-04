@@ -1,0 +1,23 @@
+本目錄的圖來自下列公眾領域（CC0）素材，課堂使用時已縮圖或改色。角色動作是原作者的逐格圖，不是本站重繪。
+
+1. Samurai Character
+   作者：Segel
+   https://opengameart.org/content/samurai-character
+   授權：CC0 1.0（https://creativecommons.org/publicdomain/zero/1.0/）
+   使用：英雄的待機、跑步、攻擊、受傷、倒下。各隊衣服在遊戲裡改色。
+
+2. Tiny Factory
+   作者：Kenney（www.kenney.nl）
+   https://kenney.nl/assets/tiny-factory
+   亦見 https://opengameart.org/content/tiny-factory
+   授權：CC0 1.0
+   使用：工廠背景的機械方塊。
+
+3. Particle Pack
+   作者：Kenney（www.kenney.nl）
+   https://kenney.nl/assets/particle-pack
+   亦見 https://opengameart.org/content/particle-pack-80-sprites
+   授權：CC0 1.0
+   使用：火花、煙、斬擊、火焰、魔法光。已縮成較小的 PNG。
+
+三隻魔王（槓桿、滑輪、齒輪）是本頁用程式畫的原創角色，不是上述素材裡的圖。

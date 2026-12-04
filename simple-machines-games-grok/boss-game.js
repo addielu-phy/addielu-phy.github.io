@@ -3,122 +3,357 @@
   var FONT = '"Noto Sans TC","WenQuanYi Micro Hei","Microsoft JhengHei",sans-serif';
   var NAMES = ['紅隊', '黃隊', '綠隊', '藍隊'];
   var COLORS = [0xe23d4a, 0xf0a202, 0x1f9d6a, 0x3d7eff];
-  var KEYS = ['KeyA', 'KeyL', 'KeyZ', 'KeyM'];
-  var TOPICS = { lever: '槓桿重擊', pulley: '滑輪鉤索', wheel: '輪軸旋風', incline: '斜面衝刺', screw: '螺旋鑽', work: '功的爆發' };
+  var RGB = [[226, 61, 74], [240, 162, 2], [31, 157, 106], [61, 126, 255]];
+  var TOPICS = { lever: '槓桿重槌', pulley: '滑輪鉤索', wheel: '輪軸旋風', incline: '斜面衝刺', screw: '螺旋鑽', work: '功的爆發' };
+  var HERO_N = { idle: 4, run: 4, atk: 4, hurt: 3, dead: 4 };
+  var BOSS_HP = [168, 140, 140];
 
-  function style(size, color, wrap) {
-    var s = { fontFamily: FONT, fontSize: size + 'px', color: color || '#172033', fontStyle: '700' };
-    if (wrap) s.wordWrap = { width: wrap };
-    return s;
+  function style(size, color) {
+    return { fontFamily: FONT, fontSize: size + 'px', color: color || '#172033', fontStyle: '700' };
   }
 
-  function paintBox(g, w, h, fill, line) {
+  function wrapKeep(text, width, fontPx) {
+    var canvas = wrapKeep._c || (wrapKeep._c = document.createElement('canvas'));
+    var ctx = canvas.getContext('2d');
+    ctx.font = '700 ' + fontPx + 'px ' + FONT;
+    var punct = '？?。！!，、；;：:）)」』';
+    var lines = [];
+    var line = '';
+    var i;
+    for (i = 0; i < text.length; i++) {
+      var ch = text.charAt(i);
+      if (ch === '\n') { lines.push(line); line = ''; continue; }
+      var test = line + ch;
+      if (line && ctx.measureText(test).width > width) { lines.push(line); line = ch; }
+      else line = test;
+    }
+    if (line) lines.push(line);
+    for (i = lines.length - 1; i > 0; i--) {
+      if (lines[i].length === 1 && punct.indexOf(lines[i]) >= 0) {
+        lines[i - 1] += lines[i];
+        lines.splice(i, 1);
+      }
+    }
+    return lines.join('\n');
+  }
+
+  function paintBox(g, w, h, fill) {
     g.clear();
     g.fillStyle(fill, 1);
-    g.lineStyle(4, line == null ? 0x1a2332 : line, 1);
+    g.lineStyle(4, 0x1a140f, 1);
     g.fillRoundedRect(-w / 2, -h / 2, w, h, 16);
     g.strokeRoundedRect(-w / 2, -h / 2, w, h, 16);
   }
 
-  function makeHero(scene, color, kind) {
-    var c = scene.add.container(0, 0);
-    var shadow = scene.add.ellipse(0, 58, 78, 16, 0x000000, 0.28);
-    var weapon;
-    if (kind === 'lever') weapon = scene.add.rectangle(34, 6, 54, 10, 0xc9853a).setStrokeStyle(3, 0x1a2332);
-    else if (kind === 'pulley') weapon = scene.add.circle(36, 0, 14, 0xf7fbff).setStrokeStyle(4, 0x1a2332);
-    else if (kind === 'incline') weapon = scene.add.triangle(36, 8, 0, 28, 36, 0, 36, 28, 0xd7dde6).setStrokeStyle(3, 0x1a2332);
-    else weapon = scene.add.circle(36, 4, 16, 0xdbe7ff).setStrokeStyle(4, 0x1a2332);
-    var body = scene.add.rectangle(0, 16, 48, 56, color).setStrokeStyle(4, 0x1a2332);
-    var head = scene.add.circle(0, -28, 20, color).setStrokeStyle(4, 0x1a2332);
-    var e1 = scene.add.circle(-7, -30, 3.2, 0x172033);
-    var e2 = scene.add.circle(7, -30, 3.2, 0x172033);
-    c.add([shadow, weapon, body, head, e1, e2]);
-    c.weapon = weapon;
+  function recolor(scene, key, team) {
+    var src = scene.textures.get(key).getSourceImage();
+    var c = document.createElement('canvas');
+    c.width = Math.round(src.width / 2);
+    c.height = Math.round(src.height / 2);
+    var ctx = c.getContext('2d');
+    ctx.drawImage(src, 0, 0, c.width, c.height);
+    var img = ctx.getImageData(0, 0, c.width, c.height);
+    var d = img.data;
+    var col = RGB[team];
+    for (var i = 0; i < d.length; i += 4) {
+      var r = d[i], g = d[i + 1], b = d[i + 2], a = d[i + 3];
+      if (a > 20 && b > r + 18 && b > g + 5 && b > 70) {
+        var lum = (r + g + b) / 3 / 255;
+        d[i] = Math.min(255, col[0] * lum * 1.35);
+        d[i + 1] = Math.min(255, col[1] * lum * 1.35);
+        d[i + 2] = Math.min(255, col[2] * lum * 1.35);
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    var nk = key + '_t' + team;
+    if (scene.textures.exists(nk)) scene.textures.remove(nk);
+    scene.textures.addCanvas(nk, c);
+  }
+
+  function gearPath(g, teeth, r) {
+    g.beginPath();
+    for (var i = 0; i < teeth * 2; i++) {
+      var a = (i / (teeth * 2)) * Math.PI * 2 - Math.PI / 2;
+      var rr = i % 2 === 0 ? r : r * 0.74;
+      var x = Math.cos(a) * rr;
+      var y = Math.sin(a) * rr;
+      if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+    }
+    g.closePath();
+  }
+
+  function body(g, x, y, w, h, c1, c2) {
+    var grd = g.createLinearGradient(x - w / 2, y, x + w / 2, y);
+    grd.addColorStop(0, c1);
+    grd.addColorStop(0.42, c2);
+    grd.addColorStop(1, c1);
+    g.beginPath();
+    g.ellipse(x, y, w / 2, h / 2, 0, 0, Math.PI * 2);
+    g.fillStyle = grd;
+    g.fill();
+    g.lineWidth = 8;
+    g.strokeStyle = '#1a120c';
+    g.stroke();
+    g.beginPath();
+    g.ellipse(x - w * 0.16, y - h * 0.18, w * 0.14, h * 0.1, -0.5, 0, Math.PI * 2);
+    g.fillStyle = 'rgba(255,255,255,0.32)';
+    g.fill();
+  }
+
+  function face(g, y) {
+    g.fillStyle = '#1a120c';
+    g.beginPath(); g.ellipse(-22, y, 9, 8, 0, 0, 6.3); g.fill();
+    g.beginPath(); g.ellipse(22, y, 9, 8, 0, 0, 6.3); g.fill();
+    g.fillStyle = '#fff8e8';
+    g.fillRect(-26, y - 4, 6, 4);
+    g.fillRect(16, y - 4, 6, 4);
+    g.strokeStyle = '#1a120c';
+    g.lineWidth = 6;
+    g.lineCap = 'round';
+    g.beginPath(); g.moveTo(-38, y - 20); g.lineTo(-10, y - 12); g.stroke();
+    g.beginPath(); g.moveTo(38, y - 20); g.lineTo(10, y - 12); g.stroke();
+    g.lineWidth = 5;
+    g.beginPath(); g.moveTo(-14, y + 24); g.lineTo(0, y + 18); g.lineTo(16, y + 24); g.stroke();
+  }
+
+  function paintBoss(kind, pose, frame) {
+    var c = document.createElement('canvas');
+    c.width = 520;
+    c.height = 560;
+    var g = c.getContext('2d');
+    g.translate(300, 520);
+    if (pose === 'down') { g.rotate(-0.18); g.translate(18, 8); }
+    else if (pose === 'hurt') g.translate(22, 6);
+    else if (pose === 'attack') g.translate(-16, 0);
+    if (pose === 'idle' && frame === 1) g.translate(0, -10);
+    g.fillStyle = 'rgba(0,0,0,0.3)';
+    g.beginPath(); g.ellipse(0, 16, 120, 18, 0, 0, 6.3); g.fill();
+    if (kind === 0) drawLeverBoss(g, pose, frame);
+    else if (kind === 1) drawPulleyBoss(g, pose, frame);
+    else drawGearBoss(g, pose, frame);
     return c;
   }
 
-  function makeBoss(scene, index) {
-    var c = scene.add.container(0, 0);
-    var shadow = scene.add.ellipse(0, 92, 150, 22, 0x000000, 0.3);
-    var bodyColor = [0x8a3d32, 0x31507a, 0x4a2d6b][index];
-    var body = scene.add.ellipse(0, 28, index === 1 ? 150 : 132, index === 1 ? 150 : 128, bodyColor).setStrokeStyle(6, 0x1a2332);
-    var head = scene.add.circle(0, -62, index === 2 ? 48 : 42, bodyColor).setStrokeStyle(6, 0x1a2332);
-    var e1 = scene.add.circle(-14, -66, 6, 0xfff4c2);
-    var e2 = scene.add.circle(16, -66, 6, 0xfff4c2);
-    var p1 = scene.add.circle(-14, -66, 2.4, 0x172033);
-    var p2 = scene.add.circle(16, -66, 2.4, 0x172033);
-    var prop;
-    if (index === 0) {
-      prop = scene.add.container(0, -112);
-      prop.add(scene.add.rectangle(0, 0, 156, 16, 0xf0a202).setStrokeStyle(4, 0x1a2332));
-      prop.add(scene.add.triangle(0, 18, -18, 2, 18, 2, 0, 22, 0x172033));
-      prop.add(scene.add.rectangle(-70, -2, 20, 24, 0xc9853a).setStrokeStyle(3, 0x1a2332));
-      prop.add(scene.add.rectangle(70, -2, 20, 24, 0xe23d4a).setStrokeStyle(3, 0x1a2332));
-    }
-    else if (index === 1) {
-      prop = scene.add.container(0, -8);
-      prop.add(scene.add.circle(-58, -20, 18, 0xf7fbff).setStrokeStyle(4, 0x1a2332));
-      prop.add(scene.add.circle(58, -20, 18, 0xf7fbff).setStrokeStyle(4, 0x1a2332));
-    } else {
-      prop = scene.add.circle(0, -118, 16, 0xf0a202).setStrokeStyle(4, 0x1a2332);
-    }
-    var arm = scene.add.rectangle(78, 24, 70, 16, 0x172033).setStrokeStyle(3, 0x1a2332);
-    var armL = scene.add.rectangle(-78, 24, 70, 16, 0x172033).setStrokeStyle(3, 0x1a2332);
-    var brow = scene.add.rectangle(0, -80, 36, 6, 0x1a2332);
-    var mouth = scene.add.rectangle(0, -46, 18, 6, 0x1a2332);
-    c.add([shadow, arm, armL, body, head, brow, mouth, e1, e2, p1, p2, prop]);
-    c.prop = prop;
-    c.arm = arm;
-    c.eyes = [p1, p2];
-    return c;
+  function plate(g, x, y, w, h, c1, c2) {
+    var grd = g.createLinearGradient(x, y, x + w, y + h);
+    grd.addColorStop(0, c2);
+    grd.addColorStop(1, c1);
+    g.beginPath();
+    g.moveTo(x + 16, y);
+    g.lineTo(x + w - 16, y);
+    g.quadraticCurveTo(x + w, y, x + w, y + 16);
+    g.lineTo(x + w - 8, y + h);
+    g.lineTo(x + 8, y + h);
+    g.lineTo(x, y + 16);
+    g.quadraticCurveTo(x, y, x + 16, y);
+    g.closePath();
+    g.fillStyle = grd;
+    g.fill();
+    g.lineWidth = 8;
+    g.strokeStyle = '#1a120c';
+    g.stroke();
+    g.fillStyle = 'rgba(255,255,255,0.22)';
+    g.fillRect(x + 14, y + 10, w * 0.22, 8);
+  }
+
+  function drawLeverBoss(g, pose, frame) {
+    body(g, -48, -36, 44, 64, '#4a241c', '#8a4034');
+    body(g, 52, -36, 44, 64, '#4a241c', '#8a4034');
+    plate(g, -110, -210, 220, 160, '#6a2c24', '#c45a48');
+    body(g, 0, -248, 70, 70, '#e0b090', '#f3d0b0');
+    body(g, -130, -160, 40, 64, '#3d241c', '#6a4030');
+    body(g, 0, -300, 156, 120, '#efc09a', '#f6d7bc');
+    g.fillStyle = '#5c241c';
+    g.beginPath(); g.moveTo(-70, -360); g.lineTo(-20, -400); g.lineTo(-10, -340); g.fill();
+    g.stroke();
+    g.beginPath(); g.moveTo(70, -360); g.lineTo(20, -400); g.lineTo(10, -340); g.fill();
+    g.stroke();
+    face(g, -308);
+    g.save();
+    var ang = pose === 'attack' ? 2.15 : 2.55 - frame * 0.1;
+    g.translate(-100, -190);
+    g.rotate(ang);
+    g.fillStyle = '#e0b15a';
+    g.strokeStyle = '#1a120c';
+    g.lineWidth = 9;
+    g.beginPath();
+    g.rect(0, -18, 280, 36);
+    g.fill(); g.stroke();
+    g.fillStyle = '#e8eef5';
+    g.beginPath();
+    g.rect(230, -40, 78, 80);
+    g.fill(); g.stroke();
+    g.fillStyle = '#8d5a2b';
+    g.fillRect(8, -10, 18, 20);
+    g.restore();
+  }
+
+  function drawPulleyBoss(g, pose, frame) {
+    body(g, -46, -30, 40, 80, '#1b3358', '#3a6eae');
+    body(g, 50, -30, 40, 80, '#1b3358', '#3a6eae');
+    plate(g, -100, -250, 200, 200, '#163056', '#4c8ed0');
+    body(g, 0, -340, 130, 120, '#f0c7a4', '#f8e0c8');
+    face(g, -348);
+    var rot = frame * 0.8 + (pose === 'attack' ? 1 : 0);
+    [-120, 120].forEach(function (x, i) {
+      g.save();
+      g.translate(x, -230);
+      g.rotate(i ? -rot : rot);
+      g.fillStyle = '#f7fbff';
+      g.strokeStyle = '#1a120c';
+      g.lineWidth = 9;
+      g.beginPath(); g.arc(0, 0, 48, 0, 6.3); g.fill(); g.stroke();
+      g.beginPath(); g.arc(0, 0, 16, 0, 6.3); g.stroke();
+      g.strokeStyle = '#c9853a';
+      g.lineWidth = 7;
+      g.beginPath(); g.moveTo(-28, 0); g.lineTo(28, 0); g.stroke();
+      g.restore();
+    });
+    g.strokeStyle = '#f6f1e6';
+    g.lineWidth = 9;
+    g.lineCap = 'round';
+    g.beginPath();
+    g.moveTo(-120, -182);
+    g.bezierCurveTo(-40, -80, 40, -80, 120, -182);
+    g.stroke();
+    g.beginPath();
+    g.moveTo(-120, -278);
+    g.quadraticCurveTo(0, -420, 120, -278);
+    g.stroke();
+    g.lineWidth = 6;
+    g.strokeStyle = '#8d6a43';
+    g.beginPath();
+    g.moveTo(0, -420);
+    g.lineTo(0, -250);
+    g.stroke();
+  }
+
+  function drawGearBoss(g, pose, frame) {
+    body(g, -48, -32, 42, 70, '#3a2456', '#6a3d92');
+    body(g, 52, -32, 42, 70, '#3a2456', '#6a3d92');
+    plate(g, -115, -240, 230, 190, '#24143c', '#8a56b8');
+    body(g, 0, -330, 140, 128, '#e7b48a', '#f6d3b4');
+    face(g, -338);
+    var rot = frame * 0.5 + (pose === 'attack' ? 0.7 : 0);
+    g.save();
+    g.translate(0, -150);
+    g.rotate(rot);
+    g.fillStyle = '#f0a202';
+    g.strokeStyle = '#1a120c';
+    g.lineWidth = 8;
+    gearPath(g, 8, 72);
+    g.fill(); g.stroke();
+    g.fillStyle = '#24143c';
+    g.beginPath(); g.arc(0, 0, 18, 0, 6.3); g.fill();
+    g.restore();
+    g.save();
+    g.translate(130, -250);
+    g.rotate(-rot * 1.4);
+    g.fillStyle = '#d7dde8';
+    g.strokeStyle = '#1a120c';
+    g.lineWidth = 7;
+    gearPath(g, 6, 36);
+    g.fill(); g.stroke();
+    g.restore();
+    g.save();
+    g.translate(-130, -90);
+    g.rotate(rot * 1.2);
+    g.fillStyle = '#c9853a';
+    g.strokeStyle = '#1a120c';
+    g.lineWidth = 7;
+    gearPath(g, 6, 32);
+    g.fill(); g.stroke();
+    g.restore();
   }
 
   function Battle() { Phaser.Scene.call(this, 'battle'); }
   Battle.prototype = Object.create(Phaser.Scene.prototype);
   Battle.prototype.constructor = Battle;
 
+  Battle.prototype.preload = function () {
+    var self = this;
+    ['idle', 'run', 'atk', 'hurt', 'dead'].forEach(function (name) {
+      for (var i = 0; i < HERO_N[name]; i++) self.load.image(name + '_' + i, 'assets/hero/' + name + '_' + i + '.png');
+    });
+    this.load.spritesheet('factory', 'assets/factory/tilemap_packed.png', { frameWidth: 16, frameHeight: 16 });
+    ['circle_05', 'flare_01', 'spark_04', 'smoke_05', 'star_01', 'slash_02', 'flame_01', 'magic_03', 'dirt_02'].forEach(function (n) {
+      self.load.image('fx_' + n, 'assets/fx/' + n + '.png');
+    });
+  };
+
   Battle.prototype.create = function () {
     var self = this;
-    this.bg = this.add.graphics();
-    this.bars = this.add.graphics().setDepth(4);
-    this.flash = this.add.rectangle(0, 0, 10, 10, 0xffffff).setDepth(30).setAlpha(0);
-    this.bossRoot = makeBoss(this, 0).setDepth(3);
-    this.heroes = [0, 1, 2, 3].map(function (i) {
-      var kind = ['lever', 'pulley', 'incline', 'wheel'][i];
-      var h = makeHero(self, COLORS[i], kind).setDepth(3);
-      h.homeX = 0;
-      h.homeY = 0;
-      return h;
-    });
-    this.qText = this.add.text(0, 0, '', style(28, '#f7f1e4', 520)).setDepth(6);
-    this.whyText = this.add.text(0, 0, '', style(18, '#ffe08a', 520)).setDepth(6);
-    this.phaseLabel = this.add.text(0, 0, '', style(18, '#9ecbff')).setDepth(6);
-    this.titleText = this.add.text(36, 36, '格鬥打魔王', style(64, '#fffdf8')).setDepth(6);
-    this.subText = this.add.text(40, 112, 'grok 版  ·  盧政良\n搶答鍵  A   L   Z   M\n作答鍵  1   2   3   4', style(22, '#d5def0')).setDepth(6);
-    this.comboText = this.add.text(0, 0, '', style(40, '#ffe14a')).setDepth(8).setStroke('#1a2332', 6);
-    this.clockText = this.add.text(0, 0, '', style(26, '#ffe14a')).setDepth(8).setStroke('#1a2332', 5);
+    if (this.textures.exists('factory')) this.textures.get('factory').setFilter(Phaser.Textures.FilterMode.NEAREST);
+    for (var t = 0; t < 4; t++) {
+      ['idle', 'run', 'atk', 'hurt', 'dead'].forEach(function (name) {
+        for (var i = 0; i < HERO_N[name]; i++) recolor(self, name + '_' + i, t);
+      });
+    }
+    for (var b = 0; b < 3; b++) {
+      [['idle', 2], ['attack', 2], ['hurt', 1], ['down', 1]].forEach(function (pair) {
+        for (var f = 0; f < pair[1]; f++) {
+          var key = 'boss' + b + '_' + pair[0] + '_' + f;
+          if (self.textures.exists(key)) self.textures.remove(key);
+          self.textures.addCanvas(key, paintBoss(b, pair[0] === 'attack' ? 'attack' : pair[0], f));
+        }
+      });
+    }
+    this.bg = this.add.graphics().setDepth(0);
+    this.decor = [];
+    for (var d = 0; d < 18; d++) {
+      this.decor.push(this.add.image(0, 0, 'factory', (d * 7 + 3) % 40).setDepth(1).setScale(4));
+    }
+    this.floorG = this.add.graphics().setDepth(2);
+    this.boss = this.add.sprite(0, 0, 'boss0_idle_0').setDepth(5).setOrigin(0.5, 0.92);
+    this.boss._anim = 'idle';
+    this.boss._fi = 0;
+    this.heroes = [];
+    for (var h = 0; h < 4; h++) {
+      var sp = this.add.sprite(0, 0, 'idle_0_t' + h).setDepth(6).setOrigin(0.5, 0.86).setFlipX(true);
+      sp.team = h;
+      sp._anim = 'idle';
+      sp._fi = 0;
+      sp._loop = true;
+      this.heroes.push(sp);
+    }
+    this.fx = this.add.graphics().setDepth(12);
+    this.bars = this.add.graphics().setDepth(20);
+    this.vignette = this.add.rectangle(0, 0, 10, 10, 0x07060a).setDepth(30).setAlpha(0);
+    this.letterT = this.add.rectangle(0, 0, 10, 36, 0x07060a).setDepth(31).setVisible(false);
+    this.letterB = this.add.rectangle(0, 0, 10, 36, 0x07060a).setDepth(31).setVisible(false);
+    this.flash = this.add.rectangle(0, 0, 10, 10, 0xffffff).setDepth(32).setAlpha(0);
+    this.qText = this.add.text(0, 0, '', style(26, '#fffdf8')).setDepth(22);
+    this.whyText = this.add.text(0, 0, '', style(18, '#ffe08a')).setDepth(22);
+    this.phaseLabel = this.add.text(0, 0, '', style(18, '#9ecbff')).setDepth(22);
+    this.bossName = this.add.text(0, 0, '', style(22, '#fffdf8')).setDepth(22);
+    this.bossHpText = this.add.text(0, 0, '', style(18, '#ffe08a')).setDepth(22);
+    this.clockText = this.add.text(0, 0, '', style(26, '#ffe14a')).setDepth(23).setStroke('#1a120c', 5);
+    this.banner = this.add.text(0, 0, '', style(54, '#ffe14a')).setDepth(36).setOrigin(0.5).setStroke('#1a120c', 8).setAlpha(0);
+    this.koText = this.add.text(0, 0, 'K.O.', style(92, '#ffe14a')).setDepth(37).setOrigin(0.5).setStroke('#1a120c', 12).setAlpha(0);
+    this.titleText = this.add.text(0, 0, '格鬥打魔王', style(64, '#fffdf8')).setDepth(24);
+    this.subText = this.add.text(0, 0, 'grok 版  ·  盧政良\n搶答鍵  A   L   Z   M\n作答鍵  1   2   3   4', style(22, '#d5def0')).setDepth(24);
+    this.hudText = [];
+    for (var ht = 0; ht < 4; ht++) this.hudText.push(this.add.text(0, 0, '', style(15, '#fffdf8')).setDepth(22));
     this.options = [];
     this.buzzes = [];
     for (var i = 0; i < 4; i++) {
-      this.options.push(this.makeBtn(320, 72, function (idx) { return function () { self.tryAnswer(idx); }; }(i)));
-      this.buzzes.push(this.makeBtn(200, 64, function (idx) { return function () { self.tryBuzz(idx); }; }(i)));
+      this.options.push(this.makeBtn(function (idx) { return function () { self.tryAnswer(idx); }; }(i)));
+      this.buzzes.push(this.makeBtn(function (idx) { return function () { self.tryBuzz(idx); }; }(i)));
     }
-    this.nextBtn = this.makeBtn(220, 58, function () { self.confirm(); });
-    this.titleBtns = [2, 3, 4].map(function (n) {
-      return self.makeBtn(180, 74, function () { self.startMatch(n, false); });
-    });
-    this.turnBtn = this.makeBtn(220, 52, function () { self.turnMode = !self.turnMode; self.layout(); });
-    this.particles = [];
+    this.nextBtn = this.makeBtn(function () { self.confirm(); });
+    this.titleBtns = [2, 3, 4].map(function (n) { return self.makeBtn(function () { self.startMatch(n); }); });
+    this.turnBtn = this.makeBtn(function () { self.turnMode = !self.turnMode; self.layout(); });
     this.floats = [];
-    this.panel = this.add.graphics().setDepth(5);
     this.phase = 'title';
     this.turnMode = false;
     this.teamCount = 2;
+    this.bossIndex = 0;
+    this.koPlayed = [false, false, false];
     this.input.keyboard.on('keydown', function (ev) { self.onKey(ev); });
     this.scale.on('resize', function () { self.layout(); });
     this.layout();
     window.__boss = {
-      start: function (n) { self.startMatch(n, false); },
+      start: function (n) { self.startMatch(n); },
       state: function () { return self.exportState(); },
       clickBuzz: function (i) { self.tryBuzz(i); },
       clickAnswer: function (i) { self.tryAnswer(i); },
@@ -126,16 +361,16 @@
     };
   };
 
-  Battle.prototype.makeBtn = function (w, h, fn) {
-    var c = this.add.container(0, 0).setDepth(7);
+  Battle.prototype.makeBtn = function (fn) {
+    var c = this.add.container(0, 0).setDepth(25);
     c.g = this.add.graphics();
-    c.label = this.add.text(0, 0, '', style(20, '#172033', w - 24)).setOrigin(0.5);
+    c.label = this.add.text(0, 0, '', style(20, '#172033')).setOrigin(0.5);
     c.add([c.g, c.label]);
-    c.boxW = w;
-    c.boxH = h;
-    paintBox(c.g, w, h, 0xfffdf8);
-    c.setSize(w, h);
-    c.setInteractive(new Phaser.Geom.Rectangle(-w / 2, -h / 2, w, h), Phaser.Geom.Rectangle.Contains);
+    c.boxW = 200;
+    c.boxH = 64;
+    paintBox(c.g, 200, 64, 0xfffdf8);
+    c.setSize(200, 64);
+    c.setInteractive(new Phaser.Geom.Rectangle(-100, -32, 200, 64), Phaser.Geom.Rectangle.Contains);
     c.on('pointerdown', fn);
     return c;
   };
@@ -144,8 +379,6 @@
     c.boxW = w;
     c.boxH = h;
     paintBox(c.g, w, h, fill == null ? 0xfffdf8 : fill);
-    c.label.setWordWrapWidth(Math.max(40, w - 28), true);
-    c.label.setFontSize(h < 60 ? 16 : 20);
     c.setSize(w, h);
     c.removeInteractive();
     c.setInteractive(new Phaser.Geom.Rectangle(-w / 2, -h / 2, w, h), Phaser.Geom.Rectangle.Contains);
@@ -157,161 +390,222 @@
     var P = h > w * 1.05;
     this.P = P;
     this.bg.clear();
-    this.bg.fillGradientStyle(0x24365c, 0x1a2744, 0x12182b, 0x0c101c, 1);
+    this.bg.fillGradientStyle(0x3a2a22, 0x243044, 0x141018, 0x0c1016, 1);
     this.bg.fillRect(0, 0, w, h);
-    var floorY = P ? (this.phase === 'title' ? 372 : 248) : h * 0.72;
-    this.bg.fillStyle(0x2a3b52, 1);
-    this.bg.fillRect(0, floorY, w, P ? 64 : 86);
-    this.bg.fillStyle(0x1b2838, 1);
-    this.bg.fillRect(0, floorY, w, 8);
-    this.flash.setPosition(w / 2, h / 2);
-    this.flash.setSize(w, h);
-    if (this.bossRoot) {
-      var titleBoss = P && this.phase === 'title';
-      this.bossRoot.setPosition(P ? w * 0.5 : w * 0.78, titleBoss ? 230 : (P ? 104 : floorY - 86));
-      this.bossRoot.setScale(titleBoss ? 0.52 : (P ? 0.4 : 0.92));
-      if (this.bossRoot.fallen) {
-        this.bossRoot.setAngle(76);
-        this.bossRoot.y += P ? 18 : 36;
-      } else {
-        this.bossRoot.setAngle(0);
-      }
+    this.bg.fillStyle(0xffe2a8, 0.09);
+    this.bg.fillTriangle(w * 0.72, 0, w * 0.5, h * 0.72, w * 0.95, h * 0.72);
+    this.bg.fillStyle(0xb7d4ff, 0.06);
+    this.bg.fillTriangle(w * 0.18, 0, 0, h * 0.7, w * 0.4, h * 0.7);
+    var teamH = P ? 58 : 64;
+    var btnH = P ? 58 : 64;
+    var qSize = P ? 18 : 24;
+    var floorY = P ? Math.round(h * 0.40) : Math.round(h * 0.70);
+    this.floorY = floorY;
+    this.floorG.clear();
+    this.floorG.fillStyle(0x2a2118, 1);
+    this.floorG.fillRect(0, floorY, w, h - floorY);
+    this.floorG.fillStyle(0xc9853a, 1);
+    this.floorG.fillRect(0, floorY, w, 7);
+    this.floorG.fillStyle(0x000000, 0.25);
+    this.floorG.fillRect(0, floorY + 7, w, 18);
+    var nDec = this.decor.length;
+    for (var i = 0; i < nDec; i++) {
+      var tile = this.decor[i];
+      tile.setPosition(20 + (i % 18) * ((w - 20) / 18), floorY - 40);
+      tile.setVisible(this.phase !== 'title' || i < 9);
+      tile.setAlpha(0.9);
     }
-    if (this.titleText) {
-      this.titleText.setFontSize(P ? 34 : 64);
-      this.titleText.setPosition(16, P ? 48 : 28);
-      this.subText.setFontSize(P ? 16 : 22);
-      this.subText.setPosition(16, P ? 96 : 108);
-    }
+    var charH = P ? h * 0.34 : h * 0.46;
     var n = this.phase === 'title' ? 4 : (this.teamCount || 2);
-    var gap = P ? Math.min(this.phase === 'title' ? 86 : 78, (w - 48) / Math.max(1, n - 1)) : 120;
-    var hx = P ? (w - gap * (n - 1)) / 2 : w * 0.22;
-    var hy = P ? (this.phase === 'title' ? 348 : 214) : floorY - 52;
-    for (var i = 0; i < 4; i++) {
-      var hero = this.heroes[i];
-      hero.setVisible(this.phase === 'title' ? true : i < n);
-      hero.homeX = hx + i * gap;
-      hero.homeY = hy;
-      if (this.phase !== 'attack' && this.phase !== 'counter') hero.setPosition(hero.homeX, hero.homeY);
-      hero.setScale(P ? 0.55 : 0.78);
+    var heroVis = Math.min(charH * (n > 2 ? 0.72 : 0.9), P ? h * 0.24 : h * 0.42);
+    var spriteH = heroVis / 0.68;
+    var visW = spriteH * 1.23 * 0.52;
+    var maxGap = n <= 1 ? 0 : ((P ? w - 20 : w * 0.48) / (n - 1));
+    var gap = Math.min(visW * 1.02, maxGap);
+    var hx0 = P ? (w - gap * (n - 1)) / 2 : Math.max(36, w * 0.1);
+    for (var hi = 0; hi < 4; hi++) {
+      var hero = this.heroes[hi];
+      hero.setVisible(this.phase === 'title' ? true : hi < n);
+      hero.homeX = hx0 + hi * gap;
+      hero.homeY = floorY + 6;
+      hero.setDisplaySize(spriteH * 1.23, spriteH);
+      if (!this.animLock) hero.setPosition(hero.homeX, hero.homeY);
     }
-    var qw = P ? w - 28 : Math.min(620, w * 0.5);
-    var qx = P ? 14 : 28;
-    var qy = P ? 328 : 78;
-    var reportTop = P ? 328 : 64;
-    var rx = this.phase === 'result' ? 28 : qx;
-    this.phaseLabel.setPosition(qx, P ? 300 : 48);
-    this.qText.setPosition(rx, this.phase === 'result' ? reportTop : qy);
-    this.qText.setWordWrapWidth(this.phase === 'result' ? (P ? w - 64 : Math.min(480, w * 0.4)) : qw, true);
-    this.qText.setFontSize(this.phase === 'result' ? (P ? 24 : 30) : (P ? 20 : 26));
-    this.whyText.setPosition(rx, this.phase === 'result' ? reportTop + 44 : qy + (P ? 78 : 92));
-    this.whyText.setWordWrapWidth(this.phase === 'result' ? (P ? w - 64 : Math.min(460, w * 0.38)) : qw, true);
-    this.whyText.setFontSize(P ? 16 : 18);
-    this.panel.clear();
-    if (this.phase === 'result') {
-      var pw = P ? w - 20 : Math.min(540, w * 0.44);
-      var ph = P ? 340 : 240;
-      this.panel.fillStyle(0x12182b, 0.92);
-      this.panel.fillRoundedRect(10, reportTop - 16, pw, ph, 18);
-      this.panel.lineStyle(3, 0xf0a202, 1);
-      this.panel.strokeRoundedRect(10, reportTop - 16, pw, ph, 18);
+    if (this.boss) {
+      var bossH = Math.min(h * (P ? 0.40 : 0.52), floorY * (P ? 0.92 : 1));
+      this.boss.setDisplaySize(bossH * 0.92, bossH);
+      this.boss.homeX = P ? w * 0.72 : w * 0.84;
+      this.boss.homeY = P ? floorY * 0.62 : floorY + 4;
+      if (this.phase === 'title') {
+        this.boss.homeX = P ? w * 0.78 : w * 0.78;
+        this.boss.homeY = P ? 150 : floorY + 4;
+        if (P) this.boss.setDisplaySize(120, 132);
+      }
+      if (!this.animLock) this.boss.setPosition(this.boss.homeX, this.boss.homeY);
     }
-    this.comboText.setPosition(P ? w * 0.5 : w * 0.42, P ? h * 0.2 : h * 0.18);
-    var barW = Math.min(520, w - 200);
-    this.clockText.setPosition(22 + barW, 6);
-    this.clockText.setVisible(this.phase === 'buzz' || this.phase === 'answer');
-    this.placeButtons(w, h, P, qx, qw);
-    this.drawBars();
+    var qx = 16;
+    var qy = P ? floorY + 12 : 58;
+    var qw = w - 32;
+    this.phaseLabel.setPosition(qx, P ? floorY + 8 : 40);
+    this.phaseLabel.setFontSize(P ? 15 : 18);
+    this.qText.setPosition(qx, P ? floorY + 30 : 64);
+    this.qText.setFontSize(qSize);
+    this._qw = qw;
+    this._qSize = qSize;
+    if (this.phase === 'result') qy = P ? Math.round(h * 0.46) : 78;
+    if (this._qRaw) this.qText.setText(wrapKeep(this._qRaw, qw, qSize));
+    if (this._whyRaw) {
+      this.whyText.setText(wrapKeep(this._whyRaw, qw, P ? 15 : 18));
+      this.whyText.setFontSize(P ? 15 : 18);
+    }
+    this.qText.setPosition(qx, this.phase === 'result' ? qy : (P ? floorY + 30 : 64));
+    this.whyText.setPosition(qx, this.qText.y + this.qText.height + 4);
+    this.bossName.setFontSize(P ? 16 : 22);
+    this.bossName.setPosition(16, P ? 6 : 12);
+    var barX = P ? 16 : 168;
+    var barW = P ? w - 150 : Math.min(460, w * 0.36);
+    this._barW = barW;
+    this._barX = barX;
+    this.bossHpText.setPosition(barX + barW + 10, P ? 30 : 14);
+    this.clockText.setPosition(P ? w - 78 : barX + barW + 78, P ? floorY + 6 : 8);
+    this.banner.setPosition(w / 2, P ? h * 0.22 : h * 0.28);
+    this.koText.setPosition(w / 2, P ? h * 0.2 : h * 0.32);
+    this.titleText.setFontSize(P ? 36 : 64);
+    this.titleText.setPosition(16, P ? 64 : 36);
+    this.subText.setFontSize(P ? 16 : 22);
+    this.subText.setPosition(16, P ? 112 : 112);
+    this.vignette.setPosition(w / 2, h / 2).setSize(w, h);
+    this.flash.setPosition(w / 2, h / 2).setSize(w, h);
+    this.letterT.setPosition(w / 2, 18).setSize(w, 36);
+    this.letterB.setPosition(w / 2, h - 18).setSize(w, 36);
+    this.placeButtons(w, h, P, floorY, teamH, btnH);
+    this.drawHud();
     this.applyVisibility();
+    if (document.body) document.body.dataset.phase = this.phase === 'title' ? 'menu' : 'battle';
   };
 
-  Battle.prototype.placeButtons = function (w, h, P, qx, qw) {
+  Battle.prototype.placeButtons = function (w, h, P, floorY, teamH, btnH) {
     var self = this;
     var n = this.teamCount || 2;
     if (this.phase === 'title') {
       this.titleBtns.forEach(function (b, i) {
-        var bw = P ? w - 48 : 220;
+        var bw = P ? w - 36 : 240;
         var bh = P ? 64 : 78;
         self.resizeBtn(b, bw, bh, 0xfffdf8);
         b.label.setText((i + 2) + ' 隊開打');
         b.label.setColor('#172033');
-        b.setPosition(P ? w / 2 : 150 + i * 230, P ? 470 + i * 74 : h - 118);
-        b.setVisible(true);
+        b.setPosition(P ? w / 2 : 160 + i * 260, P ? h * 0.48 + i * 78 : h - 150);
       });
-      this.resizeBtn(this.turnBtn, P ? w - 48 : 280, 48, this.turnMode ? 0xf0a202 : 0xfffdf8);
+      this.resizeBtn(this.turnBtn, P ? w - 36 : 280, 48, this.turnMode ? 0xf0a202 : 0xfffdf8);
       this.turnBtn.label.setText(this.turnMode ? '現在：輪流作答' : '現在：搶答（先按先答）');
-      this.turnBtn.setPosition(P ? w / 2 : 150, P ? h * 0.86 : h - 42);
-      this.turnBtn.setVisible(true);
-    } else {
-      this.titleBtns.forEach(function (b) { b.setVisible(false); });
-      this.turnBtn.setVisible(false);
+      this.turnBtn.label.setColor('#172033');
+      this.turnBtn.setPosition(P ? w / 2 : 160, P ? h * 0.48 + 250 : h - 64);
     }
     var showOpt = this.phase === 'answer' || this.phase === 'explain';
-    var optTop = P ? 456 : 168;
-    var optW = P ? w - 28 : Math.min(300, qw / 2 - 8);
-    var optH = P ? 52 : 74;
+    var qBottom = this.whyText.visible ? this.whyText.y + this.whyText.height + 10 : this.qText.y + this.qText.height + 10;
+    var optTop = P ? Math.max(qBottom, floorY + 78) : h - teamH - (btnH * 2 + 16);
+    var optW = P ? w - 28 : Math.min(340, (w - 40) / 2);
+    var optH = P ? Math.max(52, Math.min(64, (h - teamH - optTop - 16) / 4)) : btnH;
     this.options.forEach(function (b, i) {
-      b.setVisible(showOpt);
       if (!showOpt) return;
       var col = P ? 0 : i % 2;
       var row = P ? i : Math.floor(i / 2);
       self.resizeBtn(b, optW, optH, b.fillColor || 0xfffdf8);
-      b.setPosition(P ? w / 2 : qx + optW / 2 + col * (optW + 12), optTop + optH / 2 + row * (optH + 10));
+      var label = b._raw || '';
+      b.label.setText(wrapKeep(label, optW - 28, optH < 58 ? 16 : 18));
+      b.label.setFontSize(optH < 58 ? 16 : 18);
+      b.label.setColor('#172033');
+      b.setPosition(P ? w / 2 : 20 + optW / 2 + col * (optW + 12), optTop + optH / 2 + row * (optH + 8));
     });
     var showBuzz = this.phase === 'buzz' && !this.turnMode;
     this.buzzes.forEach(function (b, i) {
-      b.setVisible(showBuzz && i < n);
-      if (!b.visible) return;
-      var bw = P ? (w - 36) / 2 : 150;
+      if (!(showBuzz && i < n)) return;
+      var bw = P ? (w - 36) / 2 : 160;
       var bh = P ? 70 : 64;
       self.resizeBtn(b, bw, bh, COLORS[i]);
       b.label.setText(NAMES[i] + '  ' + ['A', 'L', 'Z', 'M'][i]);
       b.label.setColor('#fffdf8');
       var col = i % 2;
       var row = Math.floor(i / 2);
-      b.setPosition(P ? w * 0.27 + col * (bw + 12) : qx + bw / 2 + i * (bw + 12), P ? 520 + row * 78 : 230);
+      var y = P ? Math.max(floorY + 90, h - teamH - 160) + row * (bh + 8) : h - teamH - 80;
+      b.setPosition(P ? w * 0.27 + col * (bw + 12) : 24 + bw / 2 + i * (bw + 12), y);
     });
     var showNext = this.phase === 'explain' || this.phase === 'result';
-    this.resizeBtn(this.nextBtn, P ? w - 36 : 240, 56, 0x0c8f7a);
-    this.nextBtn.label.setColor('#fffdf8');
+    this.resizeBtn(this.nextBtn, P ? w - 36 : 240, 52, 0x0c8f7a);
     this.nextBtn.label.setText(this.phase === 'result' ? '再打一場' : '下一題');
-    this.nextBtn.setPosition(P ? w / 2 : w * 0.28, P ? h - 78 : h - 48);
-    this.nextBtn.setVisible(showNext);
+    this.nextBtn.label.setColor('#fffdf8');
+    this.nextBtn.setPosition(P ? w / 2 : w * 0.5, h - teamH - 50);
   };
 
   Battle.prototype.applyVisibility = function () {
     var battle = this.phase !== 'title';
-    this.qText.setVisible(battle);
+    var showQ = battle && this.phase !== 'result' && this.phase !== 'ko';
+    this.qText.setVisible(showQ);
     this.whyText.setVisible(this.phase === 'explain' || this.phase === 'result');
     this.phaseLabel.setVisible(battle && this.phase !== 'result');
-    if (this.titleText) this.titleText.setVisible(this.phase === 'title');
-    if (this.subText) this.subText.setVisible(this.phase === 'title');
-    if (this.bossRoot) this.bossRoot.setVisible(battle || this.phase === 'title');
+    this.bossName.setVisible(battle && this.phase !== 'result');
+    this.bossHpText.setVisible(battle && this.phase !== 'result');
+    this.clockText.setVisible(this.phase === 'buzz' || this.phase === 'answer');
+    this.titleText.setVisible(this.phase === 'title');
+    this.subText.setVisible(this.phase === 'title');
+    this.titleBtns.forEach(function (b) { b.setVisible(false); });
+    this.turnBtn.setVisible(this.phase === 'title');
+    if (this.phase === 'title') this.titleBtns.forEach(function (b) { b.setVisible(true); });
+    var showOpt = this.phase === 'answer' || this.phase === 'explain';
+    this.options.forEach(function (b) { b.setVisible(showOpt); });
+    var n = this.teamCount || 0;
+    var showBuzz = this.phase === 'buzz' && !this.turnMode;
+    this.buzzes.forEach(function (b, i) { b.setVisible(showBuzz && i < n); });
+    this.nextBtn.setVisible(this.phase === 'explain' || this.phase === 'result');
+    this.hudText.forEach(function (t, i) { t.setVisible(battle && i < n); });
+    if (this.boss) this.boss.setVisible(true);
   };
 
-  Battle.prototype.drawBars = function () {
+  Battle.prototype.drawHud = function () {
     if (!this.bars) return;
     var w = this.scale.width || 800;
+    var h = this.scale.height || 600;
     this.bars.clear();
-    if (this.phase === 'title' || this.phase === 'result') return;
-    var bw = Math.min(520, w - 200);
-    var x = 16;
-    this.bars.fillStyle(0x1a2332, 1);
-    this.bars.fillRoundedRect(x, 14, bw, 18, 8);
-    var ratio = this.bossMax ? Math.max(0, this.bossHp / this.bossMax) : 1;
-    this.bars.fillStyle(0xe23d4a, 1);
-    this.bars.fillRoundedRect(x + 2, 16, Math.max(0, (bw - 4) * ratio), 14, 7);
+    if (this.phase === 'title') return;
+    var showBossBar = this.phase !== 'result';
+    var x = this._barX || 200;
+    var bw = this._barW || 400;
+    if (showBossBar) {
+      this.bars.fillStyle(0x1a120c, 1);
+      this.bars.fillRoundedRect(x, 10, bw, 26, 8);
+      var ratio = this.bossMax ? Math.max(0, this.bossHp / this.bossMax) : 1;
+      this.bars.fillStyle(0xe23d4a, 1);
+      this.bars.fillRoundedRect(x + 3, 13, Math.max(0, (bw - 6) * ratio), 20, 7);
+    }
     var n = this.teamCount || 0;
-    if (this.phase === 'title') n = 0;
+    var teamH = this.P ? 58 : 64;
+    var slot = w / Math.max(n, 1);
     for (var i = 0; i < n; i++) {
-      var hero = this.heroes[i];
-      if (!hero || !hero.visible) continue;
-      var hx = hero.homeX - 22;
-      var hy = hero.homeY + (this.P ? 38 : 48);
-      this.bars.fillStyle(0x1a2332, 1);
-      this.bars.fillRoundedRect(hx, hy, 44, 8, 4);
+      var sx = 8 + i * slot;
+      var sy = h - teamH + 6;
+      this.bars.fillStyle(0x1a120c, 0.88);
+      this.bars.fillRoundedRect(sx, sy, slot - 12, teamH - 12, 10);
       this.bars.fillStyle(COLORS[i], 1);
-      this.bars.fillRoundedRect(hx + 1, hy + 1, Math.max(0, 42 * (this.teamHp[i] / 100)), 6, 3);
+      this.bars.fillRoundedRect(sx + 8, sy + 28, Math.max(8, (slot - 36) * (this.teamHp[i] / 100)), 10, 4);
+      var combo = (this.streak >= 2 && this.streakTeam === i) ? '  ' + this.streak + '連' : '';
+      this.hudText[i].setText(NAMES[i] + '  ' + (this.scores ? this.scores[i] : 0) + '分' + combo + '\nHP ' + (this.teamHp ? this.teamHp[i] : 100));
+      this.hudText[i].setPosition(sx + 8, sy + 4);
+      this.hudText[i].setColor('#fffdf8');
+    }
+    if (this.bossName && window.BOSS_STAGES) {
+      var st = window.BOSS_STAGES[this.bossIndex] || window.BOSS_STAGES[0];
+      this.bossName.setText(st.name);
+      this.bossHpText.setText(Math.max(0, this.bossHp | 0) + ' / ' + this.bossMax);
+    }
+  };
+
+  Battle.prototype.setLine = function (which, raw) {
+    if (which === 'q') {
+      this._qRaw = raw;
+      this.qText.setText(wrapKeep(raw, this._qw || 600, this._qSize || 24));
+    } else {
+      this._whyRaw = raw;
+      this.whyText.setText(wrapKeep(raw, this._qw || 600, this.P ? 15 : 18));
     }
   };
 
@@ -330,29 +624,23 @@
     if (!ev || ev.repeat) return;
     var code = ev.code;
     if (this.phase === 'title') {
-      if (code === 'Digit2') this.startMatch(2, false);
-      if (code === 'Digit3') this.startMatch(3, false);
-      if (code === 'Digit4') this.startMatch(4, false);
+      if (code === 'Digit2') this.startMatch(2);
+      if (code === 'Digit3') this.startMatch(3);
+      if (code === 'Digit4') this.startMatch(4);
       if (code === 'KeyT') { this.turnMode = !this.turnMode; this.layout(); }
       return;
     }
-    if (this.phase === 'explain' && (code === 'Enter' || code === 'Space')) { this.confirm(); return; }
-    if (this.phase === 'result' && code === 'Enter') { this.confirm(); return; }
-    var buzz = { KeyA: 0, KeyL: 1, KeyZ: 2, KeyM: 3, Digit1: 0, Digit2: 1, Digit3: 2, Digit4: 3 };
-    if (this.phase === 'buzz' && buzz[code] != null && buzz[code] < this.teamCount && code.indexOf('Digit') !== 0) {
-      this.tryBuzz(buzz[code]);
+    if ((this.phase === 'explain' || this.phase === 'result') && (code === 'Enter' || code === 'Space')) { this.confirm(); return; }
+    var buzz = { KeyA: 0, KeyL: 1, KeyZ: 2, KeyM: 3 };
+    if (this.phase === 'buzz' && buzz[code] != null && buzz[code] < this.teamCount) { this.tryBuzz(buzz[code]); return; }
+    if (this.phase === 'buzz' && !this.turnMode && code.indexOf('Digit') === 0) {
+      var bi = Number(code.replace('Digit', '')) - 1;
+      if (bi >= 0 && bi < this.teamCount) this.tryBuzz(bi);
       return;
     }
-    if (this.phase === 'buzz' && !this.turnMode && buzz[code] != null && code.indexOf('Digit') === 0 && buzz[code] < this.teamCount) {
-      this.tryBuzz(buzz[code]);
-      return;
-    }
-    if ((this.phase === 'answer' || (this.phase === 'buzz' && this.turnMode)) && code.indexOf('Digit') === 0) {
+    if (this.phase === 'answer' && code.indexOf('Digit') === 0) {
       var n = Number(code.replace('Digit', '')) - 1;
-      if (n >= 0 && n < 4) {
-        if (this.phase === 'buzz' && this.turnMode) this.tryBuzz(this.whose);
-        this.tryAnswer(n);
-      }
+      if (n >= 0 && n < 4) this.tryAnswer(n);
     }
   };
 
@@ -361,33 +649,41 @@
     this.scores = [0, 0, 0, 0];
     this.teamHp = [100, 100, 100, 100];
     this.streak = 0;
+    this.streakTeam = 0;
     this.qi = 0;
     this.bossIndex = 0;
     this.down = 0;
     this.log = [];
     this.whose = 0;
+    this.koPlayed = [false, false, false];
+    this.animLock = false;
+    this.heroes.forEach(function (hero) { hero.setAlpha(1); hero._anim = 'idle'; hero._loop = true; });
     this.spawnBoss(0);
-    this.heroes.forEach(function (h, i) { h.setAlpha(1); h.angle = 0; });
     this.phase = 'intro';
     this.phaseLabel.setText(window.BOSS_STAGES[0].title);
-    this.qText.setText(window.BOSS_STAGES[0].name + '  ' + window.BOSS_STAGES[0].line);
-    this.whyText.setText('');
+    this.setLine('q', window.BOSS_STAGES[0].name + '  ' + window.BOSS_STAGES[0].line);
+    this.setLine('why', '');
     this.layout();
     var self = this;
-    this.time.delayedCall(700, function () { self.showBuzz(); });
+    this.boss.x = this.scale.width + 180;
+    this.animLock = true;
+    this.tweens.add({
+      targets: this.boss, x: this.boss.homeX, duration: 520, ease: 'Cubic.Out',
+      onComplete: function () { self.animLock = false; }
+    });
+    this.time.delayedCall(780, function () { self.showBuzz(); });
   };
 
   Battle.prototype.spawnBoss = function (index) {
-    if (this.bossRoot) this.bossRoot.destroy();
-    this.bossRoot = makeBoss(this, index).setDepth(3);
     this.bossIndex = index;
-    this.bossMax = [168, 150, 156][index];
+    this.bossMax = BOSS_HP[index];
     this.bossHp = this.bossMax;
-    this.tweens.add({ targets: this.bossRoot, y: '+=10', duration: 700, yoyo: true, repeat: -1 });
-    if (index === 1 && this.bossRoot.prop && this.bossRoot.prop.list) {
-      this.tweens.add({ targets: this.bossRoot.prop, angle: 360, duration: 2400, repeat: -1 });
-    }
-    this.layout();
+    this.boss.setTexture('boss' + index + '_idle_0');
+    this.boss._anim = 'idle';
+    this.boss._fi = 0;
+    this.boss._loop = true;
+    this.boss.fallen = false;
+    this.boss.setAlpha(1);
   };
 
   Battle.prototype.current = function () {
@@ -395,21 +691,39 @@
   };
 
   Battle.prototype.showBuzz = function () {
-    if (this.qi >= window.BOSS_QUESTIONS.length) { this.finishMatch(false); return; }
+    if (this.qi >= window.BOSS_QUESTIONS.length) { this.finishMatch(this.down >= 3); return; }
     var q = this.current();
-    if (q.stage !== this.bossIndex) {
-      if (this.bossHp > 0) { this.finishMatch(false); return; }
-    }
+    if (q.stage !== this.bossIndex) { this.beginNextBoss(); return; }
     this.phase = 'buzz';
     this.buzzTeam = -1;
     var stage = window.BOSS_STAGES[this.bossIndex];
     this.phaseLabel.setText(stage.name + '  ·  第 ' + (this.qi + 1) + ' / ' + window.BOSS_QUESTIONS.length + ' 題');
-    this.qText.setText(this.turnMode ? (NAMES[this.whose] + ' 輪到你') : '搶答！  A  L  Z  M');
-    this.whyText.setText('');
+    this.setLine('q', this.turnMode ? (NAMES[this.whose] + ' 輪到你') : '搶答！  A  L  Z  M');
+    this.setLine('why', '');
     this.armClock(20000);
     this.layout();
     var self = this;
     if (this.turnMode) this.time.delayedCall(350, function () { if (self.phase === 'buzz') self.tryBuzz(self.whose); });
+  };
+
+  Battle.prototype.beginNextBoss = function () {
+    if (this.bossIndex >= 2) { this.finishMatch(this.down >= 3); return; }
+    this.bossIndex += 1;
+    this.spawnBoss(this.bossIndex);
+    this.phase = 'intro';
+    var stage = window.BOSS_STAGES[this.bossIndex];
+    this.phaseLabel.setText(stage.title);
+    this.setLine('q', stage.name + ' 登場');
+    this.setLine('why', stage.line);
+    this.layout();
+    var self = this;
+    this.boss.x = this.scale.width + 200;
+    this.animLock = true;
+    this.tweens.add({
+      targets: this.boss, x: this.boss.homeX, duration: 560, ease: 'Back.Out',
+      onComplete: function () { self.animLock = false; }
+    });
+    this.time.delayedCall(900, function () { self.showBuzz(); });
   };
 
   Battle.prototype.armClock = function (ms) {
@@ -425,14 +739,11 @@
     this.armClock(12000);
     if (window.SMG2) window.SMG2.beep('buzz');
     var q = this.current();
-    this.qText.setText(q.q);
-    this.whyText.setText(NAMES[i] + ' 作答');
-    var self = this;
+    this.setLine('q', q.q);
+    this.setLine('why', NAMES[i] + ' 作答');
     this.options.forEach(function (b, idx) {
-      b.label.setText(q.options[idx]);
-      b.label.setColor('#172033');
+      b._raw = q.options[idx];
       b.fillColor = 0xfffdf8;
-      self.resizeBtn(b, b.boxW, b.boxH, 0xfffdf8);
     });
     this.layout();
   };
@@ -444,10 +755,10 @@
     var q = this.current();
     this.streak = 0;
     this.log.push({ i: this.qi, ok: false, team: -1, q: q.q, why: q.why, answer: q.options[q.answer] });
-    this.qText.setText(q.q);
-    this.whyText.setText('時間到，沒有人搶答。' + q.why);
+    this.setLine('q', q.q);
+    this.setLine('why', '時間到，沒有人搶答。' + q.why);
     this.options.forEach(function (b, i) {
-      b.label.setText(q.options[i]);
+      b._raw = q.options[i];
       b.fillColor = i === q.answer ? 0xb6f0c2 : 0xfffdf8;
     });
     this.phase = 'explain';
@@ -474,23 +785,24 @@
   Battle.prototype.correct = function () {
     var q = this.current();
     this.streak += 1;
+    this.streakTeam = this.buzzTeam;
     var dmg = this.damageOf();
     this.bossHp = Math.max(0, this.bossHp - dmg);
     this.scores[this.buzzTeam] += 100 * Math.min(this.streak, 5);
     this.log.push({ i: this.qi, ok: true, team: this.buzzTeam, q: q.q, why: q.why, answer: q.options[q.answer] });
     this.phase = 'attack';
     this.layout();
-    this.comboText.setText(this.streak >= 2 ? this.streak + ' HIT' : '');
-    if (window.SMG2) window.SMG2.beep(this.streak >= 2 ? 'combo' : 'hit');
+    if (window.SMG2) window.SMG2.beep(this.streak >= 3 ? 'combo' : 'hit');
     this.lunge(this.buzzTeam, q.topic, dmg);
   };
 
   Battle.prototype.wrong = function () {
     var q = this.current();
     this.streak = 0;
-    this.comboText.setText('');
-    this.teamHp[this.buzzTeam] = Math.max(0, this.teamHp[this.buzzTeam] - 22);
-    this.scores[this.buzzTeam] = Math.max(0, this.scores[this.buzzTeam] - 10);
+    if (this.buzzTeam >= 0) {
+      this.teamHp[this.buzzTeam] = Math.max(0, this.teamHp[this.buzzTeam] - 22);
+      this.scores[this.buzzTeam] = Math.max(0, this.scores[this.buzzTeam] - 10);
+    }
     this.log.push({ i: this.qi, ok: false, team: this.buzzTeam, q: q.q, why: q.why, answer: q.options[q.answer] });
     this.phase = 'counter';
     this.layout();
@@ -498,110 +810,260 @@
     this.bossCounter(this.buzzTeam);
   };
 
+  Battle.prototype.setHeroAnim = function (hero, name, loop) {
+    hero._anim = name;
+    hero._fi = 0;
+    hero._loop = loop !== false;
+    hero._acc = 0;
+    hero.setTexture(name + '_0_t' + hero.team);
+  };
+
+  Battle.prototype.setBossAnim = function (name) {
+    this.boss._anim = name;
+    this.boss._fi = 0;
+    this.boss._loop = name === 'idle';
+    this.boss.setTexture('boss' + this.bossIndex + '_' + name + '_0');
+  };
+
   Battle.prototype.lunge = function (team, topic, dmg) {
     var self = this;
     var hero = this.heroes[team];
-    var dir = this.bossRoot.x > hero.x ? 1 : -1;
+    var boss = this.boss;
+    var dir = boss.homeX > hero.homeX ? 1 : -1;
+      var landX = boss.x - dir * Math.max(160, boss.displayWidth * 0.62);
+    this.animLock = true;
+    this.setHeroAnim(hero, 'run', true);
+    if (this.streak >= 3) this.closeup(TOPICS[topic] || '大招');
     this.tweens.add({
       targets: hero,
-      x: hero.homeX + dir * 36,
-      y: hero.homeY - 28,
-      duration: 140,
+      x: landX,
+      duration: this.streak >= 3 ? 220 : 260,
+      ease: 'Cubic.In',
       onComplete: function () {
-        self.castMove(topic, hero.x, hero.y);
-        self.impact(topic, dmg);
-        self.time.delayedCall(120, function () {
-          self.tweens.add({ targets: hero, x: hero.homeX, y: hero.homeY, duration: 160, onComplete: function () { self.afterHit(true); } });
-        });
+        self.setHeroAnim(hero, 'atk', false);
+        self.castMove(topic, hero, dmg);
       }
     });
   };
 
-  Battle.prototype.castMove = function (topic, x, y) {
-    var color = { lever: 0xc9853a, pulley: 0x7eb6ff, wheel: 0xdbe7ff, incline: 0xb7f0c8, screw: 0xff9ec8, work: 0xffe14a }[topic] || 0xffe14a;
-    var obj = topic === 'lever'
-      ? this.add.rectangle(x, y, 78, 12, color).setStrokeStyle(3, 0x1a2332)
-      : this.add.circle(x, y, 16, color).setStrokeStyle(3, 0x1a2332);
-    obj.setDepth(12);
-    this.tweens.add({
-      targets: obj,
-      x: this.bossRoot.x - 20,
-      y: this.bossRoot.y - 30,
-      angle: topic === 'screw' || topic === 'wheel' ? 540 : 40,
-      duration: 180,
-      onComplete: function () { obj.destroy(); }
+  Battle.prototype.closeup = function (label) {
+    var self = this;
+    this.letterT.setVisible(true);
+    this.letterB.setVisible(true);
+    this.vignette.setAlpha(0.45);
+    this.banner.setText(label);
+    this.banner.setAlpha(1).setScale(0.6);
+    this.tweens.add({ targets: this.banner, scale: 1.05, duration: 160 });
+    this.time.delayedCall(640, function () {
+      self.vignette.setAlpha(0);
+      self.banner.setAlpha(0);
+      self.letterT.setVisible(false);
+      self.letterB.setVisible(false);
     });
+  };
+
+  Battle.prototype.castMove = function (topic, hero, dmg) {
+    var self = this;
+    var boss = this.boss;
+    var big = this.streak >= 3;
+    if (topic === 'lever' || topic === 'work') this.hammer(boss, big, topic);
+    else if (topic === 'pulley') this.rope(boss, big);
+    else if (topic === 'incline') this.ramp(hero, boss);
+    else if (topic === 'wheel') this.whirl(boss, big);
+    else this.drill(hero, boss, big);
+    this.time.delayedCall(topic === 'pulley' ? 280 : 200, function () {
+      self.impact(topic, dmg);
+      self.time.delayedCall(160, function () {
+        self.setHeroAnim(hero, 'run', true);
+        self.tweens.add({
+          targets: hero, x: hero.homeX, y: hero.homeY, duration: 220,
+          onComplete: function () {
+            self.setHeroAnim(hero, 'idle', true);
+            self.animLock = false;
+            self.afterHit();
+          }
+        });
+      });
+    });
+  };
+
+  Battle.prototype.poof = function (obj, props) {
+    var o = obj;
+    this.tweens.add(Object.assign({ targets: o, onComplete: function () { o.destroy(); } }, props));
+  };
+
+  Battle.prototype.fxSprite = function (key, x, y, scale) {
+    var img = this.add.image(x, y, key).setDepth(13).setBlendMode(Phaser.BlendModes.ADD);
+    img.setScale(scale || 0.45);
+    return img;
+  };
+
+  Battle.prototype.hammer = function (boss, big) {
+    var head = this.add.rectangle(boss.x, -30, big ? 86 : 64, big ? 48 : 36, 0xd5dde6).setStrokeStyle(6, 0x1a120c).setDepth(14);
+    var haft = this.add.rectangle(boss.x, -70, 18, big ? 160 : 120, 0xc9853a).setStrokeStyle(6, 0x1a120c).setDepth(13);
+    this.tweens.add({
+      targets: [head, haft],
+      y: boss.y - boss.displayHeight * 0.72,
+      duration: 180,
+      ease: 'Cubic.In',
+      onComplete: function () {
+        setTimeout(function () { head.destroy(); haft.destroy(); }, 160);
+      }
+    });
+  };
+
+  Battle.prototype.rope = function (boss) {
+    var g = this.add.graphics().setDepth(14);
+    var p1 = this.add.circle(boss.x - 70, boss.y - 120, 18, 0xf7fbff).setStrokeStyle(5, 0x1a120c).setDepth(14);
+    var p2 = this.add.circle(boss.x + 70, boss.y - 90, 18, 0xf7fbff).setStrokeStyle(5, 0x1a120c).setDepth(14);
+    var proxy = { t: 0.2 };
+    this.tweens.add({
+      targets: proxy, t: 1, duration: 360,
+      onUpdate: function () {
+        g.clear();
+        g.lineStyle(8, 0xf4efe4, 1);
+        g.strokeEllipse(boss.x, boss.y - 90, 200 * proxy.t, 160);
+        g.lineStyle(4, 0x8d6a43, 1);
+        g.strokeEllipse(boss.x, boss.y - 90, 200 * proxy.t, 160);
+      },
+      onComplete: function () { g.destroy(); p1.destroy(); p2.destroy(); }
+    });
+  };
+
+  Battle.prototype.ramp = function (hero, boss) {
+    var tri = this.add.triangle(hero.x, hero.y, 0, 40, 90, 40, 90, 0, 0xb7f0c8).setStrokeStyle(5, 0x1a120c).setDepth(13);
+    this.tweens.add({
+      targets: tri, x: boss.x - 40, y: boss.y - 40, duration: 180,
+      onComplete: function () { tri.destroy(); }
+    });
+  };
+
+  Battle.prototype.whirl = function (boss, big) {
+    var self = this;
+    for (var i = 0; i < (big ? 8 : 5); i++) {
+      (function (n) {
+        var ring = self.add.ellipse(boss.x, boss.y - 90, 70 + n * 36, 40 + n * 18).setStrokeStyle(6, 0xd6e4ff).setDepth(14);
+        self.tweens.add({
+          targets: ring, angle: 220 + n * 40, scaleX: 1.4, alpha: 0, duration: 420,
+          onComplete: function () { ring.destroy(); }
+        });
+      })(i);
+    }
+    void self;
+  };
+
+  Battle.prototype.drill = function (hero, boss, big) {
+    var bit = this.add.triangle(hero.x, hero.y - 20, 0, 16, 54, 0, 0, -16, 0xff8fb8).setStrokeStyle(5, 0x1a120c).setDepth(14);
+    this.tweens.add({
+      targets: bit, x: boss.x - 20, y: boss.y - 80, angle: big ? 900 : 540, duration: 220,
+      onComplete: function () { bit.destroy(); }
+    });
+  };
+
+  Battle.prototype.hitstop = function (ms) {
+    var self = this;
+    this.tweens.timeScale = 0.05;
+    setTimeout(function () { if (self.tweens) self.tweens.timeScale = 1; }, ms);
+  };
+
+  Battle.prototype.flashNow = function (color, alpha) {
+    var self = this;
+    this.flash.setFillStyle(color);
+    this.flash.setAlpha(alpha);
+    var t0 = performance.now();
+    function step() {
+      var k = (performance.now() - t0) / 120;
+      self.flash.setAlpha(Math.max(0, alpha * (1 - k)));
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
   };
 
   Battle.prototype.impact = function (topic, dmg) {
     var self = this;
-    this.cameras.main.shake(160, 0.007);
-    this.flash.setFillStyle(0xfff1a8);
-    this.flash.setAlpha(0.22);
-    this.tweens.add({ targets: this.flash, alpha: 0, duration: 90 });
-    var bx = this.bossRoot.x;
-    var by = this.bossRoot.y;
-    this.bossRoot.x = bx + 22;
-    this.time.delayedCall(90, function () { if (self.bossRoot) self.bossRoot.x = bx; });
-    this.floatText('-' + dmg, this.P ? this.scale.width - 64 : bx - 30, this.P ? 168 : by - 150, '#ffe14a', this.P ? 30 : 42);
-    this.burst(bx, by, topic);
-    if (this.bossHp <= 0 && this.bossRoot) {
-      this.tweens.killTweensOf(this.bossRoot);
-      this.bossRoot.fallen = true;
+    this.cameras.main.shake(140, 0.008);
+    this.flashNow(0xfff1a8, 0.28);
+    this.hitstop(80);
+    this.setBossAnim(this.bossHp <= 0 ? 'down' : 'hurt');
+    if (this.bossHp <= 0) this.boss.fallen = true;
+    var bx = this.boss.x;
+    var by = this.boss.y - this.boss.displayHeight * 0.55;
+    this.floatText('-' + dmg, bx, by, '#ffe14a', this.P ? 32 : 48);
+    this.burst(bx, this.boss.y - 60, topic);
+    this.fxSprite('fx_slash_02', bx - 10, this.boss.y - 80, this.streak >= 3 ? 1.1 : 0.7)
+      .setAngle(-20);
+    var puff = this.fxSprite('fx_smoke_05', bx, this.boss.y - 40, 0.5);
+    this.tweens.add({ targets: puff, alpha: 0, y: puff.y - 30, duration: 380, onComplete: function () { puff.destroy(); } });
+    if (this.bossHp <= 0 && !this.koPlayed[this.bossIndex]) this.playKO();
+  };
+
+  Battle.prototype.playKO = function () {
+    var self = this;
+    this.banner.setAlpha(0);
+    this.koPlayed[this.bossIndex] = true;
+    this.down += 1;
+    this.koText.setAlpha(1).setScale(0.4);
+    this.tweens.add({ targets: this.koText, scale: 1.15, duration: 220, ease: 'Back.Out' });
+    this.burst(this.boss.x, this.boss.y - 80, 'work');
+    for (var i = 0; i < 8; i++) {
+      var f = this.fxSprite('fx_flame_01', this.boss.x, this.boss.y - 60, 0.35);
+      this.poof(f, {
+        x: f.x + (Math.random() - 0.5) * 220,
+        y: f.y - 40 - Math.random() * 80,
+        alpha: 0,
+        duration: 480
+      });
     }
-    if (topic === 'lever' && this.bossRoot.arm) {
-      this.tweens.add({ targets: this.bossRoot.arm, angle: 70, yoyo: true, duration: 120 });
-    }
-    if (topic === 'wheel') {
-      this.tweens.add({ targets: this.heroes[this.buzzTeam].weapon, angle: 360, duration: 280 });
-    }
+    this.time.delayedCall(720, function () {
+      self.tweens.add({ targets: self.koText, alpha: 0, duration: 200 });
+    });
   };
 
   Battle.prototype.bossCounter = function (team) {
     var self = this;
     var hero = this.heroes[team];
-    this.cameras.main.shake(200, 0.01);
-    this.flash.setFillStyle(0xff4455);
-    this.flash.setAlpha(0.22);
-    this.tweens.add({ targets: this.flash, alpha: 0, duration: 100 });
-    if (this.bossRoot.arm) this.tweens.add({ targets: this.bossRoot.arm, angle: -50, yoyo: true, duration: 140 });
+    if (!hero) { this.time.delayedCall(400, function () { self.afterHit(); }); return; }
+    this.animLock = true;
+    this.setBossAnim('attack');
+    this.cameras.main.shake(160, 0.01);
+    this.flashNow(0xff4455, 0.25);
     this.tweens.add({
-      targets: this.bossRoot,
-      x: this.bossRoot.x - 36,
-      duration: 120,
-      yoyo: true
+      targets: this.boss, x: this.boss.x - 48, duration: 120, yoyo: true,
+      onComplete: function () { if (!self.boss.fallen) self.setBossAnim('idle'); }
     });
-    this.tweens.add({ targets: hero, x: hero.homeX - 24, duration: 80, yoyo: true });
-    this.floatText('-22', this.P ? 46 : hero.homeX, this.P ? 172 : hero.homeY - 110, '#ff8d97', this.P ? 30 : 42);
-    if (this.teamHp[team] <= 0) hero.setAlpha(0.35);
-    this.time.delayedCall(520, function () { self.afterHit(false); });
+    this.setHeroAnim(hero, 'hurt', false);
+    this.tweens.add({ targets: hero, x: hero.homeX - 36, duration: 90, yoyo: true });
+    this.floatText('-22', hero.homeX, hero.homeY - hero.displayHeight * 0.75, '#ff8d97', this.P ? 28 : 40);
+    this.hitstop(70);
+    if (this.teamHp[team] <= 0) {
+      this.setHeroAnim(hero, 'dead', false);
+      hero.setAlpha(0.85);
+    }
+    this.time.delayedCall(520, function () {
+      if (self.teamHp[team] > 0) self.setHeroAnim(hero, 'idle', true);
+      self.animLock = false;
+      self.afterHit();
+    });
   };
 
   Battle.prototype.floatText = function (str, x, y, color, size) {
-    var t = this.add.text(x, y, str, style(size || 42, color)).setOrigin(0.5).setStroke('#1a2332', 6).setDepth(12);
+    var t = this.add.text(x, y, str, style(size || 42, color)).setOrigin(0.5).setStroke('#1a120c', 6).setDepth(33);
     this.floats.push(t);
     this.tweens.add({
-      targets: t,
-      y: y - 64,
-      alpha: 0,
-      duration: 650,
+      targets: t, y: y - 70, alpha: 0, duration: 620,
       onComplete: function () { t.destroy(); }
     });
   };
 
   Battle.prototype.burst = function (x, y, topic) {
-    var palette = { lever: 0xf0a202, pulley: 0x7eb6ff, wheel: 0xd6e4ff, incline: 0xb7f0c8, screw: 0xffd0e8, work: 0xffe14a };
-    var col = palette[topic] || 0xffe14a;
-    for (var i = 0; i < 14; i++) {
-      var p = this.add.circle(x, y, 4 + Math.random() * 4, col).setDepth(11);
-      this.particles.push(p);
-      this.tweens.add({
-        targets: p,
-        x: x + (Math.random() - 0.5) * 160,
-        y: y + (Math.random() - 0.7) * 140,
+    var key = { lever: 'fx_dirt_02', pulley: 'fx_spark_04', wheel: 'fx_magic_03', incline: 'fx_star_01', screw: 'fx_spark_04', work: 'fx_flame_01' }[topic] || 'fx_star_01';
+    for (var i = 0; i < 10; i++) {
+      var p = this.fxSprite(key, x, y, 0.18 + Math.random() * 0.2);
+      this.poof(p, {
+        x: x + (Math.random() - 0.5) * 180,
+        y: y + (Math.random() - 0.8) * 140,
         alpha: 0,
-        duration: 420 + Math.random() * 200,
-        onComplete: function () { p.destroy(); }
+        duration: 380 + Math.random() * 160
       });
     }
   };
@@ -609,36 +1071,20 @@
   Battle.prototype.clearFloats = function () {
     this.floats.forEach(function (t) { if (t && t.active) t.destroy(); });
     this.floats = [];
-    this.comboText.setText('');
   };
 
   Battle.prototype.afterHit = function () {
     this.clearFloats();
-    this.whyText.setText(this.current().why);
+    var q = this.current();
+    this.setLine('why', q.why);
     this.phase = 'explain';
-    this.drawBars();
     this.layout();
-    if (this.bossHp <= 0) this.comboText.setText('KO');
   };
 
   Battle.prototype.confirm = function () {
-    if (this.phase === 'result') { this.phase = 'title'; this.layout(); return; }
+    if (this.phase === 'result') { this.phase = 'title'; this.animLock = false; this.layout(); return; }
     if (this.phase !== 'explain') return;
-    var deadBoss = this.bossHp <= 0;
     this.qi += 1;
-    if (deadBoss) {
-      this.down += 1;
-      if (this.bossIndex >= 2) { this.finishMatch(true); return; }
-      this.bossIndex += 1;
-      while (this.qi < window.BOSS_QUESTIONS.length && window.BOSS_QUESTIONS[this.qi].stage < this.bossIndex) this.qi += 1;
-      this.spawnBoss(this.bossIndex);
-      this.phase = 'intro';
-      var self = this;
-      this.qText.setText(window.BOSS_STAGES[this.bossIndex].name + ' 登場');
-      this.layout();
-      this.time.delayedCall(800, function () { self.showBuzz(); });
-      return;
-    }
     if (this.teamHp.slice(0, this.teamCount).every(function (hp) { return hp <= 0; })) {
       this.finishMatch(false);
       return;
@@ -653,37 +1099,51 @@
     this.won = won;
     var best = 0;
     for (var i = 1; i < this.teamCount; i++) if (this.scores[i] > this.scores[best]) best = i;
-    this.mvp = best;
     var missed = this.log.filter(function (row) { return !row.ok; });
-    this.qText.setText(won ? '三魔王倒下' : '這一場結束');
-    this.whyText.setText('MVP ' + NAMES[best] + '  ' + this.scores[best] + ' 分'
-      + (missed.length ? '  ·  沒答對 ' + missed.length + ' 題' : '  ·  全部答對'));
+    this.setLine('q', won ? '三魔王倒下' : '這一場結束');
+    var lines = missed.slice(0, 4).map(function (row, n) { return (n + 1) + '. ' + row.answer + ' — ' + row.why; });
+    if (!lines.length) lines = ['沒有全隊漏掉的題。'];
+    this.setLine('why', 'MVP ' + NAMES[best] + '  ' + this.scores[best] + ' 分'
+      + (missed.length ? '  ·  沒答對 ' + missed.length + ' 題' : '  ·  全部答對')
+      + '\n' + lines.join('\n'));
     this.phaseLabel.setText(won ? '勝利' : '再挑戰');
     if (window.SMG2) {
       window.SMG2.beep(won ? 'win' : 'miss');
       window.SMG2.save('boss-battle', { mvp: NAMES[best], scores: this.scores.slice(0, this.teamCount), won: won, missed: missed.length });
     }
+    this.koText.setAlpha(0);
     this.layout();
-    var lines = missed.slice(0, 6).map(function (row, n) { return (n + 1) + '. ' + row.answer + ' — ' + row.why; });
-    if (missed.length > 6) lines.push('還有 ' + (missed.length - 6) + ' 題，請再打一場複習。');
-    if (!lines.length) lines = ['沒有全隊漏掉的題。'];
-    var wrap = this.P ? (this.scale.width - 64) : Math.min(460, this.scale.width * 0.38);
-    this.whyText.setWordWrapWidth(wrap, true);
-    this.whyText.setText(this.whyText.text + '\n' + lines.join('\n'));
   };
 
   Battle.prototype.update = function () {
+    var now = this.time.now;
+    var self = this;
+    this.heroes.forEach(function (hero) {
+      if (!hero.visible || self.tweens.timeScale < 0.5) return;
+      if (now < (hero._acc || 0)) return;
+      var n = HERO_N[hero._anim] || 1;
+      var next = hero._fi + 1;
+      if (next >= n) { if (!hero._loop) return; next = 0; }
+      hero._fi = next;
+      hero._acc = now + (hero._anim === 'atk' ? 70 : 140);
+      hero.setTexture(hero._anim + '_' + hero._fi + '_t' + hero.team);
+    });
+    if (this.boss && this.boss.visible && this.boss._anim && this.tweens.timeScale >= 0.5 && now >= (this.boss._acc || 0)) {
+      var maxF = this.boss._anim === 'idle' || this.boss._anim === 'attack' ? 2 : 1;
+      var nf = this.boss._fi + 1;
+      if (nf >= maxF) { if (this.boss._loop) nf = 0; else nf = maxF - 1; }
+      this.boss._fi = nf;
+      this.boss._acc = now + 180;
+      var key = 'boss' + this.bossIndex + '_' + this.boss._anim + '_' + this.boss._fi;
+      if (this.textures.exists(key)) this.boss.setTexture(key);
+    }
     if ((this.phase === 'buzz' || this.phase === 'answer') && this.deadline) {
-      var left = Math.max(0, this.deadline - this.time.now);
+      var left = Math.max(0, this.deadline - now);
       var sec = Math.ceil(left / 1000);
       this.clockText.setText(sec + ' 秒');
       this.clockText.setColor(sec <= 3 ? '#ff8d97' : '#ffe14a');
       if (sec <= 3 && !this.ticked && window.SMG2) { this.ticked = true; window.SMG2.beep('buzz'); }
       if (left <= 0) this.timeUp();
-    }
-    if (this.bossRoot && this.bossRoot.eyes && this.phase !== 'title') {
-      var blink = Math.floor(this.time.now / 180) % 18 === 0;
-      this.bossRoot.eyes.forEach(function (e) { e.setScale(1, blink ? 0.2 : 1); });
     }
   };
 
@@ -692,7 +1152,7 @@
     window.__bossGame = new Phaser.Game({
       type: Phaser.AUTO,
       parent: 'game',
-      backgroundColor: '#12182b',
+      backgroundColor: '#141018',
       banner: false,
       scale: { mode: Phaser.Scale.RESIZE, width: window.innerWidth, height: window.innerHeight },
       scene: [Battle]
