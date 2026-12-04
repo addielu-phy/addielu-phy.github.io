@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>機械王者闖關（grok 版）｜3-4 簡單機械｜盧政良</title>
+<meta name="description" content="斜面、螺旋、輪軸與功的原理闖關，含魔王關。題目為課堂原創。grok 版，盧政良。">
+<meta name="author" content="盧政良">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./">← 全部遊戲</a>
+    <button class="mute" id="mute" type="button">音效開</button>
+  </div>
+  <p class="eyebrow">國三理化 · 翰林第五冊 · 3-4 簡單機械</p>
+  <h1>機械王者闖關 <span class="badge">grok 版</span></h1>
+  <p class="by">作者：盧政良</p>
+  <div id="app"><p>遊戲載入中。若一直停在這裡，請用可以執行 JavaScript 的瀏覽器。</p></div>
+  <details class="formula">
+    <summary>公式卡</summary>
+    <p>斜面：施力 × 斜面長 = 物重 × 高度。</p>
+    <p>螺旋：施力 × 2πr = 抗力 × 螺距。r 是把手半徑。</p>
+    <p>輪軸，施力在輪上：施力 × 輪半徑 = 物重 × 軸半徑（省力）。</p>
+    <p>輪軸，施力在軸上：施力 × 軸半徑 = 物重 × 輪半徑（省時）。</p>
+    <p>滑輪：拉力 = 物重 ÷ 承重繩段數；拉繩長 = 段數 × 高度。</p>
+    <p>功的原理：理想機械不能省功，施力做的功 = 有用的功。</p>
+    <p>補充：抗力 ÷ 施力有時叫做機械利益。這裡不用背這個名詞。</p>
+  </details>
+  <footer><p>題目數據為課堂原創，不是會考原題。除了題目寫明有摩擦，一律不計摩擦。© 2026 盧政良 · grok 版</p></footer>
+</div>
+<script src="physics.js"></script>
+<script src="data-king.js"></script>
+<script src="game.js"></script>
+<script src="king.js"></script>
+</body>
+</html>

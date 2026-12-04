@@ -23,6 +23,23 @@ const CATS = ['自學評量', '錯題詳解', '探究與實作', '課程工具',
 
 const WORKS = [
 {
+  "id": "simple-machines-games-grok",
+  "title": "3-4 簡單機械・四款遊戲學習（grok 版）",
+  "desc": "翰林第五冊 3-4：槓桿分類快打、槓桿平衡（含桿重）、滑輪起重、機械王者闖關。計時計分、即時回饋，手機與平板可操作。課堂原創數據。",
+  "url": "https://addielu-phy.github.io/simple-machines-games-grok/",
+  "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/simple-machines-games-grok",
+  "cat": "課程工具",
+  "tags": [
+    "國三理化",
+    "簡單機械",
+    "槓桿與滑輪",
+    "遊戲學習",
+    "grok 版"
+  ],
+  "date": "2026-12",
+  "featured": true
+},
+{
   "id": "electrostatics-12-3-gpt",
   "title": "12-3 電位能、電位與電位差｜互動例題（GPT 版）",
   "desc": "依第 12 章講義整理 8 道例題，逐題展開分步推導，並操作電荷運動、電場與電位、同心球殼及電子偏向模擬。",
