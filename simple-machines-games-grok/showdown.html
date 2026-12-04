@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>機械大對決（grok 版）｜3-4 簡單機械｜盧政良</title>
+<meta name="author" content="盧政良">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="play.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./">← 全部遊戲</a>
+    <button class="mute" id="mute" type="button">音效開</button>
+  </div>
+  <p class="eyebrow">國三理化 · 翰林第五冊 · 3-4 簡單機械</p>
+  <h1>機械大對決 <span class="badge">grok 版</span></h1>
+  <p class="by">作者：盧政良</p>
+  <section class="panel" id="lobby">
+    <h2>投影搶答</h2>
+    <p>2 到 4 人在同一台螢幕搶答。答對打魔王，連擊傷害更高；答錯魔王反擊，全隊血量下降。比個人分數，也要一起把魔王打掉。不需連線，也不記錄姓名。</p>
+    <div class="row" id="count-pick">
+      <button type="button" class="btn" data-n="2">2 人</button>
+      <button type="button" class="btn" data-n="3">3 人</button>
+      <button type="button" class="btn" data-n="4">4 人</button>
+    </div>
+    <button type="button" class="btn primary" id="start-match">開始對決</button>
+  </section>
+  <section class="panel" id="play" hidden>
+    <div class="hud">
+      <span class="pill">魔王</span>
+      <div class="hp" style="flex:1"><i id="boss"></i></div>
+      <span class="pill">我方血量 <b id="team">100</b></span>
+      <span class="pill">連擊 <b id="streak">0</b></span>
+    </div>
+    <div class="board" id="board"></div>
+    <p id="who"></p>
+    <p class="q" id="qtext"></p>
+    <div class="opts" id="zone"></div>
+    <p id="why"></p>
+  </section>
+  <footer>
+    <p>題目為課堂原創，不是會考原題。除題目寫明，不計摩擦。成績只存在這台裝置。</p>
+    <p>© 2026 盧政良 · grok 版 · <a href="./#sources">玩法出處</a></p>
+  </footer>
+</div>
+<script src="play.js"></script>
+<script src="showdown.js"></script>
+</body>
+</html>

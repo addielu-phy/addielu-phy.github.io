@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>槓桿投石機（grok 版）｜3-4 簡單機械｜盧政良</title>
+<meta name="author" content="盧政良">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="play.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./">← 全部遊戲</a>
+    <button class="mute" id="mute" type="button">音效開</button>
+  </div>
+  <p class="eyebrow">國三理化 · 翰林第五冊 · 3-4 簡單機械</p>
+  <h1>槓桿投石機 <span class="badge">grok 版</span></h1>
+  <p class="by">作者：盧政良</p>
+  <div class="hud">
+    <span class="pill">最高分 <b id="best">0</b></span>
+    <span class="pill">連擊 <b id="combo">0</b></span>
+    <span class="pill">本關射出 <b id="shots">0</b></span>
+  </div>
+  <div class="stage"><canvas id="cv" width="960" height="540"></canvas></div>
+  <section class="panel" id="map-panel">
+    <h2>同機對戰</h2>
+    <p>2 到 4 人輪流，共用這一台螢幕或投影。每回合同一個目標，比準度（離靶心）和飛行距離。不需連線。</p>
+    <div class="row" id="count-pick">
+      <button type="button" class="btn" data-n="2">2 人</button>
+      <button type="button" class="btn" data-n="3">3 人</button>
+      <button type="button" class="btn" data-n="4">4 人</button>
+    </div>
+    <button type="button" class="btn primary" id="start-match">開始三回合</button>
+    <div class="board" id="board"></div>
+    <h2>單人練習</h2>
+    <div class="maps" id="map"></div>
+  </section>
+  <section class="panel" id="play-panel" hidden>
+    <h2 id="lv-title"></h2>
+    <p id="teach"></p>
+    <p id="readout"></p>
+    <label class="slide" id="fx-wrap">支點位置（靠左＝靠近石頭＝較省力）<input id="fx" type="range" min="150" max="390" step="2" value="245"></label>
+    <label class="slide" id="de-wrap" hidden>施力臂：手離右端支點的距離<input id="de" type="range" min="80" max="240" step="2" value="110"></label>
+    <label class="slide">放手角度<input id="rel" type="range" min="12" max="40" step="1" value="20"></label>
+    <div class="row">
+      <button class="btn primary" id="fire" type="button">發射</button>
+      <button class="btn" id="hint" type="button">提示</button>
+      <button class="btn" id="backmap" type="button">關卡</button>
+    </div>
+    <p class="banner" id="banner" role="status"></p>
+  </section>
+  <footer>
+    <p>理想槓桿，不計摩擦。配重落下的高度差變成石頭的動能。飛行與落地用 Matter.js。</p>
+    <p>© 2026 盧政良 · grok 版 · <a href="./#sources">玩法出處</a></p>
+  </footer>
+</div>
+<script src="vendor/matter.min.js"></script>
+<script src="ballistics.js"></script>
+<script src="play.js"></script>
+<script src="catapult.js"></script>
+</body>
+</html>

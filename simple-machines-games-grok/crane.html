@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>起重工地（grok 版）｜3-4 簡單機械｜盧政良</title>
+<meta name="author" content="盧政良">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="play.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./">← 全部遊戲</a>
+    <button class="mute" id="mute" type="button">音效開</button>
+  </div>
+  <p class="eyebrow">國三理化 · 翰林第五冊 · 3-4 簡單機械</p>
+  <h1>起重工地 <span class="badge">grok 版</span></h1>
+  <p class="by">作者：盧政良</p>
+  <div class="hud"><span class="pill">最高分 <b id="best">0</b></span><span class="pill" id="hearts">♥♥♥</span></div>
+  <div class="stage"><canvas id="cv" width="960" height="540"></canvas></div>
+  <section class="panel" id="map-panel">
+    <h2>同機競速</h2>
+    <p>2 到 4 人輪流吊同一張工單，比誰又快又不再斷繩。計時從進場開始。不需連線。</p>
+    <div class="row">
+      <button type="button" class="btn" data-n="2">2 人</button>
+      <button type="button" class="btn" data-n="3">3 人</button>
+      <button type="button" class="btn" data-n="4">4 人</button>
+    </div>
+    <button type="button" class="btn primary" id="start-match">開始兩回合</button>
+    <div class="board" id="board"></div>
+    <h2>單人練習</h2>
+    <p>拉力 = 物重 ÷ 承重繩段數。拉繩長度 = 段數 × 層高。不計摩擦、不計滑輪重。</p>
+    <div class="maps" id="map"></div>
+  </section>
+  <section class="panel" id="play-panel" hidden>
+    <h2 id="lv-title"></h2>
+    <p id="story"></p>
+    <div class="row" id="rigs"></div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn primary" id="hoist" type="button">吊上去</button>
+      <button class="btn" id="backmap" type="button">工單</button>
+    </div>
+    <p class="banner" id="banner" role="status"></p>
+  </section>
+  <footer>
+    <p>不計摩擦、不計滑輪重。箱子掉落用 Matter.js。</p>
+    <p>© 2026 盧政良 · grok 版 · <a href="./#sources">玩法出處</a></p>
+  </footer>
+</div>
+<script src="vendor/matter.min.js"></script>
+<script src="play.js"></script>
+<script src="crane.js"></script>
+</body>
+</html>

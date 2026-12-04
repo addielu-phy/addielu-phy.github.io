@@ -1,0 +1,55 @@
+:root{--ink:#172033;--line:#1a2332;--bg:#d7e6f5;--card:#fffdf8;--teal:#0c8f7a;--gold:#f0a202;--red:#e23d4a;--blue:#2a6fdb}
+*{box-sizing:border-box}
+html,body{margin:0;max-width:100%;overflow-x:hidden}
+body{font:17px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:radial-gradient(900px 420px at 0 -10%,#ffe7a3,transparent 50%),radial-gradient(800px 380px at 100% 0,#c7e4ff,transparent 46%),var(--bg)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--blue)}
+[hidden]{display:none !important}
+.wrap{max-width:1040px;margin:0 auto;padding:12px 12px 36px}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.back,.mute{display:inline-flex;align-items:center;min-height:44px;padding:6px 12px;border-radius:999px;border:2px solid var(--line);background:#fff;text-decoration:none;color:var(--ink);font-weight:800;box-shadow:2px 2px 0 var(--line)}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.2;margin:4px 0}
+.badge{display:inline-block;background:var(--gold);border:2px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.48em;font-weight:900;vertical-align:middle}
+.by{margin:0 0 8px;font-weight:700;color:#3e5168}
+.eyebrow{margin:8px 0 0;color:var(--teal);font-weight:800;font-size:14px}
+.stage{background:#9fd0ee;border:3px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:4px 4px 0 var(--line);touch-action:none}
+canvas{display:block;width:100%;height:auto;background:transparent}
+.hud{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pill{background:#fff;border:2px solid var(--line);border-radius:999px;padding:4px 10px;font-weight:800}
+.panel{background:var(--card);border:3px solid var(--line);border-radius:16px;box-shadow:4px 4px 0 var(--line);padding:12px;margin-top:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:48px;padding:8px 14px;border-radius:14px;border:3px solid var(--line);background:#fff;font-weight:800;box-shadow:3px 3px 0 var(--line)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.btn.primary{background:var(--teal);color:#fff}
+.btn.gold{background:var(--gold)}
+.btn:disabled{opacity:.45}
+label.slide{display:block;font-weight:800;margin:6px 0}
+input[type=range]{width:100%;accent-color:var(--teal);height:36px}
+.maps{display:flex;flex-wrap:wrap;gap:8px}
+.maps button{min-width:108px}
+.star{color:#e39b00}
+.banner{font-weight:800;margin:8px 0 0}
+.banner.ok{color:#0d7a32}
+.banner.bad{color:#a32632}
+.games{display:grid;gap:12px}
+@media(min-width:840px){.games{grid-template-columns:1fr 1fr}}
+.gamecard{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;background:var(--card);border:3px solid var(--line);border-radius:18px;box-shadow:4px 4px 0 var(--line);padding:14px}
+.tag{display:inline-block;background:#e7f0ff;border-radius:999px;padding:2px 8px;font-weight:800;font-size:13px}
+.playbtn{margin-top:auto;background:var(--teal);color:#fff;text-align:center;border-radius:12px;padding:10px;font-weight:900;border:3px solid var(--line)}
+.buzz{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(min-width:800px){.buzz{grid-template-columns:repeat(4,1fr)}}
+.buzz button{min-height:92px;font-size:20px}
+.q{font-size:clamp(18px,2.4vw,26px);font-weight:900;margin:8px 0}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;min-height:52px}
+.hp{height:16px;border:3px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.hp i{display:block;height:100%;background:linear-gradient(90deg,#e23d4a,#f0a202)}
+footer{color:#3e5168;font-size:14px}
+.sources{font-size:14px}
+.sources li{margin:6px 0}
+.board{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.board .p{min-width:88px;background:#fff;border:3px solid var(--line);border-radius:12px;padding:6px 8px;font-weight:800}
+.board .p.on{outline:3px solid var(--gold)}
+.board .p b{display:block;font-size:22px}
+.board .p.c0{border-color:#e23d4a}.board .p.c1{border-color:#e39b00}.board .p.c2{border-color:#0c8f7a}.board .p.c3{border-color:#2a6fdb}

@@ -24,8 +24,8 @@ const CATS = ['自學評量', '錯題詳解', '探究與實作', '課程工具',
 const WORKS = [
 {
   "id": "simple-machines-games-grok",
-  "title": "3-4 簡單機械・四款遊戲學習（grok 版）",
-  "desc": "翰林第五冊 3-4：槓桿分類快打、槓桿平衡（含桿重）、滑輪起重、機械王者闖關。計時計分、即時回饋，手機與平板可操作。課堂原創數據。",
+  "title": "3-4 簡單機械・同機多人競賽（grok 版）",
+  "desc": "翰林第五冊 3-4 同機 2–4 人競賽：槓桿投石機比準度與距離、起重工地比吊運速度、蹺蹺板競速、機械大對決搶答打魔王。不需連線。舊版四款留在經典區。",
   "url": "https://addielu-phy.github.io/simple-machines-games-grok/",
   "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/simple-machines-games-grok",
   "cat": "課程工具",

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蹺蹺板競速（grok 版）｜3-4 簡單機械｜盧政良</title>
+<meta name="author" content="盧政良">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="play.css">
+<style>
+#arena{position:relative;height:180px;margin:8px 0}
+#beam{position:absolute;left:8%;right:8%;top:78px;height:18px;border-radius:9px;background:linear-gradient(#e6b56a,#a56b32);border:3px solid #1a2332;transform-origin:50% 50%}
+#tri{position:absolute;left:50%;top:96px;margin-left:-16px;border-left:16px solid transparent;border-right:16px solid transparent;border-bottom:26px solid #1a2332}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="./">← 全部遊戲</a>
+    <button class="mute" id="mute" type="button">音效開</button>
+  </div>
+  <p class="eyebrow">國三理化 · 翰林第五冊 · 3-4 簡單機械</p>
+  <h1>蹺蹺板競速 <span class="badge">grok 版</span></h1>
+  <p class="by">作者：盧政良</p>
+  <section class="panel" id="lobby">
+    <h2>同機競速</h2>
+    <p>2 到 4 人輪流解同一題，比誰先讓順時針力矩等於逆時針力矩。第二題要算桿重。不需連線。</p>
+    <div class="row" id="count-pick">
+      <button type="button" class="btn" data-n="2">2 人</button>
+      <button type="button" class="btn" data-n="3">3 人</button>
+      <button type="button" class="btn" data-n="4">4 人</button>
+    </div>
+    <button type="button" class="btn primary" id="start-match">開始兩題</button>
+    <div class="board" id="board"></div>
+  </section>
+  <section class="panel" id="play" hidden>
+    <h2 id="title"></h2>
+    <p id="teach"></p>
+    <div id="arena" aria-hidden="true"><div id="beam"></div><div id="tri"></div></div>
+    <p id="tau"></p>
+    <p>先點動物，再點掛鉤。再點掛鉤可拿下來。</p>
+    <div class="row" id="bag"></div>
+    <div class="maps" id="slots"></div>
+    <button type="button" class="btn" id="hint">提示</button>
+    <p class="banner" id="banner" role="status"></p>
+  </section>
+  <footer>
+    <p>不計摩擦。力矩 = 力 × 力臂。桿重算在重心。</p>
+    <p>© 2026 盧政良 · grok 版 · <a href="./#sources">玩法出處</a></p>
+  </footer>
+</div>
+<script src="play.js"></script>
+<script src="seesaw.js"></script>
+</body>
+</html>

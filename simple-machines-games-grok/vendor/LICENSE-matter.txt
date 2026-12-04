@@ -1,0 +1,7 @@
+Matter.js 0.20.0
+Copyright (c) Liam Brummitt and contributors
+https://github.com/liabru/matter-js
+Licensed under the MIT License.
+The full license text is included in the header of matter.min.js.
+This project uses the library for collisions, falling crates, and projectile motion.
+No PhET source code is included.
