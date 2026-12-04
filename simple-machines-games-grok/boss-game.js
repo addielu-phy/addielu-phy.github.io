@@ -553,9 +553,10 @@
     var barW = P ? Math.max(80, w - 170) : Math.min(340, w * 0.28);
     this._barW = barW;
     this._barX = barX;
-    this.bossHpText.setOrigin(0, 0);
-    this.bossHpText.setPosition(P ? w - 78 : barX + barW + 10, P ? 30 : 12);
-    this.clockText.setPosition(P ? w - 72 : barX + barW + 120, P ? 6 : 8);
+    this.bossHpText.setOrigin(P ? 1 : 0, 0);
+    this.bossHpText.setPosition(P ? barX + barW - 4 : barX + barW + 10, P ? 38 : 12);
+    this.clockText.setOrigin(P ? 1 : 0, 0);
+    this.clockText.setPosition(P ? w - 8 : barX + barW + 120, P ? 6 : 8);
     this.banner.setPosition(w / 2, P ? h * 0.22 : h * 0.28);
     this.koText.setPosition(w / 2, P ? h * 0.5 : h * 0.36);
     this.titleText.setFontSize(P ? 30 : 64);
@@ -987,13 +988,22 @@
   };
 
   Battle.prototype.hammer = function (boss, big) {
-    var head = this.add.rectangle(boss.x, -30, big ? 86 : 64, big ? 48 : 36, 0xd5dde6).setStrokeStyle(6, 0x1a120c).setDepth(14);
-    var haft = this.add.rectangle(boss.x, -70, 18, big ? 160 : 120, 0xc9853a).setStrokeStyle(6, 0x1a120c).setDepth(13);
-    this._strike = [head, haft];
+    var headW = big ? 86 : 64, headH = big ? 48 : 36;
+    var strikeY = boss.y - boss.displayHeight * 0.72;
+    var room = strikeY - headH / 2 - (big ? 46 : 10);
+    var haftLen = Math.max(36, Math.min(big ? 160 : 120, room - 24));
+    var drop = Math.max(0, Math.min(90, room - haftLen));
+    var head = this.add.rectangle(0, 0, headW, headH, 0xd5dde6).setStrokeStyle(6, 0x1a120c);
+    var haft = this.add.rectangle(0, -headH / 2 - haftLen / 2 + 3, 18, haftLen, 0xc9853a).setStrokeStyle(6, 0x1a120c);
+    var ham = this.add.container(boss.x + 40, strikeY - drop, [haft, head]).setDepth(14).setAngle(28).setAlpha(0);
+    this._strike = [ham];
     var self = this;
+    this.tweens.add({ targets: ham, alpha: 1, duration: 50 });
     this.tweens.add({
-      targets: [head, haft],
-      y: boss.y - boss.displayHeight * 0.72,
+      targets: ham,
+      x: boss.x,
+      y: strikeY,
+      angle: 0,
       duration: 180,
       ease: 'Cubic.In',
       onComplete: function () {
