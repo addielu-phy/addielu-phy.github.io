@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>機械救援隊｜簡單機械競賽</title>
+<style>
+:root{font-family:"Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:#f2f6f8;background:#101c29;color-scheme:dark;--orange:#ffbb70;--mint:#7ce8c5;--line:#395063;--panel:#1b2c3d}
+*,*::before,*::after{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#26455a 0,transparent 55%),#101c29}main{width:min(1100px,100% - 32px);margin:auto;padding:24px 0 38px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:16px}header b{color:var(--mint)}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(2.3rem,6vw,4.8rem);line-height:1.06;letter-spacing:.035em;margin-bottom:14px}h2{font-size:clamp(1.45rem,3vw,2.25rem);margin-bottom:12px}p{line-height:1.65}small,.muted{color:#bbceda}button,select{font:inherit}button{cursor:pointer;min-height:44px;border:1px solid var(--line);border-radius:10px;background:#23384c;color:inherit;padding:9px 14px;font-weight:700}button:hover:not(:disabled){border-color:var(--mint)}button:disabled{cursor:default;opacity:.65}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--mint);outline-offset:3px}.primary{background:var(--orange);color:#182432;border-color:transparent}.quiet{background:transparent}.hero{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:22px;padding:42px 0 20px}.hero p{max-width:34em}.tag{color:var(--orange);font-weight:800;margin-bottom:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,3vw,25px);margin:16px 0}.settings,.controls,.roundbar,.team-row,.sliders,.head-nav{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.settings label{display:grid;gap:6px}.settings{align-items:end}select{background:#152536;color:inherit;border:1px solid var(--line);border-radius:8px;padding:10px}.roundbar{justify-content:space-between;margin:18px 0 10px;color:var(--mint);font-variant-numeric:tabular-nums}.timer{font-size:1.35rem;color:var(--orange)}progress{display:block;width:100%;height:8px;accent-color:var(--mint);margin-bottom:16px}.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;list-style:none;padding:0;margin:14px 0}.choices li{background:#142334;padding:12px;border:1px solid var(--line);border-radius:10px;min-height:46px}.choices li.correct{background:#19483d;border-color:var(--mint)}.letter{color:var(--mint);font-weight:800;margin-right:9px}.team-row{margin:8px 0;border-bottom:1px solid #35495b;padding-bottom:8px}.team-row b{width:7.5em}.team-row button{min-width:44px}.team-row button[aria-pressed=true]{background:var(--mint);color:#112831;border-color:var(--mint)}.team-row .good{color:#a9f5d6}.team-row .miss{color:#ffd0a7}.explain{border-left:4px solid var(--mint);padding:9px 14px;background:#142c31;margin:12px 0}.controls{margin-top:14px}.sliders{gap:20px}.sliders label{display:grid;gap:6px;flex:1;min-width:155px}input[type=range]{width:100%;accent-color:var(--orange)}canvas{width:100%;height:auto;display:block;background:#101f2e;border-radius:14px;border:1px solid var(--line)}.leader{margin:12px 0 18px;padding-left:1.6em}.leader li{padding:6px}.leader li:first-child{color:var(--mint);font-weight:800}footer{color:#bbceda;margin-top:22px}.lesson h3{margin:22px 0 8px}.lesson li{margin:.5em 0;line-height:1.55}.lesson table{width:100%;border-collapse:collapse}.lesson td,.lesson th{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}.lesson th:first-child,.lesson td:first-child{white-space:nowrap}[hidden]{display:none!important}@media(max-width:620px){.hero{grid-template-columns:1fr;padding-top:25px}.choices{grid-template-columns:1fr}header{align-items:flex-start}.team-row b{width:100%}.head-nav{justify-content:flex-end}.hero canvas{max-height:190px}}@media print{:root,body{background:white;color:black;color-scheme:light}main{width:100%;padding:0}header,footer,button,#lobby,#play,#result,#lab{display:none!important}#lesson{display:block!important;background:white;border:0;margin:0;padding:0}.lesson td,.lesson th{border-color:#888}}
+</style>
+<main>
+<header><b>機械救援隊</b><nav class="head-nav"><button class="quiet" id="labToggle" aria-controls="lab" aria-expanded="false">槓桿實驗</button><button class="quiet" id="lessonToggle" aria-controls="lesson" aria-expanded="false">教學方案</button></nav></header>
+<section id="lobby">
+<div class="hero"><div><p class="tag">簡單機械｜教室分隊競賽</p><h1>機械救援隊</h1><p>補給箱卡在坡道，絞盤也失靈了。用槓桿、滑輪與斜面完成救援。每隊先討論，再同時亮出答案。</p></div><canvas id="cover" width="520" height="255" role="img" aria-label="槓桿撐在三角支點上的示意圖"></canvas></div>
+<div class="card"><h2>開一局</h2><div class="settings"><label>競賽隊數<select id="count"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label><label>題數<select id="length"><option value="5">5 題快速賽</option><option value="10">10 題全賽</option></select></label><label>每題討論時間<select id="limit"><option value="20">20 秒</option><option value="35" selected>35 秒</option><option value="60">60 秒</option></select></label><button id="start" class="primary">開始救援</button></div><p class="muted" style="margin:14px 0 0">全班共用投影畫面。各隊用紙卡亮 A–D，老師登錄。每題答對得 100 分，同分並列。</p></div>
+</section>
+<section id="play" hidden><div class="roundbar"><strong id="round"></strong><strong id="timer" class="timer"></strong></div><progress id="progress" aria-label="競賽進度"></progress><div class="card"><p class="tag" id="topic"></p><h2 id="title" tabindex="-1"></h2><p id="prompt"></p><ol id="choices" class="choices"></ol><div id="explain" class="explain" aria-live="polite" hidden></div></div><div class="card"><h3 id="entry">各隊同時亮牌後，老師登錄答案</h3><div id="teams"></div><div class="controls"><button class="primary" id="reveal">揭曉答案</button><button class="primary" id="next" hidden>下一關</button><button class="quiet" id="exit">離開本局</button></div></div></section>
+<section id="result" hidden class="card"><h2 tabindex="-1" id="resultTitle">救援結算</h2><p id="recap"></p><ol id="ranks" class="leader"></ol><p>每隊挑一關，說明為什麼省力，並說出增加的是哪一段移動距離。</p><button class="primary" id="again">再開一局</button></section>
+<section id="lab" class="card" hidden><h2 tabindex="-1">槓桿實驗</h2><p>左邊固定為 60 N、力臂 20 cm。先預測右側怎樣恰好平衡，再拖動設定驗證。</p><canvas id="lever" width="520" height="255" role="img" aria-label="可調式槓桿力矩示意圖"></canvas><div class="sliders"><label>右側施力 <output id="forceOut"></output><input id="force" type="range" min="0" max="80" value="20" step="5"></label><label>右側力臂 <output id="armOut"></output><input id="arm" type="range" min="10" max="60" value="40" step="5"></label></div><p id="labFeedback" aria-live="polite" style="margin:10px 0 0"></p></section>
+<section id="lesson" class="card lesson" hidden><h2 tabindex="-1">教學方案｜省力的代價</h2>
+<p>國中九年級理化 · 45 分鐘 · 每組 4–6 人。學生能用力矩解釋槓桿平衡，並用力與移動距離的量測，說明簡單機械如何省力。</p>
+<h3>課前準備</h3><p>每組一把尺、一支可固定作支點的鉛筆、數枚同款硬幣、兩條不同長度的硬紙板、等高墊書、帶掛勾的小木塊或橡皮擦、彈簧秤及 A–D 紙卡。彈簧秤不足時，由老師示範斜面站，各組共享三次量測。</p>
+<table><thead><tr><th>時間</th><th>活動與學習證據</th></tr></thead><tbody>
+<tr><td>0–5 分</td><td>同一箱器材要搬上講臺。學生先投票：直接提、用短坡道、用長坡道，哪個拉力比較小？總做功是否也較小？請保留初始理由。</td></tr>
+<tr><td>5–15 分</td><td>槓桿探究。尺先調到空載平衡。左側 2 枚硬幣距支點 6 cm，右側用 1、2、3 枚依序找平衡點。記錄預測與實測，檢查兩側「硬幣數 × 力臂」。預期右側力臂約 12、6、4 cm。</td></tr>
+<tr><td>15–27 分</td><td>斜面探究。固定高度及負載，量兩種斜面長度。彈簧秤平行坡面等速拉，待讀數穩定再記錄，每種重複 3 次。比對平均拉力、移動距離與輸入功，並與直接提起的重力位能增量比較。</td></tr>
+<tr><td>27–38 分</td><td>投影玩 5 題快速賽。各隊分工畫圖、計算、檢查單位與亮牌，每題輪換。揭曉後請一組說明答案所依據的物理關係。</td></tr>
+<tr><td>38–45 分</td><td>個人離堂題。將 60 N 的盒子沿無摩擦斜面等速推上 0.5 m 高的平台，斜面長 2 m。算推力、輸入功，並解釋較省力的條件。</td></tr>
+</tbody></table>
+<h3>紀錄與評量</h3><ul><li>斜面紀錄欄：長度、升高高度、三次拉力、平均拉力、移動距離、輸入功。若實測的兩種輸入功不同，請用摩擦或量測誤差解釋，再說明如何改進。</li><li>離堂題共 3 分。推力 15 N、輸入功 30 J、說出以較長施力距離換取較小施力，各 1 分。</li><li>下一節可換成動滑輪，先標出直接支撐負載的繩段，再預測拉力和拉繩距離。</li></ul><button class="primary" id="print">列印教學方案</button></section>
+<footer>國中理化 · 簡單機械 · GPT 版</footer></main>
+<script>
+"use strict"
+const bank = [["槓桿","讓吊桿保持水平","左端掛 60 N，力臂 20 cm。右端向下施力，力臂 40 cm。需要多少力？",["15 N","30 N","60 N","120 N"],1,"兩側力矩相等：60 × 20 = F × 40，所以 F = 30 N。"],["滑輪","升起補給旗","用一個理想定滑輪，把重量 80 N 的旗具等速拉升。自由端要往哪裡拉？需要多少力？",["向下拉 40 N","向上拉 80 N","向下拉 80 N","向下拉 160 N"],2,"一段繩支撐旗具，繩張力為 80 N。定滑輪使施力朝下、旗具向上。"],["斜面","讓補給箱上平台","箱重 120 N，平台高 1 m。沿長 4 m 的無摩擦斜面，平行斜面等速推，推力是多少？",["30 N","40 N","120 N","480 N"],0,"輸入功等於重力位能增加量：F × 4 = 120 × 1，所以 F = 30 N。"],["輪軸","轉動老舊絞盤","絞盤輪半徑 30 cm，軸半徑 10 cm。沿切線施力，等速吊起 90 N 的貨物。理想情況下要施多少力？",["10 N","90 N","270 N","30 N"],3,"輪和軸繞同一軸線，兩個力矩平衡：F × 30 = 90 × 10，F = 30 N。"],["楔與螺旋","分辨救援工具","要把一扇門固定在原位，也要把零件旋緊。哪組描述正確？",["門擋是輪軸，螺絲是滑輪","楔形門擋利用斜面，螺紋可看成繞著圓柱的斜面","門擋是滑輪，螺絲是槓桿","兩者都靠繩段分擔重量"],1,"楔形門擋由斜面構成，螺紋則是沿圓柱盤繞的斜面。"],["滑輪","解開繩長謎題","用一個理想動滑輪吊 80 N 的設備。有兩段鉛直繩支撐動滑輪。把設備升高 0.5 m，要施多少力、拉多長的繩？",["40 N，0.25 m","80 N，0.5 m","40 N，1.0 m","80 N，1.0 m"],2,"兩段繩各承受 40 N。設備升 0.5 m 會讓兩段繩各縮短 0.5 m，自由端共拉 1.0 m。"],["槓桿","比較兩支撬桿","要用槓桿撬起同一個負載。哪種安排能讓所需施力最小？假設施力與桿互相垂直。",["施力臂 15 cm、抗力臂 20 cm","施力臂 30 cm、抗力臂 30 cm","施力臂 20 cm、抗力臂 40 cm","施力臂 40 cm、抗力臂 10 cm"],3,"施力／抗力 = 抗力臂／施力臂。10／40 最小，所需施力是抗力的四分之一。"],["斜面","分析有摩擦的坡道","同一個 120 N 的箱子，沿 4 m 斜面等速上升 1 m。測得沿斜面的推力是 40 N。有多少輸入功用於克服摩擦？",["40 J","120 J","160 J","280 J"],0,"輸入功 40 × 4 = 160 J。重力位能增加 120 × 1 = 120 J。等速時動能不變，差額 40 J 用來克服摩擦。"],["輪軸","追查繩子移動的距離","輪半徑是軸半徑的 3 倍。輪與軸一起轉動，若軸端繩子收進 0.2 m，輪緣上的施力點沿圓周走多遠？",["0.2 m","0.4 m","0.6 m","0.9 m"],2,"輪與軸的轉角相同，圓弧長與半徑成正比。輪緣走 3 × 0.2 = 0.6 m。"],["終局挑戰","找出可靠的救援方案","要把 120 N 裝備升高 1 m。理想方案 A 用 4 m 斜面，B 用兩段鉛直繩承重的理想滑輪。哪項判斷正確？",["A、B 都需輸入 120 J，A 所需的力較小","A、B 都需 60 N","B 的輸入功為 60 J","A 較省力，所以輸入功小於 120 J"],0,"A 用 30 N 推 4 m，B 用 60 N 拉 2 m，兩者都輸入 120 J。省力要以增加施力距離交換。"]]
+const byId = id => document.getElementById(id)
+const letters = ["A","B","C","D"]
+const names = ["齒輪隊","滑輪隊","槓桿隊","坡道隊","飛輪隊","螺旋隊"]
+const panelIds = ["lobby","play","result"]
+let game, clock
+function show(id) {
+  panelIds.forEach(panel => { byId(panel).hidden = panel !== id })
+}
+function add(parent, tag, label, className) {
+  const node = document.createElement(tag)
+  node.textContent = label
+  if (className) node.className = className
+  parent.append(node)
+  return node
+}
+function start() {
+  const size = Number(byId("length").value)
+  game = {
+    index: 0,
+    questions: size === 5 ? [bank[0],bank[1],bank[2],bank[3],bank[4]] : bank,
+    teams: names.slice(0, Number(byId("count").value)).map(name => ({name, score:0, choice:null})),
+    seconds: Number(byId("limit").value), revealed:false
+  }
+  show("play")
+  loadRound()
+}
+function loadRound() {
+  clearInterval(clock)
+  game.revealed = false
+  game.teams.forEach(team => { team.choice = null })
+  const [topic,title,prompt,choices] = game.questions[game.index]
+  byId("round").textContent = "第 " + (game.index + 1) + " / " + game.questions.length + " 關"
+  byId("progress").max = game.questions.length
+  byId("progress").value = game.index + 1
+  byId("topic").textContent = topic
+  byId("title").textContent = title
+  byId("prompt").textContent = prompt
+  byId("choices").replaceChildren()
+  choices.forEach((choice,i) => {
+    const item = add(byId("choices"),"li","")
+    add(item,"span",letters[i],"letter")
+    item.append(choice)
+  })
+  byId("explain").hidden = true
+  byId("entry").textContent = "各隊同時亮牌後，老師登錄答案"
+  byId("reveal").hidden = false
+  byId("next").hidden = true
+  renderTeams()
+  const deadline = Date.now() + 1000 * game.seconds
+  function tick() {
+    const time = Math.max(0,Math.ceil((deadline - Date.now()) / 1000))
+    byId("timer").textContent = time ? "討論倒數 " + time + " 秒" : "討論時間到 · 請亮牌"
+    if (!time) clearInterval(clock)
+  }
+  tick()
+  clock = setInterval(tick,250)
+  byId("title").focus()
+}
+function renderTeams() {
+  const host = byId("teams")
+  host.replaceChildren()
+  game.teams.forEach(team => {
+    const row = add(host,"div","","team-row")
+    add(row,"b",team.name + " · " + team.score + " 分")
+    letters.forEach((letter,i) => {
+      const button = add(row,"button",letter)
+      button.setAttribute("aria-label",team.name + "選 " + letter)
+      button.setAttribute("aria-pressed",String(team.choice === i))
+      button.disabled = game.revealed
+      button.addEventListener("click", () => {
+        team.choice = team.choice === i ? null : i
+        Array.from(row.querySelectorAll("button")).forEach((option,j) => {
+          option.setAttribute("aria-pressed",String(team.choice === j))
+        })
+        syncReveal()
+      })
+    })
+    if (game.revealed) {
+      const correct = team.choice === game.questions[game.index][4]
+      add(row,"span",correct ? "+100" : team.choice === null ? "未作答" : "答錯",correct ? "good" : "miss")
+    }
+  })
+  syncReveal()
+}
+function syncReveal() {
+  const missing = game.teams.filter(team => team.choice === null).length
+  byId("reveal").textContent = missing ? "揭曉答案（" + missing + " 隊未登錄）" : "揭曉答案"
+}
+function reveal() {
+  if (game.revealed) return
+  if (game.teams.some(team => team.choice === null) && !window.confirm("目前仍有隊伍未登錄。確定揭曉並將未作答隊伍計為 0 分？")) return
+  clearInterval(clock)
+  const [, , , ,answer,reason] = game.questions[game.index]
+  game.revealed = true
+  game.teams.forEach(team => { if (team.choice === answer) team.score += 100 })
+  byId("choices").children[answer].classList.add("correct")
+  byId("timer").textContent = "本關結算"
+  byId("explain").textContent = "答案 " + letters[answer] + "｜" + reason
+  byId("explain").hidden = false
+  byId("entry").textContent = "本關得分"
+  byId("reveal").hidden = true
+  byId("next").hidden = false
+  byId("next").textContent = game.index + 1 === game.questions.length ? "看最終排名" : "下一關"
+  renderTeams()
+  byId("next").focus()
+}
+function finish() {
+  show("result")
+  const ranked = [...game.teams].sort((a,b) => b.score - a.score)
+  const winners = ranked.filter(team => team.score === ranked[0].score)
+  byId("recap").textContent = (winners.length === 1 ? "冠軍｜" : "並列冠軍｜") + winners.map(team => team.name).join("、")
+  byId("ranks").replaceChildren()
+  let rank = 1
+  ranked.forEach((team,i) => {
+    if (i > 0 && team.score < ranked[i-1].score) rank = i + 1
+    const row=add(byId("ranks"),"li",team.name + " · " + team.score + " 分")
+    row.value=rank
+  })
+  byId("resultTitle").focus()
+}
+function drawLever(canvas,force,arm,cover=false) {
+  const ctx=canvas.getContext("2d")
+  ctx.clearRect(0,0,520,255)
+  ctx.strokeStyle="#243a4c"
+  ctx.lineWidth=1
+  for(let x=20;x<520;x+=20){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,255);ctx.stroke()}
+  for(let y=15;y<255;y+=20){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(520,y);ctx.stroke()}
+  const pivot=cover?260:195
+  const delta=force*arm-1200
+  ctx.fillStyle="#7ce8c5"
+  ctx.beginPath();ctx.moveTo(pivot,127);ctx.lineTo(pivot-31,197);ctx.lineTo(pivot+31,197);ctx.closePath();ctx.fill()
+  ctx.save();ctx.translate(pivot,127);ctx.rotate(cover?-0.16:Math.sign(delta)*0.115)
+  ctx.fillStyle="#ffbb70";ctx.fillRect(-155,-9,cover?312:370,18)
+  ctx.fillStyle="#ffdcaa";ctx.fillRect(-86,-48,42,38)
+  ctx.fillStyle="#8bdecf";ctx.fillRect(arm*3-16,-40,32,30)
+  ctx.restore()
+  ctx.fillStyle="#d9e9f2";ctx.font='bold 20px system-ui'
+  if(cover){ctx.fillText("支點",244,227)}
+  else{ctx.fillText("左側 60 N",63,232);ctx.fillText("右側 "+force+" N",295,232)}
+}
+function updateLab() {
+  const force=Number(byId("force").value)
+  const arm=Number(byId("arm").value)
+  byId("forceOut").textContent=force+" N"
+  byId("armOut").textContent=arm+" cm"
+  const moment=force*arm
+  const state=moment===1200?"平衡":moment>1200?"右側下沉":"左側下沉"
+  byId("labFeedback").textContent="左側 1200 N·cm｜右側 "+moment+" N·cm｜"+state
+  drawLever(byId("lever"),force,arm)
+}
+function bindPanel(buttonId,panelId) {
+  byId(buttonId).onclick = () => {
+    const panel=byId(panelId)
+    panel.hidden=!panel.hidden
+    byId(buttonId).setAttribute("aria-expanded",String(!panel.hidden))
+    if(!panel.hidden) panel.querySelector("h2").focus()
+  }
+}
+byId("start").onclick=start
+byId("reveal").onclick=reveal
+byId("next").onclick=()=>{game.index+=1; if(game.index===game.questions.length)finish();else loadRound()}
+byId("exit").onclick=()=>{if(window.confirm("離開後，本局分數將清除。確定離開？")){clearInterval(clock);show("lobby");byId("start").focus()}}
+byId("again").onclick=()=>{show("lobby");byId("start").focus()}
+byId("force").oninput=updateLab
+byId("arm").oninput=updateLab
+byId("print").onclick=()=>window.print()
+bindPanel("labToggle","lab")
+bindPanel("lessonToggle","lesson")
+drawLever(byId("cover"),30,36,true)
+updateLab()
+</script></html>
