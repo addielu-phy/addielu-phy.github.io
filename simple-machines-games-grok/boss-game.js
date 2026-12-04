@@ -91,7 +91,7 @@
     g.ellipse(x, y, w / 2, h / 2, 0, 0, Math.PI * 2);
     g.fillStyle = grd;
     g.fill();
-    g.lineWidth = 8;
+    g.lineWidth = 12;
     g.strokeStyle = '#1a120c';
     g.stroke();
     g.beginPath();
@@ -122,12 +122,17 @@
     c.height = 560;
     var g = c.getContext('2d');
     g.translate(300, 520);
-    if (pose === 'down') { g.rotate(-0.18); g.translate(18, 8); }
-    else if (pose === 'hurt') g.translate(22, 6);
-    else if (pose === 'attack') g.translate(-16, 0);
-    if (pose === 'idle' && frame === 1) g.translate(0, -10);
-    g.fillStyle = 'rgba(0,0,0,0.3)';
-    g.beginPath(); g.ellipse(0, 16, 120, 18, 0, 0, 6.3); g.fill();
+    if (pose === 'down') {
+      g.fillStyle = 'rgba(0,0,0,0.35)';
+      g.beginPath(); g.ellipse(10, 8, 150, 16, 0, 0, 6.3); g.fill();
+      drawFallenBoss(g, kind);
+      return c;
+    }
+    if (pose === 'hurt') g.translate(18, 4);
+    else if (pose === 'attack') g.translate(-12, 0);
+    if (pose === 'idle' && frame === 1) g.translate(0, -12);
+    g.fillStyle = 'rgba(0,0,0,0.35)';
+    g.beginPath(); g.ellipse(0, 18, 130, 20, 0, 0, 6.3); g.fill();
     if (kind === 0) drawLeverBoss(g, pose, frame);
     else if (kind === 1) drawPulleyBoss(g, pose, frame);
     else drawGearBoss(g, pose, frame);
@@ -149,10 +154,10 @@
     g.closePath();
     g.fillStyle = grd;
     g.fill();
-    g.lineWidth = 8;
+    g.lineWidth = 12;
     g.strokeStyle = '#1a120c';
     g.stroke();
-    g.fillStyle = 'rgba(255,255,255,0.22)';
+    g.fillStyle = 'rgba(255,255,255,0.28)';
     g.fillRect(x + 14, y + 10, w * 0.22, 8);
   }
 
@@ -226,6 +231,66 @@
     g.moveTo(0, -420);
     g.lineTo(0, -250);
     g.stroke();
+  }
+
+  function drawFallenBoss(g, kind) {
+    var armor = ['#c45a48', '#4c8ed0', '#8a56b8'][kind];
+    var hx = -28;
+    var hy = -50;
+    var hr = 62;
+    var br = 48;
+    var xR = 132;
+    var yb = hy + br;
+    var yt = hy - br;
+    var join = Math.sqrt(hr * hr - br * br);
+    var xJoin = hx + join;
+    var aB = Math.atan2(br, join);
+    var aT = Math.atan2(-br, join);
+    g.beginPath();
+    g.arc(xR, hy, br, -Math.PI / 2, Math.PI / 2, false);
+    g.lineTo(xJoin, yb);
+    g.arc(hx, hy, hr, aB, aT, false);
+    g.lineTo(xR, yt);
+    g.closePath();
+    g.fillStyle = '#f6d3b4';
+    g.fill();
+    g.lineWidth = 12;
+    g.strokeStyle = '#1a120c';
+    g.lineJoin = 'round';
+    g.stroke();
+    g.fillStyle = armor;
+    g.beginPath();
+    g.arc(xR, hy, br - 8, -Math.PI / 2, Math.PI / 2, false);
+    g.lineTo(xJoin + 16, yb - 10);
+    g.lineTo(xJoin + 16, yt + 10);
+    g.closePath();
+    g.fill();
+    g.lineWidth = 8;
+    g.stroke();
+    if (kind === 0) {
+      g.fillStyle = '#5c241c';
+      g.lineWidth = 8;
+      g.beginPath(); g.moveTo(hx - 36, hy - 28); g.lineTo(hx - 8, hy - hr - 18); g.lineTo(hx + 6, hy - 24); g.fill(); g.stroke();
+      g.beginPath(); g.moveTo(hx + 8, hy - 34); g.lineTo(hx + 34, hy - hr - 14); g.lineTo(hx + 40, hy - 22); g.fill(); g.stroke();
+    } else if (kind === 1) {
+      g.strokeStyle = '#f6f1e6';
+      g.lineWidth = 8;
+      g.lineCap = 'round';
+      g.beginPath(); g.arc(hx, hy - 16, 36, 0.7, 5.5); g.stroke();
+    } else {
+      g.save();
+      g.translate(70, hy);
+      g.fillStyle = '#f0a202';
+      g.strokeStyle = '#1a120c';
+      g.lineWidth = 8;
+      gearPath(g, 7, 30);
+      g.fill(); g.stroke();
+      g.restore();
+    }
+    g.save();
+    g.translate(hx, 0);
+    face(g, hy);
+    g.restore();
   }
 
   function drawGearBoss(g, pose, frame) {
@@ -415,65 +480,88 @@
       tile.setVisible(this.phase !== 'title' || i < 9);
       tile.setAlpha(0.9);
     }
-    var charH = P ? h * 0.34 : h * 0.46;
     var n = this.phase === 'title' ? 4 : (this.teamCount || 2);
-    var heroVis = Math.min(charH * (n > 2 ? 0.72 : 0.9), P ? h * 0.24 : h * 0.42);
+    var topLimit = P ? 78 : 56;
+    var heroVis = P ? Math.min(100, (floorY - topLimit) / 3.2) : Math.min(h * 0.26, (floorY - topLimit) * 0.48);
+    var bossVis = heroVis * 1.75;
     var spriteH = heroVis / 0.68;
-    var visW = spriteH * 1.23 * 0.52;
-    var maxGap = n <= 1 ? 0 : ((P ? w - 20 : w * 0.48) / (n - 1));
-    var gap = Math.min(visW * 1.02, maxGap);
-    var hx0 = P ? (w - gap * (n - 1)) / 2 : Math.max(36, w * 0.1);
+    var heroW = spriteH * 1.23;
+    var lane = P ? w - 20 : w * 0.46;
+    if (n > 0 && heroW * n > lane) {
+      heroW = (lane - 8) / n;
+      spriteH = heroW / 1.23;
+      heroVis = spriteH * 0.68;
+    }
+    bossVis = Math.max(bossVis, heroVis * 1.6);
+    var gap = n <= 1 ? 0 : Math.min(heroW * 0.92, (lane - heroW) / Math.max(1, n - 1));
+    var hx0 = P ? (w - gap * (n - 1)) / 2 : heroW / 2 + 18;
+    hx0 = Math.max(heroW / 2 + 6, Math.min(hx0, w - heroW / 2 - 6 - gap * (n - 1)));
+    var heroFoot = floorY;
     for (var hi = 0; hi < 4; hi++) {
       var hero = this.heroes[hi];
       hero.setVisible(this.phase === 'title' ? true : hi < n);
+      hero.setDisplaySize(heroW, spriteH);
       hero.homeX = hx0 + hi * gap;
-      hero.homeY = floorY + 6;
-      hero.setDisplaySize(spriteH * 1.23, spriteH);
+      hero.homeY = heroFoot - spriteH * 0.14;
       if (!this.animLock) hero.setPosition(hero.homeX, hero.homeY);
     }
     if (this.boss) {
-      var bossH = Math.min(h * (P ? 0.40 : 0.52), floorY * (P ? 0.92 : 1));
-      this.boss.setDisplaySize(bossH * 0.92, bossH);
-      this.boss.homeX = P ? w * 0.72 : w * 0.84;
-      this.boss.homeY = P ? floorY * 0.62 : floorY + 4;
-      if (this.phase === 'title') {
-        this.boss.homeX = P ? w * 0.78 : w * 0.78;
-        this.boss.homeY = P ? 150 : floorY + 4;
-        if (P) this.boss.setDisplaySize(120, 132);
+      var bossH = bossVis / 0.78;
+      var bossTop = (P ? heroFoot - spriteH - 8 : floorY) - bossH * 0.94;
+      if (!P && bossTop < topLimit) bossH = (floorY - topLimit) / 0.94;
+      if (P && bossH > floorY - topLimit - 8) bossH = Math.max(120, floorY - topLimit - 8);
+      var bossW = bossH * 0.92;
+      if (bossW > w - 24) { bossW = w - 24; bossH = bossW / 0.92; }
+      this.boss.setDisplaySize(bossW, bossH);
+      var bossHalf = bossW / 2;
+      this.boss.homeX = P ? w / 2 : Math.min(w - bossHalf - 10, w * 0.78);
+      this.boss.homeX = Math.max(bossHalf + 8, Math.min(w - bossHalf - 8, this.boss.homeX));
+      this.boss.homeY = (P ? Math.min(floorY - 6, topLimit + bossH * 0.94) : floorY + 2) - bossH * 0.08;
+      if (this.phase === 'title' && P) {
+        var heroTop = heroFoot - spriteH * 0.82;
+        var titleH = Math.min(bossH, (heroVis * 2) / 0.78, Math.max(96, (heroTop - 150) / 0.78));
+        var titleW = titleH * 0.92;
+        if (titleW > w - 36) { titleW = w - 36; titleH = titleW / 0.92; }
+        this.boss.setDisplaySize(titleW, titleH);
+        this.boss.homeX = w / 2;
+        this.boss.homeY = heroTop - 10 - titleH * 0.08;
       }
       if (!this.animLock) this.boss.setPosition(this.boss.homeX, this.boss.homeY);
+      this.boss.baseScaleY = this.boss.scaleY;
     }
     var qx = 16;
     var qy = P ? floorY + 12 : 58;
     var qw = w - 32;
-    this.phaseLabel.setPosition(qx, P ? floorY + 8 : 40);
+    this.phaseLabel.setPosition(qx, P ? floorY + 14 : 40);
     this.phaseLabel.setFontSize(P ? 15 : 18);
-    this.qText.setPosition(qx, P ? floorY + 30 : 64);
+    this.qText.setPosition(qx, P ? floorY + 36 : 64);
     this.qText.setFontSize(qSize);
     this._qw = qw;
     this._qSize = qSize;
     if (this.phase === 'result') qy = P ? Math.round(h * 0.46) : 78;
-    if (this._qRaw) this.qText.setText(wrapKeep(this._qRaw, qw, qSize));
+    if (this.phase === 'ko') { this.qText.setText(''); this.whyText.setText(''); this.phaseLabel.setText(''); }
+    else if (this._qRaw) this.qText.setText(wrapKeep(this._qRaw, qw, qSize));
     if (this._whyRaw) {
       this.whyText.setText(wrapKeep(this._whyRaw, qw, P ? 15 : 18));
       this.whyText.setFontSize(P ? 15 : 18);
     }
-    this.qText.setPosition(qx, this.phase === 'result' ? qy : (P ? floorY + 30 : 64));
+    this.qText.setPosition(qx, this.phase === 'result' ? qy : (P ? floorY + 36 : 64));
     this.whyText.setPosition(qx, this.qText.y + this.qText.height + 4);
     this.bossName.setFontSize(P ? 16 : 22);
-    this.bossName.setPosition(16, P ? 6 : 12);
-    var barX = P ? 16 : 168;
-    var barW = P ? w - 150 : Math.min(460, w * 0.36);
+    this.bossName.setPosition(P ? 78 : 16, P ? 6 : 12);
+    var barX = P ? 78 : 150;
+    var barW = P ? Math.max(80, w - 170) : Math.min(340, w * 0.28);
     this._barW = barW;
     this._barX = barX;
-    this.bossHpText.setPosition(barX + barW + 10, P ? 30 : 14);
-    this.clockText.setPosition(P ? w - 78 : barX + barW + 78, P ? floorY + 6 : 8);
+    this.bossHpText.setOrigin(0, 0);
+    this.bossHpText.setPosition(P ? w - 78 : barX + barW + 10, P ? 30 : 12);
+    this.clockText.setPosition(P ? w - 72 : barX + barW + 120, P ? 6 : 8);
     this.banner.setPosition(w / 2, P ? h * 0.22 : h * 0.28);
-    this.koText.setPosition(w / 2, P ? h * 0.2 : h * 0.32);
-    this.titleText.setFontSize(P ? 36 : 64);
-    this.titleText.setPosition(16, P ? 64 : 36);
-    this.subText.setFontSize(P ? 16 : 22);
-    this.subText.setPosition(16, P ? 112 : 112);
+    this.koText.setPosition(w / 2, P ? h * 0.5 : h * 0.36);
+    this.titleText.setFontSize(P ? 30 : 64);
+    this.titleText.setPosition(16, P ? 42 : 36);
+    this.subText.setFontSize(P ? 14 : 22);
+    this.subText.setPosition(16, P ? 78 : 112);
     this.vignette.setPosition(w / 2, h / 2).setSize(w, h);
     this.flash.setPosition(w / 2, h / 2).setSize(w, h);
     this.letterT.setPosition(w / 2, 18).setSize(w, 36);
@@ -901,13 +989,20 @@
   Battle.prototype.hammer = function (boss, big) {
     var head = this.add.rectangle(boss.x, -30, big ? 86 : 64, big ? 48 : 36, 0xd5dde6).setStrokeStyle(6, 0x1a120c).setDepth(14);
     var haft = this.add.rectangle(boss.x, -70, 18, big ? 160 : 120, 0xc9853a).setStrokeStyle(6, 0x1a120c).setDepth(13);
+    this._strike = [head, haft];
+    var self = this;
     this.tweens.add({
       targets: [head, haft],
       y: boss.y - boss.displayHeight * 0.72,
       duration: 180,
       ease: 'Cubic.In',
       onComplete: function () {
-        setTimeout(function () { head.destroy(); haft.destroy(); }, 160);
+        setTimeout(function () {
+          if (self._strike) {
+            self._strike.forEach(function (s) { if (s && s.scene) s.destroy(); });
+            self._strike = null;
+          }
+        }, 160);
       }
     });
   };
@@ -986,13 +1081,17 @@
     this.hitstop(80);
     this.setBossAnim(this.bossHp <= 0 ? 'down' : 'hurt');
     if (this.bossHp <= 0) this.boss.fallen = true;
+    this.boss.setTintFill(0xffffff);
+    var bossRef = this.boss;
+    setTimeout(function () { if (bossRef && bossRef.active) bossRef.clearTint(); }, 90);
     var bx = this.boss.x;
     var by = this.boss.y - this.boss.displayHeight * 0.55;
     this.floatText('-' + dmg, bx, by, '#ffe14a', this.P ? 32 : 48);
     this.burst(bx, this.boss.y - 60, topic);
-    this.fxSprite('fx_slash_02', bx - 10, this.boss.y - 80, this.streak >= 3 ? 1.1 : 0.7)
+    var slash = this.fxSprite('fx_slash_02', bx - 10, this.boss.y - this.boss.displayHeight * 0.72, this.streak >= 3 ? 1.1 : 0.7)
       .setAngle(-20);
-    var puff = this.fxSprite('fx_smoke_05', bx, this.boss.y - 40, 0.5);
+    this.tweens.add({ targets: slash, alpha: 0, duration: 200, onComplete: function () { slash.destroy(); } });
+    var puff = this.fxSprite('fx_smoke_05', bx, this.boss.y - this.boss.displayHeight * 0.82, 0.4);
     this.tweens.add({ targets: puff, alpha: 0, y: puff.y - 30, duration: 380, onComplete: function () { puff.destroy(); } });
     if (this.bossHp <= 0 && !this.koPlayed[this.bossIndex]) this.playKO();
   };
@@ -1000,13 +1099,24 @@
   Battle.prototype.playKO = function () {
     var self = this;
     this.banner.setAlpha(0);
+    this.phase = 'ko';
+    this._qRaw = '';
+    this._whyRaw = '';
+    this.qText.setText('');
+    this.whyText.setText('');
+    this.phaseLabel.setText('');
     this.koPlayed[this.bossIndex] = true;
     this.down += 1;
-    this.koText.setAlpha(1).setScale(0.4);
+    this.koText.setText('K.O.').setAlpha(1).setScale(0.4);
+    this.layout();
     this.tweens.add({ targets: this.koText, scale: 1.15, duration: 220, ease: 'Back.Out' });
-    this.burst(this.boss.x, this.boss.y - 80, 'work');
+    if (this._strike) {
+      this._strike.forEach(function (s) { if (s && s.scene) s.destroy(); });
+      this._strike = null;
+    }
+    this.burst(this.boss.x, this.boss.y - this.boss.displayHeight * 0.85, 'work');
     for (var i = 0; i < 8; i++) {
-      var f = this.fxSprite('fx_flame_01', this.boss.x, this.boss.y - 60, 0.35);
+      var f = this.fxSprite('fx_flame_01', this.boss.x, this.boss.y - this.boss.displayHeight * 0.9, 0.35);
       this.poof(f, {
         x: f.x + (Math.random() - 0.5) * 220,
         y: f.y - 40 - Math.random() * 80,
@@ -1014,9 +1124,23 @@
         duration: 480
       });
     }
-    this.time.delayedCall(720, function () {
-      self.tweens.add({ targets: self.koText, alpha: 0, duration: 200 });
+    this.time.delayedCall(980, function () {
+      self.tweens.add({ targets: self.koText, alpha: 0, duration: 180 });
+      self.afterKO();
     });
+  };
+
+  Battle.prototype.afterKO = function () {
+    if (this.phase !== 'ko') return;
+    var next = window.BOSS_QUESTIONS[this.qi + 1];
+    var stageOver = !next || next.stage !== this.bossIndex;
+    if (!stageOver) {
+      this.afterHit();
+      return;
+    }
+    this.qi += 1;
+    if (this.qi >= window.BOSS_QUESTIONS.length || this.bossIndex >= 2) this.finishMatch(this.down >= 3);
+    else this.beginNextBoss();
   };
 
   Battle.prototype.bossCounter = function (team) {
@@ -1074,6 +1198,7 @@
   };
 
   Battle.prototype.afterHit = function () {
+    if (this.phase === 'ko') return;
     this.clearFloats();
     var q = this.current();
     this.setLine('why', q.why);
@@ -1128,6 +1253,9 @@
       hero._acc = now + (hero._anim === 'atk' ? 70 : 140);
       hero.setTexture(hero._anim + '_' + hero._fi + '_t' + hero.team);
     });
+    if (this.boss && this.boss._anim === 'idle' && !this.animLock && this.phase !== 'ko') {
+      this.boss.y = this.boss.homeY + Math.sin(now / 260) * 4;
+    }
     if (this.boss && this.boss.visible && this.boss._anim && this.tweens.timeScale >= 0.5 && now >= (this.boss._acc || 0)) {
       var maxF = this.boss._anim === 'idle' || this.boss._anim === 'attack' ? 2 : 1;
       var nf = this.boss._fi + 1;

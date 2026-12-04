@@ -13,7 +13,8 @@
 <style>
 html,body{margin:0;height:100%;background:#12182b;overflow:hidden}
 #game{position:fixed;inset:0}
-#mute{position:fixed;top:10px;right:10px;z-index:3;min-height:40px;padding:6px 12px;border-radius:999px;border:2px solid #1a2332;background:#fffdf8;font:700 15px "Noto Sans TC","Microsoft JhengHei",sans-serif}
+#mute{position:fixed;top:8px;left:8px;right:auto;z-index:6;min-height:32px;padding:3px 10px;border-radius:999px;border:2px solid #1a2332;background:#fffdf8;font:700 13px "Noto Sans TC","Microsoft JhengHei",sans-serif}
+@media (min-width:800px){#mute{top:10px;left:auto;right:10px;min-height:40px;padding:6px 12px;font-size:15px}}
 #src{position:fixed;left:10px;bottom:8px;z-index:4;max-width:min(560px,92vw);color:#d5def0;font:13px/1.45 "Noto Sans TC","Microsoft JhengHei",sans-serif}
 #src summary{cursor:pointer}
 #src a{color:#9ecbff}
@@ -39,6 +40,6 @@ body[data-phase="battle"] #src{display:none}
 <script src="vendor/phaser.min.js"></script>
 <script src="boss-questions.js"></script>
 <script src="play.js"></script>
-<script src="boss-game.js"></script>
+<script src="boss-game.js?v=20261204-ko"></script>
 </body>
 </html>
