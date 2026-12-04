@@ -23,6 +23,23 @@ const CATS = ['自學評量', '錯題詳解', '探究與實作', '課程工具',
 
 const WORKS = [
 {
+  "id": "simple-machines-rescue",
+  "title": "機械救援隊｜簡單機械競賽（GPT 版）",
+  "desc": "國三理化 2–6 隊投影競賽。由各隊同時亮牌、教師登錄，網頁自動計分並顯示詳解。附槓桿實驗與 45 分鐘教學方案。",
+  "url": "https://addielu-phy.github.io/simple-machines-rescue/",
+  "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/simple-machines-rescue",
+  "cat": "課程工具",
+  "tags": [
+    "國三理化",
+    "簡單機械",
+    "多人競賽",
+    "教學方案",
+    "GPT 版"
+  ],
+  "date": "2026-12",
+  "featured": true
+},
+{
   "id": "simple-machines-games-grok",
   "title": "3-4 簡單機械・同機多人競賽（grok 版）",
   "desc": "翰林第五冊 3-4 同機 2–4 人競賽：槓桿投石機比準度與距離、起重工地比吊運速度、蹺蹺板競速、機械大對決搶答打魔王。不需連線。舊版四款留在經典區。",
