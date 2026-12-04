@@ -1,0 +1,6 @@
+Phaser 3.80.1
+Copyright (c) 2013-2024 Richard Davey, Photon Storm Ltd.
+https://github.com/phaserjs/phaser
+Licensed under the MIT License.
+https://github.com/phaserjs/phaser/blob/master/LICENSE.md
+This project vendors the build for classroom use without a CDN.

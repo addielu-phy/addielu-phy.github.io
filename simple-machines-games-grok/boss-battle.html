@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>簡單機械・格鬥打魔王（grok 版）｜盧政良</title>
+<meta name="author" content="盧政良">
+<meta name="description" content="國三 3-4 簡單機械：同機 2 到 4 隊搶答，答對出招打魔王。grok 版，盧政良。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#12182b;overflow:hidden}
+#game{position:fixed;inset:0}
+#mute{position:fixed;top:10px;right:10px;z-index:3;min-height:40px;padding:6px 12px;border-radius:999px;border:2px solid #1a2332;background:#fffdf8;font:700 15px "Noto Sans TC","Microsoft JhengHei",sans-serif}
+#src{position:fixed;left:10px;bottom:8px;z-index:3;color:#d5def0;font:13px/1.45 "Noto Sans TC","Microsoft JhengHei",sans-serif}
+#src summary{cursor:pointer}
+#src a{color:#9ecbff}
+</style>
+</head>
+<body>
+<div id="game"></div>
+<button id="mute" type="button">音效開</button>
+<details id="src">
+  <summary>出處與授權 · 盧政良 · grok 版</summary>
+  <p>題目為課堂原創，不是會考原題。除題目另寫，不計摩擦、不計滑輪重。不記錄姓名。</p>
+  <ul>
+    <li><a href="https://github.com/phaserjs/phaser">Phaser 3.80.1</a>（MIT，Richard Davey / Photon Storm，已放在 vendor/phaser.min.js）</li>
+    <li><a href="https://addielu-phy.github.io/cap-science-fighter-114-fit/">科學格鬥 114</a>：血條、連擊加傷、答錯被反擊。本作為全螢幕角色與出招動畫。</li>
+    <li><a href="https://www.blooket.com/">Blooket</a>、<a href="https://kahoot.com/">Kahoot</a>：搶答、倒數、揭曉。僅概念。</li>
+    <li>街頭快打、明星大亂鬥：受擊停頓、畫面震動、傷害數字、連段。僅概念，無官方素材。</li>
+  </ul>
+</details>
+<script src="vendor/phaser.min.js"></script>
+<script src="boss-questions.js"></script>
+<script src="play.js"></script>
+<script src="boss-game.js"></script>
+</body>
+</html>

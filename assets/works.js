@@ -41,8 +41,8 @@ const WORKS = [
 },
 {
   "id": "simple-machines-games-grok",
-  "title": "3-4 簡單機械・同機多人競賽（grok 版）",
-  "desc": "翰林第五冊 3-4 同機 2–4 人競賽：槓桿投石機比準度與距離、起重工地比吊運速度、蹺蹺板競速、機械大對決搶答打魔王。不需連線。舊版四款留在經典區。",
+  "title": "3-4 簡單機械・格鬥打魔王（grok 版）",
+  "desc": "同機 2–4 隊搶答打三階段魔王：答對出招（槓桿、滑輪、斜面、輪軸、螺旋），有血條、連擊、受擊停頓與結算戰報。32 題原創。另有投石機、起重、蹺蹺板與經典版。",
   "url": "https://addielu-phy.github.io/simple-machines-games-grok/",
   "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/simple-machines-games-grok",
   "cat": "課程工具",
