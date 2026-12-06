@@ -25,7 +25,7 @@ const WORKS = [
 {
   "id": "simple-machines-rescue",
   "title": "機械救援隊｜簡單機械競賽（GPT 版）",
-  "desc": "國三理化 2–6 隊投影競賽。由各隊同時亮牌、教師登錄，網頁自動計分並顯示詳解。附槓桿實驗與 45 分鐘教學方案。",
+  "desc": "國三理化手機掃碼連線，最多 48 人同場。支援救援競速、能量工坊、全班合作與機械排序，附詳解、槓桿實驗及 45 分鐘教學方案。",
   "url": "https://addielu-phy.github.io/simple-machines-rescue/",
   "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/simple-machines-rescue",
   "cat": "課程工具",
