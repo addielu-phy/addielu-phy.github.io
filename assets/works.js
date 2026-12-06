@@ -23,6 +23,23 @@ const CATS = ['自學評量', '錯題詳解', '探究與實作', '課程工具',
 
 const WORKS = [
 {
+  "id": "simple-machines-handout",
+  "title": "生活中的簡易機械｜國三理化動態講義（GPT 版）",
+  "desc": "依自編國三理化第 3 章第 6 節改編。87 張動態圖、5 道範例、20 道新變式及 24 道章末練習。提供學生版與逐題展開詳解的教師版。",
+  "url": "https://addielu-phy.github.io/simple-machines-handout/",
+  "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/simple-machines-handout",
+  "cat": "課程工具",
+  "tags": [
+    "國三理化",
+    "簡單機械",
+    "動態講義",
+    "互動模擬",
+    "GPT 版"
+  ],
+  "date": "2026-12",
+  "featured": true
+},
+{
   "id": "simple-machines-rescue",
   "title": "機械救援隊｜簡單機械競賽（GPT 版）",
   "desc": "國三理化手機掃碼連線，最多 48 人同場。支援救援競速、能量工坊、全班合作與機械排序，附詳解、槓桿實驗及 45 分鐘教學方案。",
