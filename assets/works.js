@@ -23,6 +23,22 @@ const CATS = ['自學評量', '錯題詳解', '探究與實作', '課程工具',
 
 const WORKS = [
 {
+  "id": "grading-lab-demo",
+  "title": "試閱工作台｜科學非選題公開示範（GPT 版）",
+  "desc": "用兩道雙狹縫自編示例，對照作答證據、逐點給分與教師複核。不上傳考卷、不呼叫模型。",
+  "url": "https://addielu-phy.github.io/grading-lab-demo/",
+  "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/grading-lab-demo",
+  "cat": "AI × 教育",
+  "tags": [
+    "教師複核",
+    "給分規準",
+    "公開示範",
+    "GPT 版"
+  ],
+  "date": "2026-12",
+  "featured": true
+},
+{
   "id": "simple-machines-handout",
   "title": "生活中的簡易機械｜國三理化動態講義（GPT 版）",
   "desc": "依自編國三理化第 3 章第 6 節改編。87 張動態圖、5 道範例、20 道新變式及 24 道章末練習。提供學生版與逐題展開詳解的教師版。",
