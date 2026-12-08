@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="給高中物理教師的研究摘要資料庫。依主題、月份搜尋物理教育與 AI 教學研究，回看每日摘要、方法與教學啟示。">
+<meta name="color-scheme" content="light">
+<title>物理教育研究｜歷次摘要資料庫（GPT 版）</title>
+<link rel="canonical" href="https://addielu-phy.github.io/physics-education-research-archive/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%231d5d56'/%3E%3Ctext x='20' y='29' fill='white' font-size='29' text-anchor='middle'%3Eφ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script src="data.js"></script>
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#results">跳至研究列表</a>
+<header class="masthead"><div class="page"><span class="wordmark">物理教學・研究手札</span><span class="masthead-note">PHYSICS EDUCATION / RESEARCH ARCHIVE</span></div></header>
+<main class="page">
+<section class="intro" aria-labelledby="site-title">
+<div><p class="eyebrow">讀研究，也讀證據的邊界。</p><h1 id="site-title">物理教育研究</h1><p class="subtitle">把歷次摘要，整理成隨時能找回的教學線索。</p></div>
+<div class="archive-meta"><p id="coverage">正在讀取收錄範圍…</p><p id="stats"></p><a href="#method">收錄方式與查核說明 ↓</a></div>
+</section>
+<div class="workspace">
+<aside class="filters" aria-label="篩選研究">
+<label class="search-label" for="search">搜尋研究</label><input id="search" type="search" placeholder="概念、探究、AI、作者或 DOI…" autocomplete="off">
+<fieldset><legend>研究領域</legend><div class="category-list"><button type="button" data-category="all" aria-pressed="true">全部領域</button><button type="button" data-category="物理教育" aria-pressed="false">物理教育</button><button type="button" data-category="AI教學應用" aria-pressed="false">AI教學應用</button></div></fieldset>
+<div class="select-pair"><div><label for="month">收錄月份</label><select id="month"><option value="all">所有月份</option></select></div><div><label for="type">來源類型</label><select id="type"><option value="all">全部類型</option><option>期刊／其他</option><option>預印本／待審</option><option>回顧／統合</option><option>實踐案例</option></select></div></div>
+<button type="button" id="reset" class="reset">重設篩選</button>
+<p class="filter-note">搜尋歷次原標題、摘要、原文書目與識別碼。收錄日期不等於論文首發日期。</p>
+</aside>
+<section class="main-column" aria-label="摘要資料庫">
+<div class="toolbar"><div class="views" role="group" aria-label="瀏覽模式"><button type="button" data-view="papers" aria-pressed="true">原文索引</button><button type="button" data-view="daily" aria-pressed="false">逐日回看</button></div><button type="button" id="export" class="export">匯出目前結果</button></div>
+<div class="result-bar"><p id="result-count" role="status" aria-live="polite"></p><span id="view-note">同一識別碼合併顯示・最新收錄優先</span></div>
+<div id="results" tabindex="-1"></div>
+<div id="empty" class="empty" hidden><h2>沒有符合的項目</h2><p>試試較短的關鍵字，或重設篩選。</p></div>
+<button type="button" id="more" class="more" hidden>載入更多</button>
+<noscript><p>此資料庫需要 JavaScript 才能搜尋與篩選。你也可以下載 <a href="archive.json">完整公開摘要資料</a>。</p></noscript>
+</section>
+</div>
+<section id="method" class="method"><h2>收錄與查核說明</h2><div class="method-grid"><div><h3>保留原摘要，不補造缺期</h3><p>僅收錄可找回的成功輸出；失敗紀錄、內部提示詞、私人路徑均不納入。逐日模式保留各期摘要與當日趨勢，原文索引將相同 DOI 或 arXiv ID 合併，並保留歷次版本。</p></div><div><h3>連結可讀，不等於成效成立</h3><p>本次重新檢查原始連結並取得可用書目；「原文可開啟」不代表已重新逐篇全文審查、證實教學效果，或確認最新同儕審查狀態。中文標題是摘要短題，展開書目可看原文標題。</p></div><div><h3>把啟示視為待驗證的教學線索</h3><p>大學或跨科研究不直接等同台灣高中物理的成效。請分開判讀研究發現、作者主張與教學轉用；撤除 AI 後的獨立理解仍應另行評量。</p></div></div><p id="check-summary" class="check-summary"></p></section>
+<footer><span>物理教學・研究手札（GPT 版） · <a href="../works.html">回到全部作品</a></span><span>不使用分析追蹤、不蒐集讀者資料。匯出檔案只在本機產生。</span></footer>
+</main>
+</body></html>

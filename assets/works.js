@@ -23,6 +23,18 @@ const CATS = ['自學評量', '錯題詳解', '探究與實作', '課程工具',
 
 const WORKS = [
 {
+  "id": "physics-education-research-archive",
+  "title": "物理教育研究｜歷次摘要資料庫（GPT 版）",
+  "desc": "彙整物理教育與 AI 教學研究摘要，可依關鍵字、月份與領域搜尋，逐日回看、查閱原文及匯出 CSV。",
+  "url": "https://addielu-phy.github.io/physics-education-research-archive/",
+  "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/physics-education-research-archive",
+  "cat": "社群與共備",
+  "tags": ["物理教育", "AI 教學", "文獻摘要", "GPT 版"],
+  "date": "2026-12",
+  "featured": false,
+  "embed": false
+},
+{
   "id": "grading-lab-demo",
   "title": "試閱工作台｜科學非選題公開示範（GPT 版）",
   "desc": "用兩道雙狹縫自編示例，對照作答證據、逐點給分與教師複核。不上傳考卷、不呼叫模型。",
