@@ -23,6 +23,22 @@ const CATS = ['自學評量', '錯題詳解', '探究與實作', '課程工具',
 
 const WORKS = [
 {
+  "id": "work-energy-animated-handout",
+  "title": "功與能｜國三理化原版動態講義（GPT 版）",
+  "desc": "完整保留自編講義 34 頁版面，在 118 個原圖位置點一下即可播放。涵蓋功與動能、位能、力學能守恆、功率、力矩與簡易機械。",
+  "url": "https://addielu-phy.github.io/work-energy-animated-handout/",
+  "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/work-energy-animated-handout",
+  "cat": "課程工具",
+  "tags": [
+    "國三理化",
+    "功與能",
+    "動態講義",
+    "GPT 版"
+  ],
+  "date": "2026-12",
+  "featured": true
+},
+{
   "id": "physics-education-research-archive",
   "title": "物理教育研究｜歷次摘要資料庫（GPT 版）",
   "desc": "彙整物理教育與 AI 教學研究摘要，可依關鍵字、月份與領域搜尋，逐日回看、查閱原文及匯出 CSV。",

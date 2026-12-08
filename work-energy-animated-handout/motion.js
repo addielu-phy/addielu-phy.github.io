@@ -180,7 +180,11 @@
       return
     }
     if(v==='pair'){
-      ;[116,184].forEach((x,i)=>{const L=38+(i+1)*16*phase(t,.06,.85);p.path([[x-19,23],[x+19,23]],grey,3);coil(p,x,23,L,true);p.box(x-8,23+L,16,14);p.arrow(x+15,51,0,18+10*i,red,'T')})
+      const q=phase(t,.06,.76), Y=62+10*q, upper=19+7*q, lower=24+14*q
+      p.path([[107,15],[187,15]],grey,3);coil(p,162,15,upper,true)
+      p.wheel(147,Y,15,0);p.path([[132,15],...rope(p,147,Y,15,false),[162,15+upper]],ink,1.5)
+      coil(p,147,Y+16,lower,true);p.box(137,Y+16+lower,20,13)
+      p.arrow(178,34,0,16,red,'T');p.arrow(168,Y+13,0,32,blue,'2T')
       return
     }
     const L=56+25*c(2*t*tau)
@@ -261,11 +265,32 @@
       p.arrow(55,81,0,-10-36*(1-t),blue,'');p.arrow(245,81,0,-10-36*t,blue,'');p.arrow(x,81,0,33,red,'W')
       return
     }
-    const stable=['balance','three','spring'].includes(v)
-    const a=stable?0:v==='ant'?lerp(-.18,.18,t):v==='sum'?-.14*s(pi*t):lerp(.13,-.17,t)
+    if(v==='sum'){
+      for(let i=0;i<2;i++){
+        const selected=i===(t<.5?0:1), x=133+142*i
+        const at=beam(p,x,76,112,12,selected?(i===0?.15:-.12):0)
+        const [l,L]=at(-102),[m,M]=at(-51)
+        p.arrow(l,L+ (i===0?23:-23),0,i===0?-23:23,i===0?blue:red)
+        p.arrow(m,M+21,0,-21,blue)
+        p.text(i===0?'同向相加':'反向相減',x-50,121,selected?green:ink,13)
+      }
+      return
+    }
+    if(v==='three'){
+      const at=beam(p,208,75,165,58,0), cue=.35+.65*s(pi*t)
+      p.g.globalAlpha=cue
+      for(const [d,strength,label] of [[-149,17,'Fₐ'],[-50,19,'Fᵦ'],[50,37,'F꜀']]){
+        const [x,y]=at(d);p.arrow(x,y-strength-3,0,strength,red,label)
+      }
+      p.g.globalAlpha=1;p.text('合力矩 = 0',157,128,green)
+      return
+    }
+    const stable=['balance','spring'].includes(v)
+    const a=stable?0:v==='ant'?.19*phase(t,.63,1):lerp(.13,-.17,t)
     const at=beam(p,137,75,92,117,a), [rx,ry]=at(105)
     if(v==='ant'){
-      const [x,y]=at(lerp(-79,105,t));p.dot(x,y-6,5,gold,ink);p.arrow(x,y-4,0,24,red,'W');p.dash(137,101,x,101,green);return
+      const [x,y]=at(lerp(3,98,t)),[px,py]=at(-63)
+      p.dot(px,py-8,7,gold,ink);p.dot(x,y-6,5,ink);p.arrow(x,y-4,0,22,red);p.dash(137,101,x,101,green);return
     }
     const [lx,ly]=at(-49)
     if(v==='nail'){p.path([[lx,ly-10],[lx,ly+25]],ink,2);p.path([[lx-8,ly-10],[lx+8,ly-10]],grey,3)}
@@ -275,10 +300,8 @@
     p.arrow(rx,ry+(pushDown?-22:6),0,pushDown?37:-34,blue,'F')
     p.arrow(lx-13,ly+13,0,23,red,'W')
     if(stable){p.dash(lx,76,lx,47);p.dash(rx,76,rx,47);p.path([[lx,47],[rx,47]],green,1);p.text('合力矩 = 0',150,126,green)}
-    if(v==='three'){p.arrow(157,77,0,29,red,'Fᵦ');p.arrow(64,71,0,-20,green,'Fₐ')}
-    if(v==='sum'){const [x,y]=at(t<.5?-78:57);load(p,x,y,sky);p.arrow(x,y+20,0,20,red)}
     if(v==='spring'){p.wheel(255,37,9,0);coil(p,254,45,27,true)}
-    if(v==='balance'||v==='three'||v==='spring'){
+    if(v==='balance'||v==='spring'){
       p.g.globalAlpha=.25+.75*s(pi*t);p.dot(lx,ly,5,red);p.dot(rx,ry,5,blue);p.g.globalAlpha=1
     }
   }
@@ -362,10 +385,12 @@
         const E=76+lift,V=90-lift, endX=v==='angle'?30:R
         sheave(p,0,38,R,a);p.path([[0,13],[0,25]],grey)
         p.path([[-R,V],...rope(p,0,38,R,true),[endX,E]],ink,1.7);p.box(-R-7,V,14,12);p.arrow(endX+9,E-14,v==='angle'?8:0,24,blue,'F')
-      }else if(v==='moving'){
+      }else if(v==='moving'||v==='movingAngle'){
+        const angled=v==='movingAngle'
         const E=72-2*lift
-        sheave(p,0,Y,R,-a);p.path([[-R,13],...rope(p,0,Y,R,false),[R,E]],ink,1.7)
-        load(p,0,Y+R-7);p.arrow(R+9,E+1,0,-18,blue,'F')
+        sheave(p,0,Y,R,-a)
+        p.path([[angled?-31:-R,13],...rope(p,0,Y,R,false),[angled?34:R,E]],ink,1.7)
+        load(p,0,Y+R-7);p.arrow(angled?31:R+9,E+8,angled?11:0,-18,blue,'F')
       }else if(v==='combo'){
         const E=60+2*lift
         sheave(p,-7,Y,R,-a);sheave(p,17,35,R,a)
@@ -377,13 +402,13 @@
         p.path([[-27,13],...rope(p,-18,lower,9,false),...rope(p,0,37,9,true),...rope(p,18,lower,9,false),[27,39],[35,39],[35,58+4*h]],ink,1.6)
         p.path([[-19,lower+4],[19,lower+4]],ink,2);load(p,0,lower+4)
       }
-      const name=v==='block'?'多段支撐':v==='moving'||v==='combo'?'2 段支撐':'定滑輪'
+      const name=v==='block'?'多段支撐':v==='moving'||v==='combo'?'2 段支撐':v==='movingAngle'?'斜向支撐':'定滑輪'
       p.text(name,0,137,green,12)
     })
   }
   scenes.pulley=(p,t,v)=>pulley(p,150,t,v)
   scenes.pulleys=(p,t,v)=>{
-    const types=v==='four'?['fixed','angle','moving','combo']:v==='two'?['fixed','moving']:['fixed','moving','combo']
+    const types=v==='four'?['fixed','angle','movingAngle','moving']:v==='two'?['fixed','moving']:['fixed','moving','combo']
     types.forEach((type,i)=>pulley(p,300*(i+.5)/types.length,t,type))
   }
   scenes.gears=(p,t)=>{
