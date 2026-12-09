@@ -23,6 +23,24 @@ const CATS = ['自學評量', '錯題詳解', '探究與實作', '課程工具',
 
 const WORKS = [
 {
+  "id": "typt-2027-falling-book-cover-gpt",
+  "title": "TYPT 2027 第 17 題｜書封面落下實驗室（GPT 版）",
+  "desc": "調整初始開角、附加質量、書脊剛度與阻尼，觀察封面落下動畫與角度、加速度曲線，可匯出理論資料。",
+  "url": "https://addielu-phy.github.io/typt-2027-falling-book-cover-gpt/",
+  "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/typt-2027-falling-book-cover-gpt",
+  "cat": "探究與實作",
+  "tags": [
+    "TYPT 2027",
+    "Falling Book Cover",
+    "旋轉運動",
+    "互動模擬"
+  ],
+  "date": "2026-12",
+  "featured": true,
+  "embed": false,
+  "note": "需教材共用碼"
+},
+{
   "id": "work-energy-animated-handout",
   "title": "功與能｜國三理化原版動態講義（GPT 版）",
   "desc": "完整保留自編講義 34 頁版面，在 118 個原圖位置點一下即可播放。涵蓋功與動能、位能、力學能守恆、功率、力矩與簡易機械。",
