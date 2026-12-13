@@ -23,6 +23,22 @@ const CATS = ['自學評量', '錯題詳解', '探究與實作', '課程工具',
 
 const WORKS = [
 {
+  "id": "claude-cd-color-line",
+  "title": "光碟彩線模擬（Claude 版）",
+  "desc": "科展作品「光碟彩線」的三維光柵模擬：擺放光源與相機看 CD／DVD 上的彩色直線，並和簡報公式、20 組顏色數據對照，附雷射回射決定性測試。",
+  "url": "https://addielu-phy.github.io/claude-sims/cd-color-line/",
+  "repo": "https://github.com/addielu-phy/claude-sims/tree/main/cd-color-line",
+  "cat": "探究與實作",
+  "tags": [
+    "科展",
+    "光柵繞射",
+    "3D 模擬",
+    "Claude 版"
+  ],
+  "date": "2026-10",
+  "featured": false
+},
+{
   "id": "typt-2027-falling-book-cover-gpt",
   "title": "TYPT 2027 第 17 題｜書封面落下實驗室（GPT 版）",
   "desc": "調整初始開角、附加質量、書脊剛度與阻尼，觀察封面落下動畫與角度、加速度曲線，可匯出理論資料。",
