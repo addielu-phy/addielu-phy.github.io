@@ -23,6 +23,23 @@ const CATS = ['自學評量', '錯題詳解', '探究與實作', '課程工具',
 
 const WORKS = [
 {
+  "id": "ch13-2-3-resistance-power-examples-gemini",
+  "title": "第十三章 13-2 & 13-3 電阻、歐姆定律與電功率｜例題詳解與互動模擬（Gemini 版）",
+  "desc": "依廖寶瑾老師編第十三章講義製作 13-2 至 13-3 全八題例題（例五～例十二）互動詳解：含原題電路圖、點擊展開 KaTeX 推導與 8 組互動電路、力圖與能量流模擬。",
+  "url": "https://addielu-phy.github.io/ch13-2-3-resistance-power-examples-gemini/",
+  "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/ch13-2-3-resistance-power-examples-gemini",
+  "cat": "課程工具",
+  "tags": [
+    "電阻與歐姆定律",
+    "電功率",
+    "高中物理",
+    "互動模擬",
+    "Gemini 版"
+  ],
+  "date": "2026-12",
+  "featured": false
+},
+{
   "id": "resistance-13-2-gpt",
   "title": "13-2 電阻與歐姆定律｜互動例題（GPT 版）",
   "desc": "講義例五至例十，涵蓋導線電阻、串並聯化簡、無限梯形網路、短接與支路電流，配有重繪電路圖和互動模擬。",

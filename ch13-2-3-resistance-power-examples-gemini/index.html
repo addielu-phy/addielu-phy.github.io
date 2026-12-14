@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第十三章 13-2 &amp; 13-3 電阻、歐姆定律與電功率｜例題詳解與互動模擬（Gemini版）</title>
+  <meta name="description" content="高中物理第十三章 13-2 電阻與歐姆定律、13-3 電功率及電流熱效應全八題例題（例五至例十二）互動詳解：先顯示原題與電路圖、點擊展開詳解、搭配 8 組 Canvas 2D 互動電路模擬與力圖、KaTeX 正規科學公式排版。作者：盧政良（Gemini版）。">
+  <meta name="author" content="盧政良">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23164e87'/%3E%3Cpath d='M8 32h10l5-12 7 24 7-24 7 24 5-12h7' fill='none' stroke='%235eead4' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="back-link" href="https://addielu-phy.github.io/works.html" title="返回 APG 全部作品">← APG 作品集</a>
+        <a class="back-link hide-xs" href="https://addielu-phy.github.io/ch13-1-current-examples-gemini/" title="回上一節 13-1">‹ 13-1</a>
+        <div class="brand-title">
+          <span class="doc-name">13-2 &amp; 13-3 電阻與電功率<span class="hide-xs">｜例題互動詳解</span></span>
+          <span class="badge-gemini" title="Gemini 製作版本">✨ Gemini 版</span>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <nav class="jump-nav" aria-label="例題快速跳轉">
+          <a class="jump-pill" href="#ex5">例五</a>
+          <a class="jump-pill" href="#ex6">例六</a>
+          <a class="jump-pill" href="#ex7">例七</a>
+          <a class="jump-pill" href="#ex8">例八</a>
+          <a class="jump-pill" href="#ex9">例九</a>
+          <a class="jump-pill" href="#ex10">例十</a>
+          <a class="jump-pill" href="#ex11">例十一</a>
+          <a class="jump-pill" href="#ex12">例十二</a>
+        </nav>
+        <button type="button" id="btn-toggle-all" class="btn-ghost" aria-pressed="false">全部展開詳解</button>
+        <button type="button" id="btn-theme" class="btn-ghost">🌙 深色模式</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="hero-card" aria-label="單元簡介">
+      <div class="hero-kicker">
+        <span>CH.13 ELECTRIC CURRENT &amp; CIRCUITS</span>
+        <span>·</span>
+        <span>SECTION 13-2 &amp; 13-3</span>
+        <span>·</span>
+        <span>作者：盧政良｜Gemini 版</span>
+      </div>
+      <h1>第十三章 13-2 電阻與歐姆定律 ＆ 13-3 電功率：全例題詳解與互動模擬</h1>
+      <p class="hero-lead">
+        依《第十三章 電流》第二、三節講義完整收錄<strong>【例五】至【例十二】共八題</strong>（含所有原題電路圖）。每題預設隱藏解答與推導，點選<strong>「顯示詳解」</strong>即可於題目下方展開觀念模型、8 組專屬互動電路／力圖／能量流模擬動畫，以及正規 KaTeX 科學文件推導。
+      </p>
+      <div class="hero-meta-bar">
+        <div class="hero-chips">
+          <span class="chip">📘 參考講義：廖寶瑾老師編（2022，頁 4–8）</span>
+          <span class="chip">⚡ 8 組互動電路與力圖模擬</span>
+          <span class="chip">∑ KaTeX 科學公式排版</span>
+          <span class="chip">✨ 版本註記：Gemini 版</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collapsible Core Concepts Summary (13-2 & 13-3) -->
+    <details class="concept-details">
+      <summary class="concept-summary">
+        <span>📖 展開 13-2 ＆ 13-3 核心觀念與公式速覽（電阻定律、串並聯、焦耳定律與電池充放電）</span>
+        <span class="chev">▼</span>
+      </summary>
+      <div class="concept-grid">
+        <div class="concept-box">
+          <h3>13-2 電阻與電阻定律</h3>
+          <p>歐姆定律：$R = \dfrac{V}{I}$（定溫下金屬導體 $R$ 為定值）。</p>
+          <p>電阻定律：$$R = \rho \frac{L}{A}, \quad \rho = \rho_0(1 + \alpha t)$$</p>
+        </div>
+        <div class="concept-box">
+          <h3>13-2 電阻串聯與並聯</h3>
+          <p><strong>串聯</strong>：$I$ 相等、$V = V_1 + V_2$、$R_{\text{串}} = R_1 + R_2 + \cdots$</p>
+          <p><strong>並聯</strong>：$V$ 相等、$I = I_1 + I_2$、$\dfrac{1}{R_{\text{並}}} = \dfrac{1}{R_1} + \dfrac{1}{R_2} + \cdots$</p>
+        </div>
+        <div class="concept-box">
+          <h3>13-3 電功率與焦耳定律</h3>
+          <p>電池供電功率：$P = I\varepsilon$；電器耗電功率：$P = IV$。</p>
+          <p>純電阻（線性導體）生熱功率：$$P = IV = I^2 R = \frac{V^2}{R}$$</p>
+        </div>
+        <div class="concept-box">
+          <h3>13-3 電池放電與充電端電壓</h3>
+          <p><strong>放電</strong>：$I\varepsilon = IV + I^2 r \implies V = \varepsilon - Ir$</p>
+          <p><strong>充電</strong>：$IV = I\varepsilon + I^2 r \implies V = \varepsilon + Ir$</p>
+          <p>斷路（$I=0$）或理想電池（$r=0$）時，$V = \varepsilon$。</p>
+        </div>
+      </div>
+    </details>
+
+    <div class="examples-list">
+
+      <!-- =====================================================================
+           EXAMPLE 5
+           ===================================================================== -->
+      <article id="ex5" class="example-card">
+        <div class="problem-section">
+          <div class="problem-header">
+            <div class="problem-id-group">
+              <span class="ex-badge">【例五】</span>
+              <span class="ex-topic">電阻定律 · 質量密度換算截面積</span>
+            </div>
+            <span class="ex-source-page">講義 電流-6</span>
+          </div>
+
+          <div class="problem-statement">
+            質量比為 $1:2$，密度比為 $3:2$，長度相等，電阻率比為 $2:1$ 之 $\mathrm{A}$、$\mathrm{B}$ 兩電阻線的電阻比為？
+          </div>
+
+          <div class="problem-footer">
+            <span class="problem-hint">💡 思考提示：題目沒給截面積 $A$，試著利用質量 $m = D \cdot V = D \cdot A L$ 消去 $A$！</span>
+            <button type="button" class="btn-toggle-solution" aria-expanded="false" aria-controls="sol-ex5">
+              <span class="btn-label">顯示詳解</span>
+              <span class="btn-icon" aria-hidden="true">▼</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sol-ex5" class="solution-panel" hidden>
+          <section class="sol-block">
+            <h2 class="sol-heading"><span class="step-tag">STEP 1</span> 核心觀念與物理模型</h2>
+            <p>
+              均勻圓柱電阻線的電阻由電阻定律 $R = \rho \dfrac{L}{A}$ 決定。當題目改給<strong>質量 $m$</strong> 與<strong>密度 $D$</strong> 而未給截面積 $A$ 時，利用體積關係 $V = A L = \dfrac{m}{D}$，將截面積表示為 $A = \dfrac{m}{DL}$，代回電阻定律即可一次建立 $R$ 與 $(\rho, D, L, m)$ 的比例關係。
+            </p>
+          </section>
+
+          <section class="sim-stage" aria-label="例五互動模擬">
+            <div class="sim-header">
+              <h2 class="sim-title"><span class="sim-badge">互動示意圖 &amp; 模擬</span> A、B 兩電阻線截面積與晶格阻礙比較</h2>
+              <div class="sim-toolbar">
+                <button type="button" id="ex5-reset" class="sim-btn">重設為題目比例</button>
+              </div>
+            </div>
+            <div class="canvas-frame">
+              <canvas id="canvas-ex5" class="sim-canvas" aria-label="兩電阻線截面積與電阻比互動模擬"></canvas>
+            </div>
+            <div class="readout-strip">
+              <div class="readout-box">
+                <div class="readout-label">推算截面積比 $A_A : A_B$</div>
+                <div class="readout-num" id="ex5-r-area">0.333 : 1</div>
+              </div>
+              <div class="readout-box highlight">
+                <div class="readout-label">兩線電阻比 $R_A : R_B$</div>
+                <div class="readout-num" id="ex5-r-ratio">6.00 : 1</div>
+              </div>
+            </div>
+            <div class="sim-controls-grid">
+              <div class="control-item">
+                <label for="ex5-m"><span class="ctrl-title">質量比 $m_A / m_B$</span><span class="control-val" id="ex5-m-val">0.50 (原題 1/2)</span></label>
+                <input id="ex5-m" type="range" min="0.25" max="3" step="0.25" value="0.5">
+              </div>
+              <div class="control-item">
+                <label for="ex5-d"><span class="ctrl-title">密度比 $D_A / D_B$</span><span class="control-val" id="ex5-d-val">1.50 (原題 3/2)</span></label>
+                <input id="ex5-d" type="range" min="0.5" max="3" step="0.25" value="1.5">
+              </div>
+              <div class="control-item">
+                <label for="ex5-rho"><span class="ctrl-title">電阻率比 $\rho_A / \rho_B$</span><span class="control-val" id="ex5-rho-val">2.00 (原題 2/1)</span></label>
+                <input id="ex5-rho" type="range" min="0.5" max="4" step="0.25" value="2.0">
+              </div>
+            </div>
+          </section>
+
+          <section class="sol-block">
+            <h2 class="sol-heading"><span class="step-tag">STEP 2</span> 正規科學分步推導</h2>
+            <div class="derivation-steps">
+              <div class="deriv-step">
+                <div class="deriv-step-title">1. 由體積與密度關係改寫截面積 $A$</div>
+                <div class="eq-display">
+                  $$m = D \cdot V = D A L \implies A = \frac{m}{D L}$$
+                  <span class="eq-num">(5.1)</span>
+                </div>
+              </div>
+              <div class="deriv-step">
+                <div class="deriv-step-title">2. 代入電阻定律 $R = \rho \dfrac{L}{A}$</div>
+                <div class="eq-display">
+                  $$R = \rho \frac{L}{m / (D L)} = \frac{\rho D L^2}{m}$$
+                  <span class="eq-num">(5.2)</span>
+                </div>
+              </div>
+              <div class="deriv-step">
+                <div class="deriv-step-title">3. 代入各比例（已知 $L_A = L_B$）</div>
+                <div class="eq-display">
+                  $$\frac{R_A}{R_B} = \left(\frac{\rho_A}{\rho_B}\right)\left(\frac{D_A}{D_B}\right)\left(\frac{L_A}{L_B}\right)^2\left(\frac{m_B}{m_A}\right) = \frac{2}{1} \times \frac{3}{2} \times 1^2 \times \frac{2}{1} = \frac{6}{1}$$
+                  <span class="eq-num">(5.3)</span>
+                </div>
+              </div>
+            </div>
+            <div class="unit-check">
+              <strong>直覺覆核：</strong>導線 $\mathrm{A}$ 質量僅 $\mathrm{B}$ 的 $\frac{1}{2}$、密度卻是 $\frac{3}{2}$ 倍，故體積（即等長下的截面積 $A$）僅為 $\mathrm{B}$ 的 $\frac{1/2}{3/2} = \frac{1}{3}$；截面積變 $\frac{1}{3}$ 使電阻放大 $3$ 倍，加上電阻率為 $2$ 倍，合計 $3 \times 2 = 6$ 倍！
+            </div>
+          </section>
+
+          <div class="answer-box">
+            <span class="answer-label">最終答案（與原講義核對一致）</span>
+            <span class="answer-value">$R_A : R_B = 6 : 1$</span>
+          </div>
+
+          <div class="pitfall-box">
+            <strong>⚠️ 常見陷阱與延伸思考</strong>
+            <ul>
+              <li><strong>陷阱一（分子分母寫反）：</strong>$R \propto \dfrac{D}{m}$，質量愈大、密度愈小代表導線愈粗，電阻反而愈小，故 $m_B/m_A$ 是反比關係！</li>
+              <li><strong>延伸變形（均勻拉長問題）：</strong>若將同一條導線均勻拉長為 $n$ 倍（$m, D, \rho$ 不變），由 (5.2) 立刻看出 $R \propto L^2$，電阻變為原來的 $n^2$ 倍！</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- =====================================================================
+           EXAMPLE 6
+           ===================================================================== -->
+      <article id="ex6" class="example-card">
+        <div class="problem-section">
+          <div class="problem-header">
+            <div class="problem-id-group">
+              <span class="ex-badge">【例六】</span>
+              <span class="ex-topic">並聯導線 · 電位差、電場、電阻與電流比</span>
+            </div>
+            <span class="ex-source-page">講義 電流-6</span>
+          </div>
+
+          <div class="problem-statement">
+            兩導線質料相同、粗細均勻，但截面半徑比 $1:2$，長度比 $2:1$，並聯後跨接於電池兩極，則兩導線內的：(1) 兩端電位差比為？(2) 電場強度大小比為？(3) 電阻比為？(4) 流過電流大小比為？
+          </div>
+
+          <div class="problem-footer">
+            <span class="problem-hint">💡 思考提示：先抓住「並聯跨接同一電池」代表兩端電位差相同，再依序求 $E = V/L$、$R = \rho L/(\pi r^2)$、$I = V/R$！</span>
+            <button type="button" class="btn-toggle-solution" aria-expanded="false" aria-controls="sol-ex6">
+              <span class="btn-label">顯示詳解</span>
+              <span class="btn-icon" aria-hidden="true">▼</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sol-ex6" class="solution-panel" hidden>
+          <section class="sol-block">
+            <h2 class="sol-heading"><span class="step-tag">STEP 1</span> 核心觀念與串聯解題鏈</h2>
+            <p>
+              兩條粗細均勻、同材質（$\rho_1 = \rho_2$）的導線<strong>並聯</strong>接於電池兩端，因此形成四個環環相扣的比例關係：並聯定電壓 $V$ $\to$ 均勻導線定電場 $E = V/L$ $\to$ 幾何定電阻 $R = \rho L/(\pi r^2)$ $\to$ 歐姆定律定分流 $I = V/R$。
+            </p>
+          </section>
+
+          <section class="sim-stage" aria-label="例六互動模擬">
+            <div class="sim-header">
+              <h2 class="sim-title"><span class="sim-badge">互動模擬 &amp; 電場圖</span> 並聯雙導線內部電場 $\vec{E}$ 與分流比較</h2>
+              <div class="sim-toolbar">
+                <button type="button" id="ex6-reset" class="sim-btn">重設為題目比例</button>
+              </div>
+            </div>
+            <div class="canvas-frame">
+              <canvas id="canvas-ex6" class="sim-canvas" aria-label="並聯雙導線電場與電流比例模擬"></canvas>
+            </div>
+            <div class="readout-strip">
+              <div class="readout-box"><div class="readout-label">(1) 電位差比 $V_1:V_2$</div><div class="readout-num" id="ex6-r-v">1 : 1</div></div>
+              <div class="readout-box"><div class="readout-label">(2) 電場強度比 $E_1:E_2$</div><div class="readout-num" id="ex6-r-e">1 : 2</div></div>
+              <div class="readout-box"><div class="readout-label">(3) 電阻比 $R_1:R_2$</div><div class="readout-num" id="ex6-r-res">8 : 1</div></div>
+              <div class="readout-box highlight"><div class="readout-label">(4) 電流比 $I_1:I_2$</div><div class="readout-num" id="ex6-r-i">1 : 8</div></div>
+            </div>
+            <div class="sim-controls-grid">
+              <div class="control-item">
+                <label for="ex6-r"><span class="ctrl-title">半徑比 $r_1 / r_2$</span><span class="control-val" id="ex6-r-val">1 : 2</span></label>
+                <input id="ex6-r" type="range" min="0.25" max="2.5" step="0.25" value="0.5">
+              </div>
+              <div class="control-item">
+                <label for="ex6-l"><span class="ctrl-title">長度比 $L_1 / L_2$</span><span class="control-val" id="ex6-l-val">2 : 1</span></label>
+                <input id="ex6-l" type="range" min="0.5" max="3" step="0.5" value="2.0">
+              </div>
+            </div>
+          </section>
+
+          <section class="sol-block">
+            <h2 class="sol-heading"><span class="step-tag">STEP 2</span> 四小題正規分步推導</h2>
+            <div class="derivation-steps">
+              <div class="deriv-step">
+                <div class="deriv-step-title">(1) 兩端電位差比 $V_1 : V_2$</div>
+                <p>因兩導線<strong>並聯</strong>跨接於同一電池兩極，各支路電位差相等：</p>
+                <div class="eq-display">$$V_1 : V_2 = 1 : 1$$<span class="eq-num">(6.1)</span></div>
+              </div>
+              <div class="deriv-step">
+                <div class="deriv-step-title">(2) 導線內部電場強度比 $E_1 : E_2$</div>
+                <p>均勻導線內部電位均勻下降，電場量值 $E = \dfrac{V}{L}$：</p>
+                <div class="eq-display">$$\frac{E_1}{E_2} = \frac{V_1 / L_1}{V_2 / L_2} = \frac{1}{1} \times \frac{L_2}{L_1} = \frac{1}{2} \implies E_1 : E_2 = 1 : 2$$<span class="eq-num">(6.2)</span></div>
+              </div>
+              <div class="deriv-step">
+                <div class="deriv-step-title">(3) 電阻比 $R_1 : R_2$</div>
+                <p>同質料（$\rho_1 = \rho_2$），截面積 $A = \pi r^2 \propto r^2$，故 $A_1 : A_2 = 1^2 : 2^2 = 1 : 4$：</p>
+                <div class="eq-display">$$\frac{R_1}{R_2} = \frac{\rho L_1 / (\pi r_1^2)}{\rho L_2 / (\pi r_2^2)} = \left(\frac{L_1}{L_2}\right)\left(\frac{r_2}{r_1}\right)^2 = \frac{2}{1} \times \left(\frac{2}{1}\right)^2 = \frac{8}{1} \implies R_1 : R_2 = 8 : 1$$<span class="eq-num">(6.3)</span></div>
+              </div>
+              <div class="deriv-step">
+                <div class="deriv-step-title">(4) 流過電流大小比 $I_1 : I_2$</div>
+                <p>並聯時 $V$ 相同，由歐姆定律 $I = \dfrac{V}{R}$ 知電流與電阻成反比：</p>
+                <div class="eq-display">$$I_1 : I_2 = \frac{1}{R_1} : \frac{1}{R_2} = R_2 : R_1 = 1 : 8$$<span class="eq-num">(6.4)</span></div>
+              </div>
+            </div>
+          </section>
+
+          <div class="answer-box">
+            <span class="answer-label">最終答案（與原講義核對一致）</span>
+            <span class="answer-value">(1) $1:1$；(2) $1:2$；(3) $8:1$；(4) $1:8$</span>
+          </div>
+
+          <div class="pitfall-box">
+            <strong>⚠️ 常見陷阱與延伸思考</strong>
+            <ul>
+              <li><strong>陷阱一（忘記半徑要平方）：</strong>截面積 $A = \pi r^2$，半徑 $1:2$ 時截面積是 $1:4$，而非 $1:2$！</li>
+              <li><strong>延伸比較（改為「串聯」呢？）：</strong>若兩導線改為<strong>串聯</strong>，$I_1 : I_2 = 1 : 1$，$R_1 : R_2$ 仍為 $8 : 1$，此時 $V_1 : V_2 = 8 : 1$，而 $E_1 : E_2 = (V_1/L_1):(V_2/L_2) = (8/2):(1/1) = 4 : 1$（且可發現 $E = \rho J = \rho I / A \propto 1/r^2$，與長度無關！）。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- =====================================================================
+           EXAMPLE 7
+           ===================================================================== -->
+      <article id="ex7" class="example-card">
+        <div class="problem-section">
+          <div class="problem-header">
+            <div class="problem-id-group">
+              <span class="ex-badge">【例七】</span>
+              <span class="ex-topic">串並聯等效電阻 · 等電位節點法</span>
+            </div>
+            <span class="ex-source-page">講義 電流-6</span>
+          </div>
+
+          <div class="problem-statement">
+            圖中，$a$、$b$ 間的等效電阻為？
+            <div class="problem-diagram-wrap">
+              <!-- Original Diagram (1) -->
+              <svg class="circuit-svg" width="290" height="142" viewBox="0 0 290 142" aria-label="例七電路圖(1)">
+                <text class="txt" x="8" y="18">(1)</text>
+                <!-- Terminal a -->
+                <circle class="node" cx="22" cy="76" r="3.5"/><text class="txt" x="10" y="80">a</text>
+                <line class="wire" x1="22" y1="76" x2="48" y2="76"/>
+                <!-- Split to top & bottom -->
+                <polyline class="wire" points="48,108 48,46 66,46"/>
+                <!-- 4 Ohm -->
+                <polyline class="res" points="66,46 70,39 76,53 82,39 88,53 94,39 98,46"/>
+                <text class="txt" x="72" y="32">4Ω</text>
+                <line class="wire" x1="98" y1="46" x2="118" y2="46"/>
+                <!-- Inner parallel box -->
+                <polyline class="wire" points="118,68 118,24 148,24"/>
+                <polyline class="res" points="148,24 152,17 158,31 164,17 170,31 176,17 180,24"/>
+                <text class="txt" x="152" y="13">10Ω</text>
+                <polyline class="wire" points="180,24 218,24 218,68"/>
+                <!-- Lower inner 5 + 10 -->
+                <line class="wire" x1="118" y1="68" x2="132" y2="68"/>
+                <polyline class="res" points="132,68 135,62 140,74 145,62 150,74 155,62 158,68"/>
+                <text class="txt" x="135" y="56">5Ω</text>
+                <line class="wire" x1="158" y1="68" x2="172" y2="68"/>
+                <polyline class="res" points="172,68 175,62 180,74 185,62 190,74 195,62 198,68"/>
+                <text class="txt" x="174" y="56">10Ω</text>
+                <line class="wire" x1="198" y1="68" x2="218" y2="68"/>
+                <!-- Right join -->
+                <polyline class="wire" points="218,46 244,46 244,108"/>
+                <!-- Bottom 10 Ohm -->
+                <line class="wire" x1="48" y1="108" x2="116" y2="108"/>
+                <polyline class="res" points="116,108 121,101 128,115 135,101 142,115 149,101 154,108"/>
+                <text class="txt" x="122" y="132">10Ω</text>
+                <line class="wire" x1="154" y1="108" x2="244" y2="108"/>
+                <!-- Terminal b -->
+                <line class="wire" x1="244" y1="76" x2="268" y2="76"/>
+                <circle class="node" cx="268" cy="76" r="3.5"/><text class="txt" x="275" y="80">b</text>
+              </svg>
+
+              <!-- Original Diagram (2) -->
+              <svg class="circuit-svg" width="275" height="142" viewBox="0 0 275 142" aria-label="例七電路圖(2)">
+                <text class="txt" x="8" y="18">(2)</text>
+                <!-- Outer left wire (node a) -->
+                <polyline class="wire" points="104,124 38,124 38,24 128,24"/>
+                <text class="txt" x="109" y="129">a</text>
+                <!-- 3 Ohm horizontal -->
+                <line class="wire" x1="38" y1="84" x2="62" y2="84"/>
+                <polyline class="res" points="62,84 66,77 72,91 78,77 84,91 90,77 94,84"/>
+                <text class="txt" x="68" y="106">3Ω</text>
+                <line class="wire" x1="94" y1="84" x2="128" y2="84"/>
+                <!-- 6 Ohm vertical -->
+                <line class="wire" x1="128" y1="24" x2="128" y2="38"/>
+                <polyline class="res" points="128,38 121,42 135,48 121,54 135,60 121,66 128,70"/>
+                <text class="txt" x="98" y="60">6Ω</text>
+                <line class="wire" x1="128" y1="70" x2="128" y2="84"/>
+                <!-- 4 Ohm top -->
+                <line class="wire" x1="128" y1="24" x2="152" y2="24"/>
+                <polyline class="res" points="152,24 156,17 162,31 168,17 174,31 180,17 184,24"/>
+                <text class="txt" x="158" y="47">4Ω</text>
+                <line class="wire" x1="184" y1="24" x2="226" y2="24"/>
+                <!-- 2 Ohm right vertical -->
+                <line class="wire" x1="226" y1="24" x2="226" y2="38"/>
+                <polyline class="res" points="226,38 219,42 233,48 219,54 233,60 219,66 226,70"/>
+                <text class="txt" x="237" y="60">2Ω</text>
+                <line class="wire" x1="226" y1="70" x2="226" y2="84"/>
+                <!-- 1 Ohm middle-right -->
+                <line class="wire" x1="128" y1="84" x2="154" y2="84"/>
+                <polyline class="res" points="154,84 158,77 164,91 170,77 176,91 182,77 186,84"/>
+                <text class="txt" x="160" y="106">1Ω</text>
+                <line class="wire" x1="186" y1="84" x2="226" y2="84"/>
+                <!-- Outer right wire to terminal b -->
+                <polyline class="wire" points="226,84 226,124 154,124"/>
+                <text class="txt" x="142" y="129">b</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="problem-footer">
+            <span class="problem-hint">💡 思考提示：面對有外框導線的電路（如圖 (2)），先用「等電位節點法」把無電阻相連的導線都標成同一個字母！</span>
+            <button type="button" class="btn-toggle-solution" aria-expanded="false" aria-controls="sol-ex7">
+              <span class="btn-label">顯示詳解</span>
+              <span class="btn-icon" aria-hidden="true">▼</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sol-ex7" class="solution-panel" hidden>
+          <section class="sol-block">
+            <h2 class="sol-heading"><span class="step-tag">STEP 1</span> 拆解策略：由內而外化簡 ＆ 等電位節點法</h2>
+            <ul>
+              <li><strong>圖 (1)</strong> 結構對稱清楚：由最內層的 $5\,\Omega$ 與 $10\,\Omega$ 串聯開始，逐層向外合併。</li>
+              <li><strong>圖 (2)</strong> 屬於經典「導線繞外框」視覺陷阱：左側外框導線皆無元件，故全部同屬節點 $a$；右側連接 $2\,\Omega$ 與 $1\,\Omega$ 右端的導線全屬節點 $b$；唯一的中間接點記為 $c$，一標字母立刻原形畢露！</li>
+            </ul>
+          </section>
+
+          <section class="sim-stage" aria-label="例七互動化簡模擬">
+            <div class="sim-header">
+              <h2 class="sim-title"><span class="sim-badge">互動化簡器</span> 電路 (1) 與 (2) 逐步等效合併 ＆ 等電位著色</h2>
+              <div class="sim-toolbar">
+                <button type="button" id="ex7-tab1" class="sim-btn active-tab">電路 (1)：5Ω</button>
+                <button type="button" id="ex7-tab2" class="sim-btn">電路 (2)：2Ω</button>
+                <button type="button" id="ex7-prev" class="sim-btn">← 上一步</button>
+                <button type="button" id="ex7-next" class="sim-btn primary">下一步合併 →</button>
+              </div>
+            </div>
+            <div class="canvas-frame">
+              <canvas id="canvas-ex7" class="sim-canvas" aria-label="例七電路逐步等效化簡動畫"></canvas>
+            </div>
+            <div class="readout-strip">
+              <div class="readout-box highlight" style="grid-column: 1 / -1;">
+                <div class="readout-label">目前化簡步驟說明</div>
+                <div class="readout-num" id="ex7-step-desc" style="font-family: var(--font-sans); font-size: 0.94rem;">原圖 (1)...</div>
+              </div>
+            </div>
+            <div class="sim-controls-grid">
+              <div class="control-item">
+                <label class="control-check">
+                  <input id="ex7-equipot" type="checkbox" checked>
+                  <span>開啟等電位節點著色（紅 $= a$、藍 $= b$、黃 $= c$）</span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <section class="sol-block">
+            <h2 class="sol-heading"><span class="step-tag">STEP 2</span> 正規分步算式</h2>
+            <div class="derivation-steps">
+              <div class="deriv-step">
+                <div class="deriv-step-title">電路 (1) 逐層合併</div>
+                <div class="eq-display">
+                  $$R_{\text{內並}} = 10\,\Omega \parallel (5\,\Omega + 10\,\Omega) = \frac{10 \times 15}{10 + 15} = 6\,\Omega$$
+                  <span class="eq-num">(7.1)</span>
+                </div>
+                <div class="eq-display">
+                  $$R_{\text{上支路}} = 4\,\Omega + 6\,\Omega = 10\,\Omega \implies R_{ab}^{(1)} = 10\,\Omega \parallel 10\,\Omega = 5\,\Omega$$
+                  <span class="eq-num">(7.2)</span>
+                </div>
+              </div>
+              <div class="deriv-step">
+                <div class="deriv-step-title">電路 (2) 等電位重繪與合併</div>
+                <p>標出節點 $a$（紅）、$b$（藍）、$c$（黃）後：$3\,\Omega$ 與 $6\,\Omega$ 皆跨接 $a\text{–}c$；再串聯 $1\,\Omega$（$c\text{–}b$）；另一支路為 $4\,\Omega$ 串聯 $2\,\Omega$ 跨接 $a\text{–}b$：</p>
+                <div class="eq-display">
+                  $$R_{ac} = 3\,\Omega \parallel 6\,\Omega = \frac{3 \times 6}{3 + 6} = 2\,\Omega \implies R_{\text{下支路}} = 2\,\Omega + 1\,\Omega = 3\,\Omega$$
+                  <span class="eq-num">(7.3)</span>
+                </div>
+                <div class="eq-display">
+                  $$R_{\text{上支路}} = 4\,\Omega + 2\,\Omega = 6\,\Omega \implies R_{ab}^{(2)} = 3\,\Omega \parallel 6\,\Omega = \frac{3 \times 6}{3 + 6} = 2\,\Omega$$
+                  <span class="eq-num">(7.4)</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="answer-box">
+            <span class="answer-label">最終答案（與原講義核對一致）</span>
+            <span class="answer-value">(1) $5\,\Omega$；(2) $2\,\Omega$</span>
+          </div>
+
+          <div class="pitfall-box">
+            <strong>⚠️ 常見陷阱與技巧</strong>
+            <ul>
+              <li><strong>等電位法口訣：</strong>「只要沒經過電阻，整條導線不管繞多遠、轉幾個彎，全部都是同一點！」用色筆把同電位導線塗同色，圖 (2) 瞬間就能看出 $3\,\Omega \parallel 6\,\Omega$。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- =====================================================================
+           EXAMPLE 8
+           ===================================================================== -->
+      <article id="ex8" class="example-card">
+        <div class="problem-section">
+          <div class="problem-header">
+            <div class="problem-id-group">
+              <span class="ex-badge">【例八】</span>
+              <span class="ex-topic">無限長梯形電阻網路 · 自相似方程式</span>
+            </div>
+            <span class="ex-source-page">講義 電流-7</span>
+          </div>
+
+          <div class="problem-statement">
+            求圖中無限長網路 $x$、$y$ 間的總電阻為？
+            <div class="problem-diagram-wrap">
+              <svg class="circuit-svg" width="330" height="106" viewBox="0 0 330 106" aria-label="例八無限長電阻網路">
+                <circle class="wire" cx="20" cy="24" r="3.5"/><text class="txt" x="6" y="29">x</text>
+                <circle class="wire" cx="20" cy="82" r="3.5"/><text class="txt" x="6" y="87">y</text>
+                <!-- 3 cells -->
+                <line class="wire" x1="24" y1="24" x2="40" y2="24"/>
+                <polyline class="res" points="40,24 44,18 50,30 56,18 62,30 68,18 72,24"/><text class="txt" x="52" y="13">r</text>
+                <line class="wire" x1="72" y1="24" x2="108" y2="24"/><text class="txt" x="88" y="14">a</text>
+                <polyline class="res" points="108,24 112,18 118,30 124,18 130,30 136,18 140,24"/><text class="txt" x="120" y="13">r</text>
+                <line class="wire" x1="140" y1="24" x2="176" y2="24"/>
+                <polyline class="res" points="176,24 180,18 186,30 192,18 198,30 204,18 208,24"/><text class="txt" x="188" y="13">r</text>
+                <line class="wire" x1="208" y1="24" x2="246" y2="24"/>
+                <line class="wire" x1="246" y1="24" x2="310" y2="24" stroke-dasharray="6,5"/>
+                <!-- Bottom row -->
+                <line class="wire" x1="24" y1="82" x2="40" y2="82"/>
+                <polyline class="res" points="40,82 44,76 50,88 56,76 62,88 68,76 72,82"/><text class="txt" x="52" y="102">r</text>
+                <line class="wire" x1="72" y1="82" x2="108" y2="82"/><text class="txt" x="88" y="101">b</text>
+                <polyline class="res" points="108,82 112,76 118,88 124,76 130,88 136,76 140,82"/><text class="txt" x="120" y="102">r</text>
+                <line class="wire" x1="140" y1="82" x2="176" y2="82"/>
+                <polyline class="res" points="176,82 180,76 186,88 192,76 198,88 204,76 208,82"/><text class="txt" x="188" y="102">r</text>
+                <line class="wire" x1="208" y1="82" x2="246" y2="82"/>
+                <line class="wire" x1="246" y1="82" x2="310" y2="82" stroke-dasharray="6,5"/>
+                <!-- Vertical rungs -->
+                <line class="wire" x1="92" y1="24" x2="92" y2="38"/><polyline class="res" points="92,38 86,42 98,48 86,54 98,60 86,66 92,70"/><line class="wire" x1="92" y1="70" x2="92" y2="82"/><text class="txt" x="102" y="58">r</text>
+                <line class="wire" x1="160" y1="24" x2="160" y2="38"/><polyline class="res" points="160,38 154,42 166,48 154,54 166,60 154,66 160,70"/><line class="wire" x1="160" y1="70" x2="160" y2="82"/><text class="txt" x="170" y="58">r</text>
+                <line class="wire" x1="228" y1="24" x2="228" y2="38"/><polyline class="res" points="228,38 222,42 234,48 222,54 234,60 222,66 228,70"/><line class="wire" x1="228" y1="70" x2="228" y2="82"/><text class="txt" x="238" y="58">r</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="problem-footer">
+            <span class="problem-hint">💡 思考提示：把最左邊第一節切掉後，右邊剩下的無限長網路和原本有什麼差別？</span>
+            <button type="button" class="btn-toggle-solution" aria-expanded="false" aria-controls="sol-ex8">
+              <span class="btn-label">顯示詳解</span>
+              <span class="btn-icon" aria-hidden="true">▼</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sol-ex8" class="solution-panel" hidden>
+          <section class="sol-block">
+            <h2 class="sol-heading"><span class="step-tag">STEP 1</span> 自相似（Self-Similarity）切分觀念</h2>
+            <p>
+              由於電阻網路向右<strong>無限延伸</strong>，設 $x$、$y$ 間總電阻為 $R$。若將最左側第一組重複單元（上方 $r$、下方 $r$、右側縱向 $r$）獨立出來，則接在 $a$、$b$ 右方的剩餘網路與原網路完全相同，其等效電阻亦為 $R$！因此整張無限網路可等效成：$a$、$b$ 間的縱向 $r$ 與 $R$ 並聯後，再與上下兩個 $r$ 串聯。
+            </p>
+          </section>
+
+          <section class="sim-stage" aria-label="例八互動模擬">
+            <div class="sim-header">
+              <h2 class="sim-title"><span class="sim-badge">互動收斂模擬</span> 無限網路自相似切分 ＆ 有限節數 $N$ 收斂曲線</h2>
+              <div class="sim-toolbar">
+                <button type="button" id="ex8-reset" class="sim-btn">重設參數</button>
+              </div>
+            </div>
+            <div class="canvas-frame">
+              <canvas id="canvas-ex8" class="sim-canvas" aria-label="無限長電阻網路收斂至根號3加1模擬"></canvas>
+            </div>
+            <div class="readout-strip">
+              <div class="readout-box"><div class="readout-label">有限 $N$ 節等效電阻 $R_N$</div><div class="readout-num" id="ex8-r-fin">27.3205 Ω</div></div>
+              <div class="readout-box highlight"><div class="readout-label">無限極限 $(\sqrt{3}+1)r$</div><div class="readout-num" id="ex8-r-exact">27.3205 Ω</div></div>
+              <div class="readout-box"><div class="readout-label">與無限極限相對誤差</div><div class="readout-num" id="ex8-r-err">0.0001 %</div></div>
+            </div>
+            <div class="sim-controls-grid">
+              <div class="control-item">
+                <label for="ex8-n"><span class="ctrl-title">有限節數 $N$</span><span class="control-val" id="ex8-n-val">6 節有限網路</span></label>
+                <input id="ex8-n" type="range" min="1" max="12" step="1" value="6">
+              </div>
+              <div class="control-item">
+                <label for="ex8-r"><span class="ctrl-title">單顆電阻值 $r$</span><span class="control-val" id="ex8-r-val">r = 10 Ω</span></label>
+                <input id="ex8-r" type="range" min="1" max="20" step="1" value="10">
+              </div>
+            </div>
+          </section>
+
+          <section class="sol-block">
+            <h2 class="sol-heading"><span class="step-tag">STEP 2</span> 正規代數推導</h2>
+            <div class="derivation-steps">
+              <div class="deriv-step">
+                <div class="deriv-step-title">1. 建立自相似等效方程式</div>
+                <div class="eq-display">
+                  $$R = r + r + (r \parallel R) = 2r + \frac{r R}{r + R}$$
+                  <span class="eq-num">(8.1)</span>
+                </div>
+              </div>
+              <div class="deriv-step">
+                <div class="deriv-step-title">2. 兩邊同乘 $(r + R)$ 化為一元二次方程式</div>
+                <div class="eq-display">
+                  $$R(r + R) = 2r(r + R) + r R \implies R^2 + r R = 2r^2 + 3r R$$
+                  <span class="eq-num">(8.2)</span>
+                </div>
+                <div class="eq-display">
+                  $$R^2 - 2r R - 2r^2 = 0$$
+                  <span class="eq-num">(8.3)</span>
+                </div>
+              </div>
+              <div class="deriv-step">
+                <div class="deriv-step-title">3. 公式解並取正根（電阻 $R > 0$）</div>
+                <div class="eq-display">
+                  $$R = \frac{2r \pm \sqrt{(-2r)^2 - 4(1)(-2r^2)}}{2} = \frac{2r \pm \sqrt{12}\,r}{2} = (1 \pm \sqrt{3})\,r$$
+                  <span class="eq-num">(8.4)</span>
+                </div>
+                <p>因電阻必為正值，捨去負根 $(1 - \sqrt{3})r &lt; 0$，得 $R = (\sqrt{3} + 1)\,r \approx 2.732\,r$。</p>
+              </div>
+            </div>
+          </section>
+
+          <div class="answer-box">
+            <span class="answer-label">最終答案（與原講義核對一致）</span>
+            <span class="answer-value">$R_{xy} = (\sqrt{3} + 1)\,r$</span>
+          </div>
+
+          <div class="pitfall-box">
+            <strong>⚠️ 常見陷阱與延伸比較</strong>
+            <ul>
+              <li><strong>陷阱一（少算下面那顆 $r$）：</strong>若題目只有上方有電阻 $r$、下方是無電阻導線，方程式才會是 $R = r + (r\parallel R) \implies R = \frac{1+\sqrt{5}}{2}r$（黃金比例）；本題<strong>上下兩邊各有一個 $r$</strong>，務必寫成 $2r + (r\parallel R)$！</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- =====================================================================
+           EXAMPLE 9
+           ===================================================================== -->
+      <article id="ex9" class="example-card">
+        <div class="problem-section">
+          <div class="problem-header">
+            <div class="problem-id-group">
+              <span class="ex-badge">【例九】</span>
+              <span class="ex-topic">電橋結構 · A、B 斷開 vs. 短路相連分流</span>
+            </div>
+            <span class="ex-source-page">講義 電流-7</span>
+          </div>
+
+          <div class="problem-statement">
+            如圖電路中，通過 $\mathrm{D}$ 點的電流為？若 $\mathrm{A}$、$\mathrm{B}$ 兩點相連呢？
+            <div class="problem-diagram-wrap">
+              <svg class="circuit-svg" width="320" height="145" viewBox="0 0 320 145" aria-label="例九電路圖">
+                <!-- Outer P-Q & 30V battery -->
+                <polyline class="wire" points="60,26 60,72 42,72 42,118 152,118"/>
+                <polyline class="wire" points="168,118 278,118 278,72 260,72 260,26"/>
+                <line class="wire" x1="60" y1="72" x2="60" y2="86"/>
+                <line class="wire" x1="260" y1="72" x2="260" y2="86"/>
+                <!-- Battery 30V (left long +, right short -) -->
+                <line stroke="#dc2626" stroke-width="2.5" x1="152" y1="104" x2="152" y2="132"/>
+                <line stroke="#2563eb" stroke-width="4" x1="162" y1="111" x2="162" y2="125"/>
+                <line class="wire" x1="162" y1="118" x2="168" y2="118"/>
+                <text class="txt" x="136" y="142">30 伏特</text>
+                <!-- Upper branch P -> D -> 2 -> A -> 3 -> Q -->
+                <line class="wire" x1="60" y1="26" x2="90" y2="26"/>
+                <circle class="node" cx="76" cy="26" r="2.8"/><text class="txt" x="72" y="18">D</text>
+                <polyline class="res" points="90,26 94,19 100,33 106,19 112,33 118,19 122,26"/><text class="txt" x="98" y="14">2Ω</text>
+                <line class="wire" x1="122" y1="26" x2="188" y2="26"/>
+                <circle class="node" cx="158" cy="26" r="2.8"/><text class="txt" x="154" y="17">A</text>
+                <polyline class="res" points="188,26 192,19 198,33 204,19 210,33 216,19 220,26"/><text class="txt" x="196" y="14">3Ω</text>
+                <line class="wire" x1="220" y1="26" x2="260" y2="26"/>
+                <!-- Lower branch P -> 2 -> B -> 6 -> Q -->
+                <line class="wire" x1="60" y1="86" x2="90" y2="86"/>
+                <polyline class="res" points="90,86 94,79 100,93 106,79 112,93 118,79 122,86"/><text class="txt" x="98" y="74">2Ω</text>
+                <line class="wire" x1="122" y1="86" x2="188" y2="86"/>
+                <circle class="node" cx="158" cy="86" r="2.8"/><text class="txt" x="154" y="77">B</text>
+                <polyline class="res" points="188,86 192,79 198,93 204,79 210,93 216,79 220,86"/><text class="txt" x="196" y="74">6Ω</text>
+                <line class="wire" x1="220" y1="86" x2="260" y2="86"/>
+                <text class="txt" x="66" y="61">P</text><text class="txt" x="242" y="61">Q</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="problem-footer">
+            <span class="problem-hint">💡 思考提示：未相連時是「先串後並」；A、B 用導線接通後則變成「先並後串」！</span>
+            <button type="button" class="btn-toggle-solution" aria-expanded="false" aria-controls="sol-ex9">
+              <span class="btn-label">顯示詳解</span>
+              <span class="btn-icon" aria-hidden="true">▼</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sol-ex9" class="solution-panel" hidden>
+          <section class="sol-block">
+            <h2 class="sol-heading"><span class="step-tag">STEP 1</span> 拓樸結構轉換核心</h2>
+            <ul>
+              <li><strong>A、B 未相連時：</strong>上下兩條獨立支路各自串聯，皆直接承受 $30\,\mathrm{V}$ 總電壓（上支路 $2+3=5\,\Omega$，下支路 $2+6=8\,\Omega$）。</li>
+              <li><strong>A、B 相連後：</strong>導線強制 $V_A = V_B$（成為同一等電位節點），原本的「先串後並」立刻重組為左半部 $(2\,\Omega \parallel 2\,\Omega)$ 串聯右半部 $(3\,\Omega \parallel 6\,\Omega)$！</li>
+            </ul>
+          </section>
+
+          <section class="sim-stage" aria-label="例九互動模擬">
+            <div class="sim-header">
+              <h2 class="sim-title"><span class="sim-badge">互動開關模擬</span> 一鍵切換 A、B 斷開 vs. 相連（各支路電流與節點電位）</h2>
+              <div class="sim-toolbar">
+                <button type="button" id="ex9-switch" class="sim-btn primary">⚡ 目前：A、B 未相連（點擊接通 A、B）</button>
+              </div>
+            </div>
+            <div class="canvas-frame">
+              <canvas id="canvas-ex9" class="sim-canvas" aria-label="例九A與B斷開相連即時分流模擬"></canvas>
+            </div>
+            <div class="readout-strip">
+              <div class="readout-box highlight"><div class="readout-label">通過 D 點之電流 $I_D$</div><div class="readout-num" id="ex9-r-id">6.00 A</div></div>
+              <div class="readout-box"><div class="readout-label">節點電位（設 $V_Q=0$）</div><div class="readout-num" id="ex9-r-vavb">V_A=18.0V, V_B=22.5V</div></div>
+              <div class="readout-box"><div class="readout-label">A、B 導線電流</div><div class="readout-num" id="ex9-r-iab">0.00 A（斷路）</div></div>
+            </div>
+          </section>
+
+          <section class="sol-block">
+            <h2 class="sol-heading"><span class="step-tag">STEP 2</span> 兩情境正規計算</h2>
+            <div class="derivation-steps">
+              <div class="deriv-step">
+                <div class="deriv-step-title">情境一：$\mathrm{A}$、$\mathrm{B}$ 未相連</div>
+                <p>上支路總電阻 $R_{\text{上}} = 2\,\Omega + 3\,\Omega = 5\,\Omega$，兩端跨接 $30\,\mathrm{V}$ 電池：</p>
+                <div class="eq-display">
+                  $$I_D = \frac{30\,\mathrm{V}}{2\,\Omega + 3\,\Omega} = 6\,\mathrm{A}$$
+                  <span class="eq-num">(9.1)</span>
+                </div>
+              </div>
+              <div class="deriv-step">
+                <div class="deriv-step-title">情境二：$\mathrm{A}$、$\mathrm{B}$ 兩點相連</div>
+                <p>左半部兩 $2\,\Omega$ 並聯，右半部 $3\,\Omega$ 與 $6\,\Omega$ 並聯，兩組再串聯：</p>
+                <div class="eq-display">
+                  $$R_{\text{左}} = 2\,\Omega \parallel 2\,\Omega = 1\,\Omega, \qquad R_{\text{右}} = 3\,\Omega \parallel 6\,\Omega = 2\,\Omega$$
+                  <span class="eq-num">(9.2)</span>
+                </div>
+                <div class="eq-display">
+                  $$R_{\text{總}} = 1\,\Omega + 2\,\Omega = 3\,\Omega \implies I_{\text{總}} = \frac{30\,\mathrm{V}}{3\,\Omega} = 10\,\mathrm{A}$$
+                  <span class="eq-num">(9.3)</span>
+                </div>
+                <p>左半部兩電阻均為 $2\,\Omega$，總電流 $10\,\mathrm{A}$ 均分通過兩支路：</p>
+                <div class="eq-display">
+                  $$I_D' = \frac{I_{\text{總}}}{2} = \frac{10\,\mathrm{A}}{2} = 5\,\mathrm{A}$$
+                  <span class="eq-num">(9.4)</span>
+                </div>
+              </div>
+            </div>
+            <div class="unit-check">
+              <strong>延伸驗證（A–B 導線流向）：</strong>未接通前 $V_A = 18\,\mathrm{V} &lt; V_B = 22.5\,\mathrm{V}$；接通後共同電位變為 $V_{AB} = 20\,\mathrm{V}$，右半部 $I_{3\Omega} = \frac{20}{3}\,\mathrm{A}$、$I_{6\Omega} = \frac{10}{3}\,\mathrm{A}$，故由節點守恆知有 $I_{B\to A} = 5 - \frac{10}{3} = \frac{5}{3}\,\mathrm{A} \approx 1.67\,\mathrm{A}$ 由 $\mathrm{B}$ 流向 $\mathrm{A}$。
+            </div>
+          </section>
+
+          <div class="answer-box">
+            <span class="answer-label">最終答案（與原講義核對一致）</span>
+            <span class="answer-value">未相連：$6\,\mathrm{A}$（6 安培）；相連後：$5\,\mathrm{A}$（5 安培）</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- =====================================================================
+           EXAMPLE 10
+           ===================================================================== -->
+      <article id="ex10" class="example-card">
+        <div class="problem-section">
+          <div class="problem-header">
+            <div class="problem-id-group">
+              <span class="ex-badge">【例十】</span>
+              <span class="ex-topic">動態電路分析 · 並聯分壓與功率變化</span>
+            </div>
+            <span class="ex-source-page">講義 電流-7</span>
+          </div>
+
+          <div class="problem-statement">
+            如圖所示之電路中，若 $R_3$ 量值減少，則下列敘述何者為正確？
+            <div class="mcq-options">
+              <div>(A) $a$、$b$ 間的電位差量值減少</div>
+              <div>(B) 電源 $\varepsilon$ 輸出功率減少</div>
+              <div>(C) 通過 $R_1$ 的電流量減少</div>
+              <div>(D) 通過 $R_2$ 的電流量減少</div>
+              <div>(E) 通過 $R_3$ 的電流量減少</div>
+            </div>
+            <div class="problem-diagram-wrap">
+              <svg class="circuit-svg" width="230" height="146" viewBox="0 0 230 146" aria-label="例十動態電路圖">
+                <polyline class="wire" points="48,24 48,66"/>
+                <polyline class="wire" points="48,80 48,124 180,124"/>
+                <!-- Battery -->
+                <line stroke="#dc2626" stroke-width="2.5" x1="36" y1="66" x2="60" y2="66"/>
+                <line stroke="#2563eb" stroke-width="4" x1="42" y1="76" x2="54" y2="76"/>
+                <line class="wire" x1="48" y1="76" x2="48" y2="80"/>
+                <text class="txt" x="18" y="76">ε</text>
+                <!-- R1 a->b -->
+                <line class="wire" x1="48" y1="24" x2="68" y2="24"/>
+                <polyline class="res" points="68,24 72,17 78,31 84,17 90,31 96,17 100,24"/><text class="txt" x="78" y="13">R₁</text>
+                <line class="wire" x1="100" y1="24" x2="180" y2="24"/>
+                <text class="txt" x="34" y="22">a</text><text class="txt" x="132" y="17">b</text><text class="txt" x="152" y="142">c</text>
+                <!-- R2 vertical -->
+                <line class="wire" x1="128" y1="24" x2="128" y2="48"/>
+                <polyline class="res" points="128,48 121,52 135,58 121,64 135,70 121,76 128,80"/>
+                <line class="wire" x1="128" y1="80" x2="128" y2="124"/><text class="txt" x="98" y="70">R₂</text>
+                <!-- R3 vertical -->
+                <line class="wire" x1="180" y1="24" x2="180" y2="48"/>
+                <polyline class="res" points="180,48 173,52 187,58 173,64 187,70 173,76 180,80"/>
+                <line class="wire" x1="180" y1="80" x2="180" y2="124"/><text class="txt" x="192" y="70">R₃</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="problem-footer">
+            <span class="problem-hint">💡 思考提示：遵循動態電路分析黃金順序：「局部電阻 → 總電阻 → 總電流 → 串聯分壓 → 並聯分壓 → 各支路電流」！</span>
+            <button type="button" class="btn-toggle-solution" aria-expanded="false" aria-controls="sol-ex10">
+              <span class="btn-label">顯示詳解</span>
+              <span class="btn-icon" aria-hidden="true">▼</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sol-ex10" class="solution-panel" hidden>
+          <section class="sol-block">
+            <h2 class="sol-heading"><span class="step-tag">STEP 1</span> 動態電路因果推理鏈</h2>
+            <p>
+              當任一電阻改變時，切忌憑直覺跳步驟猜測，應嚴格依照<strong>「整體 → 局部」因果鏈</strong>推演：
+            </p>
+            <div class="eq-display">
+              $$R_3 \downarrow \;\Longrightarrow\; R_{bc} = R_2 \parallel R_3 \downarrow \;\Longrightarrow\; R_{\text{總}} = R_1 + R_{bc} \downarrow \;\Longrightarrow\; I_1 = \frac{\varepsilon}{R_{\text{總}}} \uparrow$$
+              <span class="eq-num">(10.1)</span>
+            </div>
+          </section>
+
+          <section class="sim-stage" aria-label="例十互動模擬">
+            <div class="sim-header">
+              <h2 class="sim-title"><span class="sim-badge">互動實測儀</span> 拖動 $R_3$ 滑桿即時觀測五個選項 (A)～(E) 升降變化</h2>
+              <div class="sim-toolbar">
+                <button type="button" id="ex10-dec" class="sim-btn primary">一鍵調降 R₃ (6Ω → 2Ω)</button>
+                <button type="button" id="ex10-reset" class="sim-btn">重設基準</button>
+              </div>
+            </div>
+            <div class="canvas-frame">
+              <canvas id="canvas-ex10" class="sim-canvas" aria-label="例十調變R3動態電路五選項儀表模擬"></canvas>
+            </div>
+            <div class="readout-strip">
+              <div class="readout-box"><div class="readout-label">(A) $V_{ab}$</div><div class="readout-num" id="ex10-r-vab">4.80 V</div></div>
+              <div class="readout-box"><div class="readout-label">(B) 功率 $P$</div><div class="readout-num" id="ex10-r-p">28.8 W</div></div>
+              <div class="readout-box"><div class="readout-label">(C) $I_1$</div><div class="readout-num" id="ex10-r-i1">2.40 A</div></div>
+              <div class="readout-box highlight"><div class="readout-label">(D) $I_2$ ★</div><div class="readout-num" id="ex10-r-i2">1.20 A</div></div>
+              <div class="readout-box"><div class="readout-label">(E) $I_3$</div><div class="readout-num" id="ex10-r-i3">1.20 A</div></div>
+            </div>
+            <div class="sim-controls-grid">
+              <div class="control-item">
+                <label for="ex10-r3"><span class="ctrl-title">可變電阻 $R_3$</span><span class="control-val" id="ex10-r3-val">6.0 Ω (基準 6.0 Ω)</span></label>
+                <input id="ex10-r3" type="range" min="1" max="12" step="0.5" value="6.0">
+              </div>
+            </div>
+          </section>
+
+          <section class="sol-block">
+            <h2 class="sol-heading"><span class="step-tag">STEP 2</span> 逐項嚴格判斷 (A)～(E)</h2>
+            <ul>
+              <li><strong>(C) 錯：</strong>總電阻 $R_{\text{總}}$ 減少，故總電流（即通過 $R_1$ 的電流）$I_1 = \dfrac{\varepsilon}{R_{\text{總}}}$ <strong>增加</strong>。</li>
+              <li><strong>(B) 錯：</strong>電源輸出功率 $P = \varepsilon I_1$，因 $\varepsilon$ 定值而 $I_1 \uparrow$，故 $P$ <strong>增加</strong>。</li>
+              <li><strong>(A) 錯：</strong>$a$、$b$ 間電位差 $V_{ab} = I_1 R_1$，因 $I_1 \uparrow$ 且 $R_1$ 不變，故 $V_{ab}$ <strong>增加</strong>。</li>
+              <li><strong>(D) 正確：</strong>並聯區電壓 $V_{bc} = \varepsilon - V_{ab}$，因 $V_{ab} \uparrow$ 故 $V_{bc} \downarrow$，因此通過定值電阻 $R_2$ 的電流 $I_2 = \dfrac{V_{bc}}{R_2}$ <strong>減少</strong>！</li>
+              <li><strong>(E) 錯：</strong>由結點電流守恆 $I_3 = I_1 - I_2$，因 $I_1 \uparrow$ 且 $I_2 \downarrow$，故 $I_3$ 必然<strong>增加</strong>。</li>
+            </ul>
+          </section>
+
+          <div class="answer-box">
+            <span class="answer-label">最終答案（與原講義核對一致）</span>
+            <span class="answer-value">(D) 通過 $R_2$ 的電流量減少</span>
+          </div>
+
+          <div class="pitfall-box">
+            <strong>⚠️ 速解心法（「串反並同」口訣）</strong>
+            <ul>
+              <li>對於單一電源直流電路：某電阻值改變時，與它<strong>並聯</strong>（或間接並聯）的元件之電流、電壓、功率會與該電阻<strong>同向變化</strong>（$R_3 \downarrow \Rightarrow I_2 \downarrow$）；與它<strong>串聯</strong>的元件則<strong>反向變化</strong>（$R_3 \downarrow \Rightarrow I_1 \uparrow, V_{ab} \uparrow$）。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- =====================================================================
+           EXAMPLE 11
+           ===================================================================== -->
+      <article id="ex11" class="example-card">
+        <div class="problem-section">
+          <div class="problem-header">
+            <div class="problem-id-group">
+              <span class="ex-badge">【例十一】</span>
+              <span class="ex-topic">電功率與力學功率轉換 · 手扶梯馬達電流增量</span>
+            </div>
+            <span class="ex-source-page">講義 電流-8</span>
+          </div>
+
+          <div class="problem-statement">
+            百貨公司的電動手扶梯以 $0.4\,\mathrm{m/s}$ 的固定速度、$30^\circ$ 的仰角運送顧客上樓，使用 $220\,\mathrm{V}$ 的電源驅動馬達帶動手扶梯運轉。假設運送此顧客上樓所需作的功，完全來自馬達，而顧客的質量為 $55\,\mathrm{kg}$，且取重力加速度為 $10\,\mathrm{m/s^2}$，則此位顧客靜立在手扶梯時，通過馬達的電流比該顧客未站上手扶梯時至少需增加多少安培？
+            <div class="mcq-options">
+              <div>(A) $0.10$</div><div>(B) $0.30$</div><div>(C) $0.50$</div><div>(D) $0.70$</div><div>(E) $0.90$</div>
+            </div>
+          </div>
+
+          <div class="problem-footer">
+            <span class="problem-hint">💡 思考提示：等速上升時顧客動能不變，馬達額外提供的電功率 $\Delta P = V\Delta I$ 至少須等於重力位能增加率 $mg v_y$！</span>
+            <button type="button" class="btn-toggle-solution" aria-expanded="false" aria-controls="sol-ex11">
+              <span class="btn-label">顯示詳解</span>
+              <span class="btn-icon" aria-hidden="true">▼</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sol-ex11" class="solution-panel" hidden>
+          <section class="sol-block">
+            <h2 class="sol-heading"><span class="step-tag">STEP 1</span> 能量守恆與受力分析</h2>
+            <p>
+              顧客靜立於等速斜上運動的手扶梯踏板上，加速度 $\vec{a} = \vec{0}$，故合力為零：顧客僅受向下的重力 $mg$ 與水平踏板給的向上正向力 $N = mg$（不需靜摩擦力！）。馬達對顧客作功的功率等於顧客每秒增加的重力位能：$\Delta P_{\text{機械}} = N \cdot v_y = m g v \sin\theta$。當馬達將額外電功率 $100\%$ 轉換為機械功率時，即可求得電流的<strong>最小增量</strong> $\Delta I$。
+            </p>
+          </section>
+
+          <section class="sim-stage" aria-label="例十一互動模擬">
+            <div class="sim-header">
+              <h2 class="sim-title"><span class="sim-badge">互動模擬 &amp; 力圖</span> 電動手扶梯力圖（$N=mg$）與 220V 馬達電流增量</h2>
+              <div class="sim-toolbar">
+                <button type="button" id="ex11-rider" class="sim-btn active-tab">🧍 顧客已在扶梯上（點擊讓顧客離開）</button>
+                <button type="button" id="ex11-reset" class="sim-btn">重設題目數值</button>
+              </div>
+            </div>
+            <div class="canvas-frame">
+              <canvas id="canvas-ex11" class="sim-canvas" aria-label="電動手扶梯顧客力圖與馬達電流增量模擬"></canvas>
+            </div>
+            <div class="readout-strip">
+              <div class="readout-box"><div class="readout-label">鉛直爬升速率 $v_y = v\sin\theta$</div><div class="readout-num" id="ex11-r-vy">0.20 m/s</div></div>
+              <div class="readout-box"><div class="readout-label">額外機械功率 $\Delta P$</div><div class="readout-num" id="ex11-r-dp">+110.0 W</div></div>
+              <div class="readout-box highlight"><div class="readout-label">馬達最小電流增量 $\Delta I$</div><div class="readout-num" id="ex11-r-di">+0.50 A</div></div>
+            </div>
+            <div class="sim-controls-grid">
+              <div class="control-item">
+                <label for="ex11-m"><span class="ctrl-title">顧客質量 $m$</span><span class="control-val" id="ex11-m-val">55 kg</span></label>
+                <input id="ex11-m" type="range" min="30" max="110" step="5" value="55">
+              </div>
+              <div class="control-item">
+                <label for="ex11-ang"><span class="ctrl-title">手扶梯仰角 $\theta$</span><span class="control-val" id="ex11-ang-val">30°</span></label>
+                <input id="ex11-ang" type="range" min="15" max="45" step="5" value="30">
+              </div>
+            </div>
+          </section>
+
+          <section class="sol-block">
+            <h2 class="sol-heading"><span class="step-tag">STEP 2</span> 正規科學分步推導</h2>
+            <div class="derivation-steps">
+              <div class="deriv-step">
+                <div class="deriv-step-title">1. 計算運送顧客所需的額外機械功率</div>
+                <div class="eq-display">
+                  $$\Delta P_{\text{機械}} = m g v \sin\theta = (55\,\mathrm{kg})(10\,\mathrm{m/s^2})(0.4\,\mathrm{m/s})\sin 30^\circ = 550 \times 0.2 = 110\,\mathrm{W}$$
+                  <span class="eq-num">(11.1)</span>
+                </div>
+              </div>
+              <div class="deriv-step">
+                <div class="deriv-step-title">2. 由額外電功率 $\Delta P_{\text{電}} = V \Delta I \ge \Delta P_{\text{機械}}$ 求最小電流增量</div>
+                <div class="eq-display">
+                  $$\Delta I_{\min} = \frac{\Delta P_{\text{機械}}}{V} = \frac{110\,\mathrm{W}}{220\,\mathrm{V}} = 0.50\,\mathrm{A}$$
+                  <span class="eq-num">(11.2)</span>
+                </div>
+              </div>
+            </div>
+            <div class="unit-check">
+              <strong>單位檢驗：</strong>$[\mathrm{kg\cdot m^2 \cdot s^{-3}} / \mathrm{V}] = \mathrm{W / V} = \mathrm{A}$。為何題目強調「<strong>至少</strong>」需增加？因為實際馬達還有線圈內電阻焦耳熱損耗與機械摩擦，因此實際 $\Delta I$ 會略大於 $0.50\,\mathrm{A}$！
+            </div>
+          </section>
+
+          <div class="answer-box">
+            <span class="answer-label">最終答案（與原講義核對一致）</span>
+            <span class="answer-value">(C) $0.50\,\mathrm{A}$</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- =====================================================================
+           EXAMPLE 12
+           ===================================================================== -->
+      <article id="ex12" class="example-card">
+        <div class="problem-section">
+          <div class="problem-header">
+            <div class="problem-id-group">
+              <span class="ex-badge">【例十二】</span>
+              <span class="ex-topic">電池充放電 · 馬達輸出功率與迴路能量守恆</span>
+            </div>
+            <span class="ex-source-page">講義 電流-8</span>
+          </div>
+
+          <div class="problem-statement">
+            如附圖中，兩電池 $\varepsilon_1 = 40\,\mathrm{V}$，$\varepsilon_2 = 10\,\mathrm{V}$，其內電阻均為 $1\,\Omega$，電阻器電阻 $R = 4\,\Omega$，兩端的電位差 $V_R = 8\,\mathrm{V}$，馬達 $\mathrm{M}$ 的內電阻為 $2\,\Omega$，則：(1) 馬達對外界作功的功率為？(2) 電池 $\varepsilon_2$ 消耗電能轉換成化學能的功率為？
+            <div class="problem-diagram-wrap">
+              <svg class="circuit-svg" width="290" height="142" viewBox="0 0 290 142" aria-label="例十二雙電池與馬達電路圖">
+                <!-- Loop wires -->
+                <polyline class="wire" points="48,26 118,26"/>
+                <polyline class="wire" points="130,26 198,26 198,52"/>
+                <polyline class="wire" points="198,86 198,112 130,112"/>
+                <polyline class="wire" points="118,112 48,112"/>
+                <!-- Top battery e1 (left +, right -) -->
+                <line stroke="#dc2626" stroke-width="2.5" x1="118" y1="14" x2="118" y2="38"/>
+                <line stroke="#2563eb" stroke-width="4" x1="126" y1="20" x2="126" y2="32"/>
+                <line class="wire" x1="126" y1="26" x2="130" y2="26"/>
+                <text class="txt" x="112" y="11">ε₁</text>
+                <!-- Bottom battery e2 (left +, right -) -->
+                <line stroke="#dc2626" stroke-width="2.5" x1="118" y1="100" x2="118" y2="124"/>
+                <line stroke="#2563eb" stroke-width="4" x1="126" y1="106" x2="126" y2="118"/>
+                <line class="wire" x1="126" y1="112" x2="130" y2="112"/>
+                <text class="txt" x="112" y="138">ε₂</text>
+                <!-- Left resistor R -->
+                <line class="wire" x1="48" y1="26" x2="48" y2="48"/>
+                <polyline class="res" points="48,48 41,52 55,58 41,64 55,70 41,76 48,80"/>
+                <line class="wire" x1="48" y1="80" x2="48" y2="112"/>
+                <text class="txt" x="62" y="72">R</text>
+                <!-- Right motor M + weight -->
+                <rect class="wire" x="174" y="52" width="48" height="34" rx="8"/>
+                <text class="txt" x="192" y="74">M</text>
+                <line class="wire" x1="222" y1="69" x2="250" y2="69"/>
+                <rect fill="currentColor" x="248" y="57" width="6" height="24"/>
+                <line class="wire" x1="240" y1="69" x2="240" y2="102"/>
+                <polygon class="wire" points="228,102 252,102 260,126 220,126"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="problem-footer">
+            <span class="problem-hint">💡 思考提示：仔細看圖中兩電池正負極方向！$\varepsilon_1$ 與 $\varepsilon_2$ 是順接還是反接？誰在放電、誰在充電？</span>
+            <button type="button" class="btn-toggle-solution" aria-expanded="false" aria-controls="sol-ex12">
+              <span class="btn-label">顯示詳解</span>
+              <span class="btn-icon" aria-hidden="true">▼</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sol-ex12" class="solution-panel" hidden>
+          <section class="sol-block">
+            <h2 class="sol-heading"><span class="step-tag">STEP 1</span> 電流方向判讀與全迴路能量收支</h2>
+            <ul>
+              <li><strong>單一串聯迴路定電流：</strong>已知電阻 $R=4\,\Omega$ 兩端電位差 $V_R = 8\,\mathrm{V}$，由歐姆定律立得迴路電流 $I = V_R / R = 2\,\mathrm{A}$。</li>
+              <li><strong>判別充放電角色：</strong>$\varepsilon_1 = 40\,\mathrm{V}$ 與 $\varepsilon_2 = 10\,\mathrm{V}$ 的正極皆朝左（極性相反對接），因 $\varepsilon_1 &gt; \varepsilon_2$，電流呈<strong>逆時針</strong>流動：電流從 $\varepsilon_1$ 正極流出（<strong>放電供電</strong>），卻從 $\varepsilon_2$ 正極流入（<strong>被迫充電</strong>，將電能轉存為化學能）！</li>
+              <li><strong>全迴路功率守恆：</strong>唯一能量來源 $\varepsilon_1$ 提供的總化學功率 $I\varepsilon_1$，全部分配給「馬達對外機械功」、「$\varepsilon_2$ 儲存之化學能」以及「四處電阻（$r_1, r_2, R, r_M$）之焦耳熱」。</li>
+            </ul>
+          </section>
+
+          <section class="sim-stage" aria-label="例十二互動模擬">
+            <div class="sim-header">
+              <h2 class="sim-title"><span class="sim-badge">互動能量流模擬</span> 雙電池充放電迴路 ＆ 功率分配條（$80\,\mathrm{W}$ 全景追蹤）</h2>
+              <div class="sim-toolbar">
+                <button type="button" id="ex12-reset" class="sim-btn">重設題目數值</button>
+              </div>
+            </div>
+            <div class="canvas-frame">
+              <canvas id="canvas-ex12" class="sim-canvas" aria-label="雙電池與馬達功率分配互動模擬"></canvas>
+            </div>
+            <div class="readout-strip">
+              <div class="readout-box"><div class="readout-label">迴路電流 $I = V_R/R$</div><div class="readout-num" id="ex12-r-i">2.00 A (逆時針)</div></div>
+              <div class="readout-box highlight"><div class="readout-label">(1) 馬達對外作功 $P_{\text{機械}}$</div><div class="readout-num" id="ex12-r-pm">28.0 W</div></div>
+              <div class="readout-box highlight"><div class="readout-label">(2) $\varepsilon_2$ 充電化學能 $P_{\text{化}}$</div><div class="readout-num" id="ex12-r-p2">20.0 W</div></div>
+              <div class="readout-box"><div class="readout-label">全迴路總生熱 $P_{\text{熱}}$</div><div class="readout-num" id="ex12-r-ph">32.0 W</div></div>
+            </div>
+            <div class="sim-controls-grid">
+              <div class="control-item">
+                <label for="ex12-e1"><span class="ctrl-title">主電池電動勢 $\varepsilon_1$</span><span class="control-val" id="ex12-e1-val">40 V</span></label>
+                <input id="ex12-e1" type="range" min="28" max="60" step="2" value="40">
+              </div>
+              <div class="control-item">
+                <label for="ex12-vr"><span class="ctrl-title">電阻端電壓 $V_R$（決定 $I$）</span><span class="control-val" id="ex12-vr-val">8.0 V</span></label>
+                <input id="ex12-vr" type="range" min="2" max="12" step="1" value="8">
+              </div>
+            </div>
+          </section>
+
+          <section class="sol-block">
+            <h2 class="sol-heading"><span class="step-tag">STEP 2</span> 正規科學分步推導</h2>
+            <div class="derivation-steps">
+              <div class="deriv-step">
+                <div class="deriv-step-title">1. 由電阻 $R$ 求出迴路電流 $I$</div>
+                <div class="eq-display">
+                  $$I = \frac{V_R}{R} = \frac{8\,\mathrm{V}}{4\,\Omega} = 2\,\mathrm{A}$$
+                  <span class="eq-num">(12.1)</span>
+                </div>
+              </div>
+              <div class="deriv-step">
+                <div class="deriv-step-title">2. 計算電池 $\varepsilon_2$ 轉換為化學能之功率（第 (2) 小題）</div>
+                <p>因電流由 $\varepsilon_2$ 正極流入（充電），轉換成化學能的功率只看電動勢 $\varepsilon_2$（不含內阻生熱）：</p>
+                <div class="eq-display">
+                  $$P_{\varepsilon_2,\text{化}} = I\,\varepsilon_2 = (2\,\mathrm{A})(10\,\mathrm{V}) = 20\,\mathrm{W}$$
+                  <span class="eq-num">(12.2)</span>
+                </div>
+              </div>
+              <div class="deriv-step">
+                <div class="deriv-step-title">3. 由全迴路能量守恆求馬達對外作功功率（第 (1) 小題）</div>
+                <div class="eq-display">
+                  $$P_{\varepsilon_1,\text{供}} = P_{\varepsilon_2,\text{化}} + P_{\text{熱總}} + P_{\text{馬達機械}}$$
+                  <span class="eq-num">(12.3)</span>
+                </div>
+                <p>其中 $P_{\varepsilon_1,\text{供}} = I\varepsilon_1 = 2 \times 40 = 80\,\mathrm{W}$，全迴路總生熱功率為：</p>
+                <div class="eq-display">
+                  $$P_{\text{熱總}} = I^2(r_1 + r_2 + R + r_M) = 2^2 \times (1 + 1 + 4 + 2) = 4 \times 8 = 32\,\mathrm{W}$$
+                  <span class="eq-num">(12.4)</span>
+                </div>
+                <div class="eq-display">
+                  $$P_{\text{馬達機械}} = 80 - 20 - 32 = 28\,\mathrm{W}$$
+                  <span class="eq-num">(12.5)</span>
+                </div>
+              </div>
+            </div>
+            <div class="unit-check">
+              <strong>馬達端電壓交叉驗算：</strong>$V_M = \varepsilon_1 - \varepsilon_2 - I(r_1 + r_2 + R) = 40 - 10 - 2(6) = 18\,\mathrm{V}$，故馬達總消耗電功率 $P_{M,\text{入}} = IV_M = 36\,\mathrm{W}$，扣除內阻發熱 $I^2 r_M = 8\,\mathrm{W}$ 後，對外機械作功確為 $36 - 8 = 28\,\mathrm{W}$！
+            </div>
+          </section>
+
+          <div class="answer-box">
+            <span class="answer-label">最終答案（與原講義核對一致）</span>
+            <span class="answer-value">(1) $28\,\mathrm{W}$（28 瓦特）；(2) $20\,\mathrm{W}$（20 瓦特）</span>
+          </div>
+
+          <div class="pitfall-box">
+            <strong>⚠️ 常見陷阱辨析</strong>
+            <ul>
+              <li><strong>陷阱一（混淆「消耗總電功率」與「轉成化學能功率」）：</strong>充電中電池 $\varepsilon_2$ 消耗的<strong>總電功率</strong>是 $I(\varepsilon_2 + Ir_2) = 20 + 4 = 24\,\mathrm{W}$，但題目問的是「轉換成<strong>化學能</strong>的功率」，必須扣除內阻發熱 $4\,\mathrm{W}$，答案為 $20\,\mathrm{W}$！</li>
+              <li><strong>陷阱二（非純電阻元件切忌亂用 $V^2/R$）：</strong>馬達會對外作機械功，是非歐姆元件，求馬達輸入功率必須用 $P = IV_M$，絕不能用 $V_M^2 / r_M$！</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div>
+      <strong>作者：盧政良</strong> ｜ 原講義參考：廖寶瑾老師編《第十三章 電流》第二、三節 ｜ <span class="badge-gemini">✨ Gemini 版</span>
+    </div>
+    <div class="footer-links">
+      <a href="https://addielu-phy.github.io/ch13-1-current-examples-gemini/">← 上一節 13-1</a>
+      <span>·</span>
+      <a href="https://addielu-phy.github.io/">APG 首頁</a>
+      <span>·</span>
+      <a href="https://addielu-phy.github.io/works.html">全部作品集</a>
+    </div>
+  </footer>
+
+  <script src="physics-core.js"></script>
+  <script src="simulations.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
