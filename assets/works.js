@@ -23,6 +23,22 @@ const CATS = ['自學評量', '錯題詳解', '探究與實作', '課程工具',
 
 const WORKS = [
 {
+  "id": "electric-current-13-1-gpt",
+  "title": "13-1 電動勢與電流｜互動例題（GPT 版）",
+  "desc": "依高中物理講義整理 4 道例題，涵蓋放電管、電流圖面積、電子圓軌道與 α 粒子束。題目先顯示，可逐題展開解說與模擬。",
+  "url": "https://addielu-phy.github.io/electric-current-13-1-gpt/",
+  "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/electric-current-13-1-gpt",
+  "cat": "課程工具",
+  "tags": [
+    "電流",
+    "高中物理",
+    "互動模擬",
+    "GPT 版"
+  ],
+  "date": "2026-12",
+  "featured": true
+},
+{
   "id": "claude-cd-color-line",
   "title": "光碟彩線模擬（Claude 版）",
   "desc": "科展作品「光碟彩線」的三維光柵模擬：擺放光源與相機看 CD／DVD 上的彩色直線，並和簡報公式、20 組顏色數據對照，附雷射回射決定性測試。",
