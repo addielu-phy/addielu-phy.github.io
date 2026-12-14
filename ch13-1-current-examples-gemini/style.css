@@ -1,5 +1,5 @@
 /* ==========================================================================
-   第十三章 13-1 電動勢與電流｜例題詳解與互動模擬（GPT版）
+   第十三章 13-1 電動勢與電流｜例題詳解與互動模擬（Gemini版）
    Scientific Notebook / Publication Editorial Theme (Light + Dark)
    ========================================================================== */
 
@@ -17,9 +17,10 @@
   --accent: #164e87;
   --accent-hover: #0f3b68;
   --accent-soft: #e6f0fa;
-  --gpt-bg: #10a37f;
-  --gpt-soft: #e4f7f1;
-  --gpt-ink: #0a6e55;
+  --gemini-bg: #4f46e5;
+  --gemini-soft: #eef2ff;
+  --gemini-ink: #3730a3;
+  --answer-ink: #0a6e55;
   --proton: #d63b3b;
   --electron: #2563eb;
   --field: #d97706;
@@ -52,9 +53,10 @@
   --accent: #60a5fa;
   --accent-hover: #93c5fd;
   --accent-soft: rgba(96, 165, 250, 0.14);
-  --gpt-bg: #10a37f;
-  --gpt-soft: rgba(16, 163, 127, 0.18);
-  --gpt-ink: #5eead4;
+  --gemini-bg: #818cf8;
+  --gemini-soft: rgba(99, 102, 241, 0.2);
+  --gemini-ink: #c7d2fe;
+  --answer-ink: #5eead4;
   --proton: #f87171;
   --electron: #60a5fa;
   --field: #fbbf24;
@@ -153,7 +155,7 @@ body {
   letter-spacing: 0.01em;
 }
 
-.badge-gpt {
+.badge-gemini {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
@@ -162,9 +164,9 @@ body {
   font-size: 0.78rem;
   font-weight: 700;
   font-family: var(--font-mono);
-  background: var(--gpt-soft);
-  color: var(--gpt-ink);
-  border: 1px solid color-mix(in srgb, var(--gpt-bg) 45%, transparent);
+  background: var(--gemini-soft);
+  color: var(--gemini-ink);
+  border: 1px solid color-mix(in srgb, var(--gemini-bg) 45%, transparent);
   letter-spacing: 0.03em;
 }
 
@@ -825,7 +827,7 @@ body {
 .answer-label {
   font-size: 0.9rem;
   font-weight: 700;
-  color: var(--gpt-ink);
+  color: var(--answer-ink);
   letter-spacing: 0.04em;
 }
 

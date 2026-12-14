@@ -23,18 +23,18 @@ const CATS = ['自學評量', '錯題詳解', '探究與實作', '課程工具',
 
 const WORKS = [
 {
-  "id": "ch13-1-current-examples-gpt",
-  "title": "第十三章 13-1 電動勢與電流｜例題詳解與互動模擬（GPT 版）",
+  "id": "ch13-1-current-examples-gemini",
+  "title": "第十三章 13-1 電動勢與電流｜例題詳解與互動模擬（Gemini 版）",
   "desc": "依廖寶瑾老師編第十三章講義製作 13-1 全四題例題互動詳解：預設隱藏解說、點選展開 KaTeX 科學公式推導、力圖與四組 Canvas 2D 互動模擬。",
-  "url": "https://addielu-phy.github.io/ch13-1-current-examples-gpt/",
-  "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/ch13-1-current-examples-gpt",
+  "url": "https://addielu-phy.github.io/ch13-1-current-examples-gemini/",
+  "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/ch13-1-current-examples-gemini",
   "cat": "課程工具",
   "tags": [
     "電流",
     "高中物理",
     "互動模擬",
     "KaTeX",
-    "GPT 版"
+    "Gemini 版"
   ],
   "date": "2026-12",
   "featured": false

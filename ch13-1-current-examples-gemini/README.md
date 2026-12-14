@@ -1,9 +1,9 @@
-# 第十三章 13-1 電動勢與電流｜例題詳解與互動模擬（GPT版）
+# 第十三章 13-1 電動勢與電流｜例題詳解與互動模擬（Gemini版）
 
 - **作者**：盧政良
-- **版本註記**：GPT 版
+- **版本註記**：Gemini 版
 - **參考講義**：廖寶瑾老師編《第十三章 電流》第一節 電動勢與電流（`chap13 電 流電阻與電路-寶2022年.pdf`，頁 1–3）
-- **APG 目標網址**：`https://addielu-phy.github.io/ch13-1-current-examples-gpt/`
+- **APG 目標網址**：`https://addielu-phy.github.io/ch13-1-current-examples-gemini/`
 
 ## 教學功能特色
 

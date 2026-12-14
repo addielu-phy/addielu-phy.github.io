@@ -1,7 +1,7 @@
-# VALIDATION — 13-1 電動勢與電流（GPT 版）
+# VALIDATION — 13-1 電動勢與電流（Gemini 版）
 
 - **檢查日期**：2026-12-15
-- **作者**：盧政良（版本註記：GPT 版）
+- **作者**：盧政良（版本註記：Gemini 版）
 
 ## 1. 物理計算與結構稽核（`node audit.cjs`）
 
@@ -11,7 +11,7 @@
   2. **【例二】**：$I(t)=(4+t)/5$ 於 $[0, 5]\,\mathrm{s} \Rightarrow I(0)=0.8\,\mathrm{A}$、$I(5)=1.8\,\mathrm{A}$、$\bar{I}=1.3\,\mathrm{A}$、$Q = 6.5\,\mathrm{C}$（與講義解答 `6.5 庫侖` 一致），並驗證多組區間下解析積分、梯形面積、中點黎曼和完全等價，且左和 $<$ 精確值 $<$ 右和。
   3. **【例三】**：驗證 $I = e/T \equiv \sqrt{k e^4 / (4\pi^2 m r^3)}$ 於 31 組半徑倍率下誤差 $< 10^{-12}$，並確認標度律 $I \propto r^{-3/2}$、$T \propto r^{3/2}$、$v \propto r^{-1/2}$、$F \propto r^{-2}$ 與波耳基態電流 $I_1 \approx 1.054\,\mathrm{mA}$。
   4. **【例四】**：$v = 1.2\times 10^7\,\mathrm{m/s}$、$\lambda_N = 2.5\times 10^7\,\mathrm{m}^{-1}$、$q_\alpha = +2e \Rightarrow I = 96.0\,\mu\mathrm{A}$（與講義解答 `96 μA` 一致）、$K = 3.0\,\mathrm{MeV}$，並驗證 50 組不同質量 $m_\alpha$ 下電流嚴格不變。
-  5. **編碼與 DOM 完整性**：所有檔案均無 Unicode 替換字元（`\uFFFD`），四題詳解預設皆為隱藏狀態，且均含 `GPT 版` 與 `盧政良` 署名。
+  5. **編碼與 DOM 完整性**：所有檔案均無 Unicode 替換字元（`\uFFFD`），四題詳解預設皆為隱藏狀態，且均含 `Gemini 版` 與 `盧政良` 署名。
 
 ## 2. 本機 Headless 瀏覽器實測（Playwright Chromium）
 

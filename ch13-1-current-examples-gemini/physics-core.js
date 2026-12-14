@@ -1,7 +1,7 @@
 /**
  * Chapter 13-1: Electromotive Force & Electric Current
  * Pure physics calculation core (shared between browser UI and Node.js audit.cjs)
- * Author: 盧政良 | Version Tag: GPT 版
+ * Author: 盧政良 | Version Tag: Gemini 版
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {

@@ -2,7 +2,7 @@
  * Chapter 13-1 Main UI Controller
  * Manages reveal/hide explanation toggles, KaTeX scientific typesetting,
  * theme toggle, and efficient 60fps requestAnimationFrame loop for open simulations.
- * Author: 盧政良 | Version Tag: GPT 版
+ * Author: 盧政良 | Version Tag: Gemini 版
  */
 (function () {
   'use strict';

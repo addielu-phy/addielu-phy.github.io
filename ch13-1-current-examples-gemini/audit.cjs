@@ -100,7 +100,8 @@ for (let i = 1; i <= 4; i++) {
   check(html.includes(`id="sol-ex${i}" class="solution-panel" hidden`), `Example ${i} solution hidden by default`);
   check(html.includes(`id="canvas-ex${i}"`), `Example ${i} simulation canvas present`);
 }
-check(html.includes('GPT 版'), 'GPT version badge present');
+check(html.includes('Gemini 版'), 'Gemini version badge present');
+check(!html.includes('GPT 版') && !html.includes('GPT版'), 'No stale GPT labels in index.html');
 check(html.includes('盧政良'), 'Author attribution 盧政良 present');
 check(html.includes('katex'), 'KaTeX scientific math typesetting included');
 

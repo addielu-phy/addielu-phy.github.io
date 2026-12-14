@@ -1,7 +1,7 @@
 /**
  * Chapter 13-1 Interactive Simulations (Canvas 2D)
  * 4 dedicated interactive diagrams / force diagrams / physics animations
- * Author: 盧政良 | Version Tag: GPT 版
+ * Author: 盧政良 | Version Tag: Gemini 版
  */
 (function (global) {
   'use strict';
