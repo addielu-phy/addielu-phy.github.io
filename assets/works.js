@@ -23,6 +23,23 @@ const CATS = ['自學評量', '錯題詳解', '探究與實作', '課程工具',
 
 const WORKS = [
 {
+  "id": "power-13-3-gpt",
+  "title": "13-3 電功率及電流熱效應｜互動例題（GPT 版）",
+  "desc": "從扶梯的垂直速度求新增電流，再用馬達與兩顆電池的串聯電路，追蹤機械輸出、充電與焦耳熱。",
+  "url": "https://addielu-phy.github.io/power-13-3-gpt/",
+  "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/power-13-3-gpt",
+  "cat": "課程工具",
+  "tags": [
+    "物理",
+    "電功率",
+    "焦耳熱",
+    "互動模擬",
+    "GPT 版"
+  ],
+  "date": "2026-12",
+  "featured": true
+},
+{
   "id": "ch13-2-3-resistance-power-examples-gemini",
   "title": "第十三章 13-2 & 13-3 電阻、歐姆定律與電功率｜例題詳解與互動模擬（Gemini 版）",
   "desc": "依廖寶瑾老師編第十三章講義製作 13-2 至 13-3 全八題例題（例五～例十二）互動詳解：含原題電路圖、點擊展開 KaTeX 推導與 8 組互動電路、力圖與能量流模擬。",
