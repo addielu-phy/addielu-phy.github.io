@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第13章 電流 例五至例十五｜例題詳解與互動模擬（小沐製作）</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+:root{--ink:#1f2937;--muted:#6b7280;--accent:#b45309;--accent2:#0f766e;--bg:#fffaf0;--card:#fff;--line:#e5e0d5}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+header{background:linear-gradient(135deg,#92400e,#b45309);color:#fff;padding:28px 20px;text-align:center}
+header h1{margin:0 0 6px;font-size:1.5rem}header p{margin:0;opacity:.92;font-size:.95rem}
+main{max-width:860px;margin:0 auto;padding:18px 14px 40px}
+.concept{background:#fff7e6;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:18px;font-size:.97rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.card h2{margin:0 0 8px;font-size:1.15rem;color:var(--accent)}
+.q{font-size:1.05rem}
+button.toggle{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:10px 22px;font-size:1rem;cursor:pointer;margin-top:10px}
+button.toggle:active{transform:scale(.98)}
+.sol{display:none;border-top:2px dashed var(--line);margin-top:16px;padding-top:6px}
+.sol.open{display:block}
+.sol h3{color:var(--accent2);margin:14px 0 4px;font-size:1.02rem}
+.answer{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:10px 14px;font-weight:700}
+.trap{background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:10px 14px}
+.sim{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin-top:12px}
+.sim canvas{width:100%;height:auto;display:block;background:#fff;border-radius:8px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:10px;font-size:.93rem}
+.ctrl label{display:flex;align-items:center;gap:6px}
+input[type=range]{width:130px}
+.readout{font-weight:700;color:var(--accent2)}
+footer{text-align:center;color:var(--muted);font-size:.88rem;padding:20px}
+.katex-display{overflow-x:auto;padding:4px 0}
+
+.navlink{display:inline-block;background:var(--accent2);color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:700}
+</style></head><body>
+<header><h1>第十三章 電流</h1><p>電阻與歐姆定律、電功率、克希荷夫定律、電表測量｜例五至例十五</p><p>先自己想一想，再點「顯示詳解」對照推導</p></header>
+<main>
+<div class="concept"><strong>本頁核心：</strong>電阻定律 \(R=\rho L/A\)、串聯分壓與並聯分流、電功率 \(P=IV=I^2R=V^2/R\)、電池端電壓與充電、克希荷夫結點與迴路定則、電表內電阻造成的測量誤差與電橋平衡。<br><br><a class="navlink" href="../ch13-1-xiaomu/">← 回到 13-1 例一至例四</a></div>
+
+<section class="card"><h2>例五｜質量與電阻率決定電阻比</h2><p class="q">質量比為 \(1:2\)，密度比為 \(3:2\)，長度相等，電阻率比為 \(2:1\) 之 A、B 兩電阻線的電阻比為？</p>
+<button class="toggle" data-target="sol5">顯示詳解</button>
+<div class="sol" id="sol5"><h3>想法</h3><p>長度相同時，先由質量與密度反推截面積，再代入電阻定律。</p><h3>逐步推導</h3><p>$$m=dAL\Rightarrow A=\frac{m}{dL},\qquad \frac{A_A}{A_B}=\frac{1/3}{2/2}=\frac13$$ $$R=\rho\frac{L}{A}\Rightarrow\frac{R_A}{R_B}=\frac{\rho_A}{\rho_B}\cdot\frac{A_B}{A_A}=2\times3=6$$</p>
+<p class="answer">答：\(R_A:R_B=6:1\)（與原書解答一致）</p>
+<p class="trap"><strong>易錯點：</strong>密度大不代表截面積大。質量固定時，密度越大，體積與截面積越小，電阻反而越大。</p>
+<div class="sim"><strong>互動模擬</strong><canvas id="cv5" width="760" height="200"></canvas>
+<div class="ctrl"><label>質量比 A/B <input type="range" id="s5m" min="0.2" max="3" step="0.1" value="0.5"><span id="s5mv"></span></label><label>密度比 A/B <input type="range" id="s5d" min="0.5" max="3" step="0.1" value="1.5"><span id="s5dv"></span></label><label>電阻率比 A/B <input type="range" id="s5r" min="0.5" max="4" step="0.1" value="2"><span id="s5rv"></span></label><span class="readout" id="out5"></span></div></div>
+</div></section>
+<section class="card"><h2>例六｜並聯導線的電場與電流比</h2><p class="q">兩導線質料相同、粗細均勻，但截面半徑比 \(1:2\)，長度比 \(2:1\)，並聯後跨接於電池兩極，則兩導線內的：(1) 兩端電位差比為？(2) 電場強度大小比為？(3) 電阻比為？(4) 流過電流大小比為？</p>
+<button class="toggle" data-target="sol6">顯示詳解</button>
+<div class="sol" id="sol6"><h3>想法</h3><p>並聯先抓共同量：兩端電位差相同。其餘各量再由長度與截面積推出。</p><h3>逐步推導</h3><p>(1) 並聯 \(V_1:V_2=1:1\)。(2) \(E=V/L\)，長度比 \(2:1\)，故 \(E_1:E_2=1:2\)。(3) 截面積比 \(1:4\)，$$\frac{R_1}{R_2}=\frac{L_1}{L_2}\cdot\frac{A_2}{A_1}=2\times4=8$$ (4) \(I=V/R\)，故 \(I_1:I_2=1:8\)。</p>
+<p class="answer">答：(1) \(1:1\)；(2) \(1:2\)；(3) \(8:1\)；(4) \(1:8\)（與原書解答一致）</p>
+<p class="trap"><strong>易錯點：</strong>半徑比要平方才是截面積比，這是最常漏掉的一步。</p>
+<div class="sim"><strong>互動模擬</strong><canvas id="cv6" width="760" height="200"></canvas>
+<div class="ctrl"><label>半徑比 r1/r2 <input type="range" id="s6r" min="0.25" max="2" step="0.05" value="0.5"><span id="s6rv"></span></label><label>長度比 L1/L2 <input type="range" id="s6l" min="0.5" max="4" step="0.1" value="2"><span id="s6lv"></span></label><span class="readout" id="out6"></span></div></div>
+</div></section>
+<section class="card"><h2>例七｜串並聯等效電阻</h2><p class="q">圖中，a、b 間的等效電阻為？<svg viewBox="0 0 680 200" style="width:100%;height:auto;background:#fff;border:1px solid #e5e0d5;border-radius:8px" stroke="#334155" fill="none" stroke-width="2"><line x1="60" y1="70" x2="140" y2="70"/><rect x="166" y="61" width="48" height="18" fill="#fff" stroke="#334155"/><text x="174" y="56" font-size="15">4Ω</text><line x1="214" y1="70" x2="300" y2="70"/><line x1="300" y1="70" x2="300" y2="40"/><line x1="300" y1="40" x2="470" y2="40"/><rect x="361" y="31" width="48" height="18" fill="#fff" stroke="#334155"/><text x="369" y="26" font-size="15">10Ω</text><line x1="470" y1="40" x2="470" y2="110"/><line x1="300" y1="110" x2="470" y2="110"/><rect x="321" y="101" width="48" height="18" fill="#fff" stroke="#334155"/><text x="329" y="96" font-size="15">5Ω</text><rect x="401" y="101" width="48" height="18" fill="#fff" stroke="#334155"/><text x="409" y="96" font-size="15">10Ω</text><line x1="300" y1="70" x2="300" y2="110"/><line x1="470" y1="90" x2="560" y2="90"/><line x1="60" y1="70" x2="60" y2="160"/><line x1="60" y1="160" x2="560" y2="160"/><rect x="286" y="151" width="48" height="18" fill="#fff" stroke="#334155"/><text x="294" y="146" font-size="15">10Ω</text><line x1="560" y1="160" x2="560" y2="90"/><text x="35" y="75" font-size="16" fill="#1f2937" stroke="none">a</text><text x="568" y="95" font-size="16" fill="#1f2937" stroke="none">b</text><text x="60" y="30" font-size="16" fill="#1f2937" stroke="none">(1)</text></svg><svg viewBox="0 0 680 210" style="width:100%;height:auto;background:#fff;border:1px solid #e5e0d5;border-radius:8px" stroke="#334155" fill="none" stroke-width="2"><line x1="90" y1="50" x2="430" y2="50"/><line x1="90" y1="50" x2="90" y2="150"/><line x1="90" y1="150" x2="520" y2="150"/><rect x="186" y="141" width="48" height="18" fill="#fff" stroke="#334155"/><text x="194" y="136" font-size="15">3Ω</text><rect x="366" y="141" width="48" height="18" fill="#fff" stroke="#334155"/><text x="374" y="136" font-size="15">1Ω</text><line x1="300" y1="50" x2="300" y2="150"/><rect x="291" y="78" width="18" height="44" fill="#fff" stroke="#334155"/><text x="314" y="105" font-size="15">6Ω</text><rect x="376" y="41" width="48" height="18" fill="#fff" stroke="#334155"/><text x="384" y="36" font-size="15">4Ω</text><line x1="520" y1="50" x2="520" y2="150"/><rect x="511" y="78" width="18" height="44" fill="#fff" stroke="#334155"/><text x="534" y="105" font-size="15">2Ω</text><line x1="90" y1="185" x2="250" y2="185"/><line x1="90" y1="150" x2="90" y2="185"/><text x="255" y="190" font-size="16" fill="#1f2937" stroke="none">a</text><line x1="330" y1="185" x2="520" y2="185"/><line x1="520" y1="150" x2="520" y2="185"/><text x="310" y="190" font-size="16" fill="#1f2937" stroke="none">b</text><text x="60" y="30" font-size="16" fill="#1f2937" stroke="none">(2)</text></svg></p>
+<button class="toggle" data-target="sol7">顯示詳解</button>
+<div class="sol" id="sol7"><h3>想法</h3><p>先找等電位點，把電路一層層化簡。圖 (2) 的 a 端同時連到左端與上方導線，這是關鍵。</p><h3>逐步推導</h3><p>(1) \(5\,\Omega\) 與 \(10\,\Omega\) 串聯得 \(15\,\Omega\)，與 \(10\,\Omega\) 並聯得 \(6\,\Omega\)，再與 \(4\,\Omega\) 串聯得 \(10\,\Omega\)，最後與下方 \(10\,\Omega\) 並聯：$$R_{ab}=\frac{10\times10}{10+10}=5\,\Omega$$ (2) 設中間節點為 x。a 到 x 有 \(3\,\Omega\) 與 \(6\,\Omega\) 兩條路，x 到 b 為 \(1\,\Omega\)，另外 a 到 b 還有 \(4+2=6\,\Omega\) 一條路。用節點電壓法，令 \(V_b=0\)、\(V_a=V\)，由 x 點電流守恆得 \(V_x=V/3\)，總電流 \(I=V/3+V/6=V/2\)，故 $$R_{ab}=\frac{V}{I}=2\,\Omega$$</p>
+<p class="answer">答：(1) \(5\,\Omega\)；(2) \(2\,\Omega\)（與原書解答一致）</p>
+<p class="trap"><strong>易錯點：</strong>圖 (2) 不要把 3、1 歐姆直接看成唯一主路，上方導線讓 6 歐姆也跨在 a 與中間節點之間。</p>
+<div class="sim"><strong>互動模擬</strong><canvas id="cv7" width="760" height="200"></canvas>
+<div class="ctrl"><label>圖(1)下方電阻 Ω <input type="range" id="s7r" min="2" max="30" step="1" value="10"><span id="s7rv"></span></label><span class="readout" id="out7"></span></div></div>
+</div></section>
+<section class="card"><h2>例八｜無限長梯形網路</h2><p class="q">求圖中無限長網路 x、y 間的總電阻為？<svg viewBox="0 0 680 190" style="width:100%;height:auto;background:#fff;border:1px solid #e5e0d5;border-radius:8px" stroke="#334155" fill="none" stroke-width="2"><line x1="70" y1="60" x2="200" y2="60"/><line x1="70" y1="140" x2="200" y2="140"/><rect x="111" y="51" width="48" height="18" fill="#fff" stroke="#334155"/><text x="119" y="46" font-size="15">r</text><rect x="111" y="131" width="48" height="18" fill="#fff" stroke="#334155"/><text x="119" y="126" font-size="15">r</text><line x1="200" y1="60" x2="200" y2="140"/><rect x="191" y="78" width="18" height="44" fill="#fff" stroke="#334155"/><text x="214" y="105" font-size="15">r</text><line x1="200" y1="60" x2="330" y2="60"/><line x1="200" y1="140" x2="330" y2="140"/><rect x="241" y="51" width="48" height="18" fill="#fff" stroke="#334155"/><text x="249" y="46" font-size="15">r</text><rect x="241" y="131" width="48" height="18" fill="#fff" stroke="#334155"/><text x="249" y="126" font-size="15">r</text><line x1="330" y1="60" x2="330" y2="140"/><rect x="321" y="78" width="18" height="44" fill="#fff" stroke="#334155"/><text x="344" y="105" font-size="15">r</text><line x1="330" y1="60" x2="460" y2="60"/><line x1="330" y1="140" x2="460" y2="140"/><rect x="371" y="51" width="48" height="18" fill="#fff" stroke="#334155"/><text x="379" y="46" font-size="15">r</text><rect x="371" y="131" width="48" height="18" fill="#fff" stroke="#334155"/><text x="379" y="126" font-size="15">r</text><line x1="460" y1="60" x2="460" y2="140"/><rect x="451" y="78" width="18" height="44" fill="#fff" stroke="#334155"/><text x="474" y="105" font-size="15">r</text><text x="30" y="65" font-size="16" fill="#1f2937" stroke="none">x</text><text x="30" y="145" font-size="16" fill="#1f2937" stroke="none">y</text><text x="600" y="65" font-size="16" fill="#1f2937" stroke="none">⋯</text><text x="600" y="145" font-size="16" fill="#1f2937" stroke="none">⋯</text><text x="190" y="45" font-size="16" fill="#1f2937" stroke="none">a</text><text x="190" y="165" font-size="16" fill="#1f2937" stroke="none">b</text></svg></p>
+<button class="toggle" data-target="sol8">顯示詳解</button>
+<div class="sol" id="sol8"><h3>想法</h3><p>無限網路的自相似性：拿掉第一節，剩下的還是同一個網路。</p><h3>逐步推導</h3><p>設總電阻為 \(R\)。第一節上下各串聯一個 \(r\)，之後是 \(r\) 與其餘無限網路 \(R\) 並聯：$$R=2r+\frac{rR}{r+R}$$ 整理得 \(R^2-2rR-2r^2=0\)，取正根：$$R=(1+\sqrt3)r\approx2.73r$$</p>
+<p class="answer">答：\((\sqrt3+1)r\)（與原書解答一致）</p>
+<p class="trap"><strong>易錯點：</strong>負根 \((1-\sqrt3)r\) 為負值，電阻不能為負，捨去。</p>
+<div class="sim"><strong>互動模擬</strong><canvas id="cv8" width="760" height="200"></canvas>
+<div class="ctrl"><label>每節電阻 r (Ω) <input type="range" id="s8r" min="0.5" max="5" step="0.1" value="1"><span id="s8rv"></span></label><label>取節數 <input type="range" id="s8n" min="1" max="12" step="1" value="6"><span id="s8nv"></span></label><span class="readout" id="out8"></span></div></div>
+</div></section>
+<section class="card"><h2>例九｜支路電流與短接</h2><p class="q">如圖電路中，通過 D 點的電流為？若 A、B 兩點相連呢？<svg viewBox="0 0 680 210" style="width:100%;height:auto;background:#fff;border:1px solid #e5e0d5;border-radius:8px" stroke="#334155" fill="none" stroke-width="2"><line x1="110" y1="60" x2="570" y2="60"/><line x1="110" y1="140" x2="570" y2="140"/><line x1="110" y1="60" x2="110" y2="140"/><line x1="570" y1="60" x2="570" y2="140"/><rect x="206" y="51" width="48" height="18" fill="#fff" stroke="#334155"/><text x="214" y="46" font-size="15">2Ω</text><rect x="406" y="51" width="48" height="18" fill="#fff" stroke="#334155"/><text x="414" y="46" font-size="15">3Ω</text><rect x="206" y="131" width="48" height="18" fill="#fff" stroke="#334155"/><text x="214" y="126" font-size="15">2Ω</text><rect x="406" y="131" width="48" height="18" fill="#fff" stroke="#334155"/><text x="414" y="126" font-size="15">6Ω</text><text x="150" y="45" font-size="16" fill="#1f2937" stroke="none">D</text><text x="330" y="45" font-size="16" fill="#1f2937" stroke="none">A</text><text x="330" y="165" font-size="16" fill="#1f2937" stroke="none">B</text><text x="90" y="105" font-size="16" fill="#1f2937" stroke="none">P</text><text x="580" y="105" font-size="16" fill="#1f2937" stroke="none">Q</text><line x1="110" y1="100" x2="60" y2="100"/><line x1="60" y1="100" x2="60" y2="185"/><line x1="60" y1="185" x2="620" y2="185"/><line x1="620" y1="185" x2="620" y2="100"/><line x1="620" y1="100" x2="570" y2="100"/><text x="300" y="180" font-size="16" fill="#1f2937" stroke="none">30 V</text></svg></p>
+<button class="toggle" data-target="sol9">顯示詳解</button>
+<div class="sol" id="sol9"><h3>想法</h3><p>先看兩條支路各自跨在 30 V 兩端。A、B 相連後，電路重新分組，要重畫等電位點。</p><h3>逐步推導</h3><p>未相連：上支路 \(2+3=5\,\Omega\)，D 在上支路，$$I_D=\frac{30}{5}=6\ \mathrm{A}$$ A、B 相連：P 到 A、B 有兩個 \(2\,\Omega\) 並聯得 \(1\,\Omega\)；A、B 到 Q 有 \(3\,\Omega\) 與 \(6\,\Omega\) 並聯得 \(2\,\Omega\)；總電阻 \(3\,\Omega\)，總電流 \(10\ \mathrm{A}\)。P 到 A 的電壓為 \(10\times1=10\ \mathrm{V}\)，通過 D 與 \(2\,\Omega\) 的電流為 \(10/2=5\ \mathrm{A}\)。</p>
+<p class="answer">答：未相連 \(6\ \mathrm{A}\)；A、B 相連 \(5\ \mathrm{A}\)（與原書解答一致）</p>
+<p class="trap"><strong>易錯點：</strong>相連後下支路不再是獨立支路，不能再用 30 除以 8。</p>
+<div class="sim"><strong>互動模擬</strong><canvas id="cv9" width="760" height="200"></canvas>
+<div class="ctrl"><label>電源電壓 V <input type="range" id="s9v" min="5" max="60" step="1" value="30"><span id="s9vv"></span></label><label>A、B相連(0否1是) <input type="range" id="s9c" min="0" max="1" step="1" value="0"><span id="s9cv"></span></label><span class="readout" id="out9"></span></div></div>
+</div></section>
+<section class="card"><h2>例十｜電阻變小，誰的電流變小</h2><p class="q">如圖所示之電路中，若 \(R_3\) 量值減少，則下列敘述何者為正確？(A) a、b 間的電位差量值減少 (B) 電源 \(\varepsilon\) 輸出功率減少 (C) 通過 \(R_1\) 的電流量減少 (D) 通過 \(R_2\) 的電流量減少 (E) 通過 \(R_3\) 的電流量減少。<svg viewBox="0 0 680 210" style="width:100%;height:auto;background:#fff;border:1px solid #e5e0d5;border-radius:8px" stroke="#334155" fill="none" stroke-width="2"><line x1="150" y1="50" x2="420" y2="50"/><rect x="261" y="41" width="48" height="18" fill="#fff" stroke="#334155"/><text x="269" y="36" font-size="15">R1</text><line x1="420" y1="50" x2="420" y2="170"/><line x1="150" y1="170" x2="420" y2="170"/><line x1="150" y1="50" x2="150" y2="170"/><rect x="411" y="88" width="18" height="44" fill="#fff" stroke="#334155"/><text x="434" y="115" font-size="15">R3</text><line x1="340" y1="80" x2="500" y2="80"/><line x1="340" y1="140" x2="500" y2="140"/><line x1="340" y1="80" x2="340" y2="140"/><rect x="331" y="88" width="18" height="44" fill="#fff" stroke="#334155"/><text x="354" y="115" font-size="15">R2</text><line x1="420" y1="80" x2="500" y2="80"/><text x="120" y="45" font-size="16" fill="#1f2937" stroke="none">a</text><text x="430" y="45" font-size="16" fill="#1f2937" stroke="none">b</text><text x="420" y="195" font-size="16" fill="#1f2937" stroke="none">c</text><text x="105" y="115" font-size="16" fill="#1f2937" stroke="none">ε</text></svg></p>
+<button class="toggle" data-target="sol10">顯示詳解</button>
+<div class="sol" id="sol10"><h3>想法</h3><p>從總電阻一路推：總電阻、總電流、串聯電阻分壓、並聯部分電壓，最後看各支路。</p><h3>逐步推導</h3><p>\(R_3\) 減少使並聯等效電阻減少，總電阻減少，通過 \(R_1\) 的總電流增加，a、b 間電位差 \(I_1R_1\) 增加，電源輸出功率 \(\varepsilon I_1\) 增加。並聯部分電壓 \(V_{bc}=\varepsilon-I_1R_1\) 減少，所以通過 \(R_2\) 的電流 \(V_{bc}/R_2\) 減少。通過 \(R_3\) 的電流反而增加，因為總電流增加且分流比例也提高。</p>
+<p class="answer">答：(D)（與原書解答一致）</p>
+<p class="trap"><strong>易錯點：</strong>不要只盯著 R3 本身。串聯的 R1 搶走更多電壓，鄰居 R2 分到的電壓變少。</p>
+<div class="sim"><strong>互動模擬</strong><canvas id="cv10" width="760" height="200"></canvas>
+<div class="ctrl"><label>R3 (Ω，模擬取 ε=12V、R1=R2=10Ω) <input type="range" id="s10r" min="1" max="30" step="1" value="10"><span id="s10rv"></span></label><span class="readout" id="out10"></span></div></div>
+</div></section>
+<section class="card"><h2>例十一｜手扶梯馬達的額外電流</h2><p class="q">百貨公司的電動手扶梯以 \(0.4\ \mathrm{m/s}\) 的固定速度、30 度的仰角運送顧客上樓，使用 220 V 的電源驅動馬達帶動手扶梯運轉。假設運送此顧客上樓所需作的功，完全來自馬達，而顧客的質量為 55 kg，且取重力加速度為 \(10\ \mathrm{m/s^2}\)，則此位顧客靜立在手扶梯時，通過馬達的電流比該顧客未站上手扶梯時至少需增加多少安培？(A) 0.10 (B) 0.30 (C) 0.50 (D) 0.70 (E) 0.90</p>
+<button class="toggle" data-target="sol11">顯示詳解</button>
+<div class="sol" id="sol11"><h3>想法</h3><p>額外電功率等於顧客重力位能增加率。速度要取鉛直分量。</p><h3>逐步推導</h3><p>鉛直速度 \(v_y=0.4\sin30^\circ=0.2\ \mathrm{m/s}\)。$$P=mgv_y=55\times10\times0.2=110\ \mathrm{W}$$ $$\Delta I=\frac{P}{V}=\frac{110}{220}=0.50\ \mathrm{A}$$</p>
+<p class="answer">答：(C) \(0.50\ \mathrm{A}\)（與原書解答一致）</p>
+<p class="trap"><strong>易錯點：</strong>0.4 是沿斜面的速度，不是上升速度，漏乘 sin30° 會得到兩倍。</p>
+<div class="sim"><strong>互動模擬</strong><canvas id="cv11" width="760" height="200"></canvas>
+<div class="ctrl"><label>顧客質量 kg <input type="range" id="s11m" min="30" max="90" step="1" value="55"><span id="s11mv"></span></label><label>梯速 m/s <input type="range" id="s11v" min="0.1" max="0.8" step="0.05" value="0.4"><span id="s11vv"></span></label><span class="readout" id="out11"></span></div></div>
+</div></section>
+<section class="card"><h2>例十二｜馬達與充電電池的功率分配</h2><p class="q">如附圖中，兩電池 \(\varepsilon_1=40\mathrm{V}\)，\(\varepsilon_2=10\mathrm{V}\)，其內電阻均為 \(1\,\Omega\)，電阻器電阻 \(R=4\,\Omega\)，兩端的電位差 \(V_R=8\ \mathrm{volt}\)，馬達 M 的內電阻為 \(2\,\Omega\)，則：(1) 馬達對外界作功的功率為？(2) 電池 \(\varepsilon_2\) 消耗電能轉換成化學能的功率為？<svg viewBox="0 0 680 210" style="width:100%;height:auto;background:#fff;border:1px solid #e5e0d5;border-radius:8px" stroke="#334155" fill="none" stroke-width="2"><line x1="110" y1="60" x2="560" y2="60"/><line x1="110" y1="160" x2="560" y2="160"/><line x1="110" y1="60" x2="110" y2="160"/><rect x="101" y="88" width="18" height="44" fill="#fff" stroke="#334155"/><text x="124" y="115" font-size="15">R</text><text x="300" y="45" font-size="16" fill="#1f2937" stroke="none">ε1=40V</text><text x="300" y="190" font-size="16" fill="#1f2937" stroke="none">ε2=10V</text><rect x="470" y="80" width="110" height="60" rx="25" fill="#fff" stroke="#334155"/><text x="515" y="118" font-size="22" fill="#1f2937" stroke="none">M</text><line x1="525" y1="60" x2="525" y2="80"/><line x1="525" y1="140" x2="525" y2="160"/></svg></p>
+<button class="toggle" data-target="sol12">顯示詳解</button>
+<div class="sol" id="sol12"><h3>想法</h3><p>先由 R 的電壓求電流，再用能量守恆分配功率：誰供電、誰充電、誰發熱、誰作功。</p><h3>逐步推導</h3><p>$$I=\frac{V_R}{R}=\frac{8}{4}=2\ \mathrm{A}$$ \(\varepsilon_1\) 供電 \(40\times2=80\ \mathrm{W}\)。\(\varepsilon_2\) 被充電，轉成化學能的功率為 \(\varepsilon_2 I=10\times2=20\ \mathrm{W}\)。發熱：兩電池內電阻各 \(I^2(1)=4\ \mathrm{W}\)，R 為 \(16\ \mathrm{W}\)，馬達內電阻為 \(I^2(2)=8\ \mathrm{W}\)。馬達對外作功：$$P_M=80-20-4-4-16-8=28\ \mathrm{W}$$</p>
+<p class="answer">答：(1) \(28\ \mathrm{W}\)；(2) \(20\ \mathrm{W}\)（與原書解答一致）</p>
+<p class="trap"><strong>易錯點：</strong>充電電池的化學能功率是 εI，不是端電壓乘電流；內電阻發熱要另外扣。</p>
+<div class="sim"><strong>互動模擬</strong><canvas id="cv12" width="760" height="200"></canvas>
+<div class="ctrl"><label>VR (V) <input type="range" id="s12v" min="2" max="16" step="0.5" value="8"><span id="s12vv"></span></label><span class="readout" id="out12"></span></div></div>
+</div></section>
+<section class="card"><h2>例十三｜克希荷夫定律與節點電壓</h2><p class="q">如圖所示的電路中，試求 A 和 B 兩端點間的電壓差為何？<svg viewBox="0 0 680 200" style="width:100%;height:auto;background:#fff;border:1px solid #e5e0d5;border-radius:8px" stroke="#334155" fill="none" stroke-width="2"><line x1="100" y1="50" x2="580" y2="50"/><line x1="100" y1="160" x2="580" y2="160"/><line x1="140" y1="50" x2="140" y2="160"/><rect x="131" y="63" width="18" height="44" fill="#fff" stroke="#334155"/><text x="154" y="90" font-size="15">3Ω</text><text x="105" y="150" font-size="16" fill="#1f2937" stroke="none">1.5V</text><line x1="300" y1="50" x2="300" y2="160"/><rect x="291" y="63" width="18" height="44" fill="#fff" stroke="#334155"/><text x="314" y="90" font-size="15">3Ω</text><text x="265" y="150" font-size="16" fill="#1f2937" stroke="none">3.6V</text><line x1="460" y1="50" x2="460" y2="160"/><rect x="451" y="63" width="18" height="44" fill="#fff" stroke="#334155"/><text x="474" y="90" font-size="15">6Ω</text><text x="425" y="150" font-size="16" fill="#1f2937" stroke="none">9.0V</text><text x="590" y="55" font-size="16" fill="#1f2937" stroke="none">A</text><text x="590" y="165" font-size="16" fill="#1f2937" stroke="none">B</text></svg></p>
+<button class="toggle" data-target="sol13">顯示詳解</button>
+<div class="sol" id="sol13"><h3>想法</h3><p>三條支路都跨在 A、B 之間。設 VAB 為未知數，對 A 節點寫電流守恆，一次解出。</p><h3>逐步推導</h3><p>設 \(V_{AB}=V\)，三支路電流（以流入 A 為正）總和為零：$$\frac{1.5-V}{3}+\frac{3.6-V}{3}+\frac{9.0-V}{6}=0$$ 乘以 6：\((1.5-V)\times2+(3.6-V)\times2+(9.0-V)=0\)，得 \(19.2=5V\)，$$V=3.84\ \mathrm{V}$$</p>
+<p class="answer">答：\(3.84\ \mathrm{V}\)（與原書解答一致）</p>
+<p class="trap"><strong>易錯點：</strong>V 比 1.5 V 與 3.6 V 都高，代表這兩顆電池其實被反向充電，電流方向與直覺相反，這是正常的。</p>
+<div class="sim"><strong>互動模擬</strong><canvas id="cv13" width="760" height="200"></canvas>
+<div class="ctrl"><label>第三支路電動勢 V <input type="range" id="s13e" min="3" max="15" step="0.5" value="9"><span id="s13ev"></span></label><span class="readout" id="out13"></span></div></div>
+</div></section>
+<section class="card"><h2>例十四｜安培計與伏特計的接法誤差</h2><p class="q">在「歐姆定律」實驗中，若安培計電阻為 \(5\,\Omega\)，伏特計電阻為 \(1000\,\Omega\)。(1) 如圖(一)之接法，安培計為 0.20 A，伏特計為 11 V，則待測電阻 R 之正確值為多少 \(\Omega\)？(2) 如圖(二)之接法，若安培計變為 0.21 A，則伏特計之讀數為多少 V？<svg viewBox="0 0 680 215" style="width:100%;height:auto;background:#fff;border:1px solid #e5e0d5;border-radius:8px" stroke="#334155" fill="none" stroke-width="2"><line x1="60" y1="70" x2="300" y2="70"/><circle cx="140" cy="70" r="22" fill="#fff" stroke="#334155"/><text x="132" y="77" font-size="18" fill="#1f2937" stroke="none">A</text><rect x="206" y="61" width="48" height="18" fill="#fff" stroke="#334155"/><text x="214" y="56" font-size="15">R</text><line x1="90" y1="70" x2="90" y2="150"/><line x1="270" y1="70" x2="270" y2="150"/><line x1="90" y1="150" x2="270" y2="150"/><circle cx="180" cy="150" r="22" fill="#fff" stroke="#334155"/><text x="172" y="157" font-size="18" fill="#1f2937" stroke="none">V</text><text x="150" y="195" font-size="16" fill="#1f2937" stroke="none">圖(一)</text><line x1="360" y1="70" x2="620" y2="70"/><circle cx="420" cy="70" r="22" fill="#fff" stroke="#334155"/><text x="412" y="77" font-size="18" fill="#1f2937" stroke="none">A</text><rect x="516" y="61" width="48" height="18" fill="#fff" stroke="#334155"/><text x="524" y="56" font-size="15">R</text><line x1="480" y1="70" x2="480" y2="150"/><line x1="600" y1="70" x2="600" y2="150"/><line x1="480" y1="150" x2="600" y2="150"/><circle cx="540" cy="150" r="22" fill="#fff" stroke="#334155"/><text x="532" y="157" font-size="18" fill="#1f2937" stroke="none">V</text><text x="510" y="195" font-size="16" fill="#1f2937" stroke="none">圖(二)</text></svg></p>
+<button class="toggle" data-target="sol14">顯示詳解</button>
+<div class="sol" id="sol14"><h3>想法</h3><p>關鍵是伏特計到底跨在誰的兩端。圖(一)跨安培計加 R，圖(二)只跨 R，但安培計讀到的是總電流。</p><h3>逐步推導</h3><p>(1) 圖(一)：\(11=0.20(5+R)\)，得 \(R=50\,\Omega\)。(2) 圖(二)：伏特計讀數設為 V，通過 R 的電流 \(V/50\)，通過伏特計的電流 \(V/1000\)，安培計讀總和：$$\frac{V}{50}+\frac{V}{1000}=0.21\Rightarrow V(0.021)=0.21\Rightarrow V=10\ \mathrm{V}$$</p>
+<p class="answer">答：(1) \(50\,\Omega\)；(2) \(10\ \mathrm{V}\)（與原書解答一致）</p>
+<p class="trap"><strong>易錯點：</strong>直接用 V/I 會得到 55 歐姆，那是把安培計內電阻也算進去了。</p>
+<div class="sim"><strong>互動模擬</strong><canvas id="cv14" width="760" height="200"></canvas>
+<div class="ctrl"><label>待測電阻 R (Ω) <input type="range" id="s14r" min="10" max="100" step="5" value="50"><span id="s14rv"></span></label><span class="readout" id="out14"></span></div></div>
+</div></section>
+<section class="card"><h2>例十五｜惠斯登電橋平衡</h2><p class="q">在電路圖中 V 及 A 分別為伏特計及安培計，R 為未知電阻。若伏特計讀數為零伏特，則安培計的讀數應為若干安培？<svg viewBox="0 0 680 205" style="width:100%;height:auto;background:#fff;border:1px solid #e5e0d5;border-radius:8px" stroke="#334155" fill="none" stroke-width="2"><line x1="120" y1="50" x2="540" y2="50"/><line x1="120" y1="170" x2="540" y2="170"/><line x1="120" y1="50" x2="120" y2="170"/><circle cx="120" cy="95" r="24" fill="#fff" stroke="#334155"/><text x="112" y="102" font-size="18" fill="#1f2937" stroke="none">A</text><text x="60" y="150" font-size="16" fill="#1f2937" stroke="none">9V</text><line x1="280" y1="50" x2="280" y2="170"/><rect x="271" y="63" width="18" height="44" fill="#fff" stroke="#334155"/><text x="294" y="90" font-size="15">R</text><rect x="271" y="118" width="18" height="44" fill="#fff" stroke="#334155"/><text x="294" y="145" font-size="15">25Ω</text><line x1="470" y1="50" x2="470" y2="170"/><rect x="461" y="63" width="18" height="44" fill="#fff" stroke="#334155"/><text x="484" y="90" font-size="15">10Ω</text><rect x="461" y="118" width="18" height="44" fill="#fff" stroke="#334155"/><text x="484" y="145" font-size="15">5Ω</text><line x1="280" y1="112" x2="470" y2="112"/><circle cx="375" cy="112" r="24" fill="#fff" stroke="#334155"/><text x="367" y="119" font-size="18" fill="#1f2937" stroke="none">V</text></svg></p>
+<button class="toggle" data-target="sol15">顯示詳解</button>
+<div class="sol" id="sol15"><h3>想法</h3><p>伏特計讀數為零，代表它兩端等電位，電橋平衡，兩邊分壓比例相同。</p><h3>逐步推導</h3><p>左邊中點電位比例與右邊相同：$$\frac{R}{25}=\frac{10}{5}=2\Rightarrow R=50\,\Omega$$ 左支路電阻 \(50+25=75\,\Omega\)，電流 \(9/75=0.12\ \mathrm{A}\)；右支路 \(10+5=15\,\Omega\)，電流 \(9/15=0.60\ \mathrm{A}\)。安培計在主幹道，讀總電流：$$I=0.12+0.60=0.72\ \mathrm{A}$$</p>
+<p class="answer">答：\(0.72\ \mathrm{A}\)（與原書解答一致）</p>
+<p class="trap"><strong>易錯點：</strong>伏特計為零不代表沒有電流，代表兩中點等電位。安培計讀的是兩支路總和。</p>
+<div class="sim"><strong>互動模擬</strong><canvas id="cv15" width="760" height="200"></canvas>
+<div class="ctrl"><label>未知電阻 R (Ω) <input type="range" id="s15r" min="10" max="100" step="5" value="50"><span id="s15rv"></span></label><span class="readout" id="out15"></span></div></div>
+</div></section>
+<div class="concept"><a class="navlink" href="../ch13-1-xiaomu/">← 回到 13-1 例一至例四</a></div>
+</main>
+<footer>小沐製作｜題目出處：廖寶瑾老師編《第十三章 電流》例五至例十五</footer>
+<script>
+document.querySelectorAll('button.toggle').forEach(function(b){b.addEventListener('click',function(){var el=document.getElementById(b.dataset.target);var open=el.classList.toggle('open');b.textContent=open?'隱藏詳解':'顯示詳解';});});
+function val(id){return parseFloat(document.getElementById(id).value);}
+function fmt(x,d){return x.toFixed(d===undefined?2:d);}
+var phase=0;
+function draw(id,text,speed){var cv=document.getElementById(id);if(!cv)return;var c=cv.getContext('2d');c.clearRect(0,0,760,200);
+c.strokeStyle='#334155';c.lineWidth=3;c.strokeRect(90,45,580,110);
+c.fillStyle='#b45309';for(var i=0;i<14;i++){var p=((i/14+phase*speed)%1);var x,y;var per=2*(580+110);var d=p*per;
+if(d<580){x=90+d;y=45;}else if(d<690){x=670;y=45+(d-580);}else if(d<1270){x=670-(d-690);y=155;}else{x=90;y=155-(d-1270);}
+c.beginPath();c.arc(x,y,6,0,7);c.fill();}
+c.fillStyle='#1f2937';c.font='20px sans-serif';c.textAlign='center';
+var lines=text.split('\n');lines.forEach(function(s,i){c.fillText(s,380,92+i*28);});}
+function upd(){
+ var m=val('s5m'),d=val('s5d'),r=val('s5r');var ratio=r*d/m;
+ document.getElementById('out5').textContent='RA/RB = '+fmt(ratio);
+ draw('cv5','RA : RB = '+fmt(ratio)+' : 1',0.15);
+ var rr=val('s6r'),ll=val('s6l');var Rr=ll/(rr*rr);
+ document.getElementById('out6').textContent='R1/R2='+fmt(Rr)+'，I1/I2='+fmt(1/Rr,3)+'，E1/E2='+fmt(1/ll);
+ draw('cv6','R1/R2 = '+fmt(Rr)+'\nI1/I2 = '+fmt(1/Rr,3),0.2);
+ var rb=val('s7r');var eq=(10*rb)/(10+rb);
+ document.getElementById('out7').textContent='圖(1) Rab = '+fmt(eq)+' Ω';
+ draw('cv7','圖(1) 等效電阻 = '+fmt(eq)+' Ω',0.2);
+ var r8=val('s8r'),n=Math.round(val('s8n'));var R=0;for(var i=0;i<n;i++){R=2*r8+(i===0?0:(r8*R)/(r8+R));}
+ document.getElementById('out8').textContent=n+' 節近似 '+fmt(R,3)+' Ω，極限 '+fmt((1+Math.sqrt(3))*r8,3)+' Ω';
+ draw('cv8',n+' 節：'+fmt(R,3)+' Ω\n無限節：'+fmt((1+Math.sqrt(3))*r8,3)+' Ω',0.15);
+ var v9=val('s9v'),conn=val('s9c')>0.5;var id9=conn?v9/6:v9/5;
+ document.getElementById('out9').textContent=(conn?'A、B相連':'未相連')+'，ID = '+fmt(id9)+' A';
+ draw('cv9','通過 D 點電流 = '+fmt(id9)+' A',id9/30);
+ var r3=val('s10r');var rp=(10*r3)/(10+r3);var i1=12/(10+rp);var vbc=12-i1*10;var i2=vbc/10,i3=vbc/r3;
+ document.getElementById('out10').textContent='I1='+fmt(i1)+'A，I2='+fmt(i2)+'A，I3='+fmt(i3)+'A，Vab='+fmt(i1*10)+'V';
+ draw('cv10','R3='+fmt(r3,0)+'Ω：I1='+fmt(i1)+'A，I2='+fmt(i2)+'A，I3='+fmt(i3)+'A',i1/3);
+ var mm=val('s11m'),vv=val('s11v');var di=mm*10*vv*0.5/220;
+ document.getElementById('out11').textContent='額外功率 '+fmt(mm*10*vv*0.5,0)+' W，ΔI = '+fmt(di)+' A';
+ draw('cv11','手扶梯上升中\nΔI = '+fmt(di)+' A',vv);
+ var vr=val('s12v');var ii=vr/4;var pm=40*ii-10*ii-ii*ii*(1+1+4+2);
+ document.getElementById('out12').textContent='I='+fmt(ii)+'A，馬達作功 '+fmt(pm)+' W，ε2 化學能 '+fmt(10*ii)+' W';
+ draw('cv12','I = '+fmt(ii)+' A\n馬達對外作功 = '+fmt(pm)+' W',ii/4);
+ var e3=val('s13e');var vab=(1.5/3+3.6/3+e3/6)/(1/3+1/3+1/6);
+ document.getElementById('out13').textContent='VAB = '+fmt(vab)+' V';
+ draw('cv13','VAB = '+fmt(vab)+' V',0.2);
+ var r14=val('s14r');var v1=0.2*(5+r14);var ia2=11/(r14+5);
+ document.getElementById('out14').textContent='圖(一) R='+fmt(r14,0)+'Ω 時 V='+fmt(v1,1)+'V（I=0.20A）';
+ draw('cv14','圖(一)：V = I(5+R) = '+fmt(v1,1)+' V',0.2);
+ var r15=val('s15r');var vl=9*25/(r15+25),vrr=9*5/15;var ia=9/(r15+25)+9/15;
+ document.getElementById('out15').textContent='伏特計 '+fmt(vl-vrr)+' V，安培計 '+fmt(ia,3)+' A'+(Math.abs(vl-vrr)<0.01?'（平衡）':'');
+ draw('cv15','伏特計 = '+fmt(vl-vrr)+' V\n安培計 = '+fmt(ia,3)+' A',ia);
+ document.querySelectorAll('input[type=range]').forEach(function(s){var sp=document.getElementById(s.id+'v');if(sp)sp.textContent=s.value;});
+}
+document.querySelectorAll('input[type=range]').forEach(function(s){s.addEventListener('input',upd);});
+setInterval(function(){phase=(phase+0.004)%1;upd();},60);upd();
+</script></body></html>
