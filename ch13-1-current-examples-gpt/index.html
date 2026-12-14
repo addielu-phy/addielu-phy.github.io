@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第十三章 13-1 電動勢與電流｜例題詳解與互動模擬（GPT版）</title>
+  <meta name="description" content="高中物理第十三章 13-1 電動勢與電流全四題例題（例一至例四）互動詳解與動態模擬：先讀題思考、點擊顯示詳解，搭配力圖、示意圖、Canvas 2D 物理模擬與 KaTeX 正規科學公式排版。作者：盧政良（GPT版）。">
+  <meta name="author" content="盧政良">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23164e87'/%3E%3Cpath d='M36 10L16 36h14l-4 18 22-28H34l2-16z' fill='%235eead4'/%3E%3C/svg%3E">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- KaTeX Scientific Math Typesetting -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Sticky Topbar -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="back-link" href="https://addielu-phy.github.io/works.html" title="返回 APG 全部作品">← APG 作品集</a>
+        <div class="brand-title">
+          <span class="doc-name">13-1 電動勢與電流<span class="hide-xs">｜例題互動詳解</span></span>
+          <span class="badge-gpt" title="本頁依要求註明 GPT 版">GPT 版</span>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <nav class="jump-nav" aria-label="例題快速跳轉">
+          <a class="jump-pill" href="#ex1">例一</a>
+          <a class="jump-pill" href="#ex2">例二</a>
+          <a class="jump-pill" href="#ex3">例三</a>
+          <a class="jump-pill" href="#ex4">例四</a>
+        </nav>
+        <button type="button" id="btn-toggle-all" class="btn-ghost" aria-pressed="false">全部展開詳解</button>
+        <button type="button" id="btn-theme" class="btn-ghost">🌙 深色模式</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <!-- Compact Hero Header -->
+    <section class="hero-card" aria-label="單元簡介">
+      <div class="hero-kicker">
+        <span>CH.13 ELECTRIC CURRENT &amp; CIRCUITS</span>
+        <span>·</span>
+        <span>SECTION 13-1</span>
+        <span>·</span>
+        <span>作者：盧政良｜GPT 版</span>
+      </div>
+      <h1>第十三章 13-1 電動勢與電流：全例題詳解與互動模擬</h1>
+      <p class="hero-lead">
+        依《第十三章 電流》第一節講義完整收錄<strong>【例一】至【例四】</strong>。每題預設僅顯示題目供先行思考，點選<strong>「顯示詳解」</strong>後即可在題目下方展開觀念分析、可操作之物理力圖／示意圖模擬動畫，以及符合科學文件規範的完整數學推導與量綱檢驗。
+      </p>
+      <div class="hero-meta-bar">
+        <div class="hero-chips">
+          <span class="chip">📘 參考講義：廖寶瑾老師編（2022）</span>
+          <span class="chip">🧪 4 組互動模擬動畫與力圖</span>
+          <span class="chip">∑ KaTeX 科學公式排版</span>
+          <span class="chip">🏷️ 版本註記：GPT 版</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collapsible Core Concept Reference (Closed by default so Example 1 is immediately prominent) -->
+    <details class="concept-details">
+      <summary class="concept-summary">
+        <span>📖 展開 13-1 核心觀念與公式速覽（講義【一】～【五】重點整理）</span>
+        <span class="chev">▼</span>
+      </summary>
+      <div class="concept-grid">
+        <div class="concept-box">
+          <h3>【一】電流成因與方向</h3>
+          <p>導體兩端存在<strong>電位差</strong> $\Rightarrow$ 內部產生<strong>電場</strong> $\vec{E}$ $\Rightarrow$ 驅動自由電荷定向運動。</p>
+          <p>規定<strong>正電荷</strong>移動方向為傳統電流 $I$ 之方向；負電荷移動反方向亦貢獻同向電流。</p>
+        </div>
+        <div class="concept-box">
+          <h3>【二】平均與瞬時電流</h3>
+          <p>平均電流：$$\bar{I} = \frac{\Delta Q}{\Delta t}$$</p>
+          <p>瞬時電流：$$I = \lim_{\Delta t \to 0}\frac{\Delta Q}{\Delta t} = \frac{\mathrm{d}Q}{\mathrm{d}t}$$</p>
+          <p>正負載子交會時：$\Delta Q = Q_{(+)} + Q_{(-)}$；單位 $1\,\mathrm{A} = 1\,\mathrm{C/s}$，$1\,\mathrm{mA}=10^{-3}\,\mathrm{A}$，$1\,\mu\mathrm{A}=10^{-6}\,\mathrm{A}$。</p>
+        </div>
+        <div class="concept-box">
+          <h3>【三】漂移速度 $v_d$</h3>
+          <p>單位體積自由電子數 $n$、截面積 $A$、電子電量 $e$：</p>
+          <p>$$I = \frac{\Delta Q}{\Delta t} = \frac{n \cdot A v_d \Delta t \cdot e}{\Delta t} = n e A v_d$$</p>
+        </div>
+        <div class="concept-box">
+          <h3>【四】【五】電池與電動勢 $\varepsilon$</h3>
+          <p>外電路電流由正極流向負極；電池內部由化學能作功將正電荷由負極推向正極。</p>
+          <p>$$\varepsilon = \frac{\Delta U}{Q} = \frac{W}{Q} \quad \left(1\,\mathrm{V} = 1\,\mathrm{J/C}\right)$$</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- Examples Container -->
+    <div class="examples-list">
+
+      <!-- =====================================================================
+           EXAMPLE 1
+           ===================================================================== -->
+      <article id="ex1" class="example-card">
+        <div class="problem-section">
+          <div class="problem-header">
+            <div class="problem-id-group">
+              <span class="ex-badge">【例一】</span>
+              <span class="ex-topic">雙向帶電粒子交會 · 電流疊加</span>
+            </div>
+            <span class="ex-source-page">講義 電流-2</span>
+          </div>
+
+          <div class="problem-statement">
+            在一加甚高電壓的氫氣放電管中，若每秒有 $4 \times 10^{18}$ 個電子和 $3.5 \times 10^{18}$ 個質子交會通過管中某一截面，則管中電流為多少安培？
+          </div>
+
+          <div class="problem-footer">
+            <span class="problem-hint">💡 思考提示：電子與質子在電場中向相反方向移動，兩者形成的電流會抵消還是相加？</span>
+            <button type="button" class="btn-toggle-solution" aria-expanded="false" aria-controls="sol-ex1">
+              <span class="btn-label">顯示詳解</span>
+              <span class="btn-icon" aria-hidden="true">▼</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sol-ex1" class="solution-panel" hidden>
+          <!-- Concept Strategy -->
+          <section class="sol-block">
+            <h2 class="sol-heading"><span class="step-tag">STEP 1</span> 核心觀念與物理模型</h2>
+            <p>
+              高電壓在氫氣放電管內建立由高電位（正極 $+$）指向低電位（負極 $-$）的電場 $\vec{E}$。氫氣被游離成帶正電的<strong>質子（$p^+$，電量 $+e$）</strong>與帶負電的<strong>電子（$e^-$，電量 $-e$）</strong>：
+            </p>
+            <ul>
+              <li>質子受靜電力 $\vec{F}_+ = +e\vec{E}$，順著電場方向移動，所形成的傳統電流 $I_+$ <strong>與 $\vec{E}$ 同向</strong>。</li>
+              <li>電子受靜電力 $\vec{F}_- = -e\vec{E}$，逆著電場方向移動；依電流定義，負電荷逆向運動等效於正電荷順向運動，故電子所形成的傳統電流 $I_-$ <strong>亦與 $\vec{E}$ 同向</strong>！</li>
+              <li>因此兩股帶電粒子「交會通過」同一截面時，對總電流的貢獻方向完全一致，<strong>必須相加（$\Delta Q = Q_{(+)} + Q_{(-)}$）</strong>，不可相減。</li>
+            </ul>
+          </section>
+
+          <!-- Interactive Simulation 1 -->
+          <section class="sim-stage" aria-label="例一互動模擬">
+            <div class="sim-header">
+              <h2 class="sim-title"><span class="sim-badge">互動模擬 &amp; 力圖</span> 氫氣放電管雙向粒子交會與電流向量</h2>
+              <div class="sim-toolbar">
+                <button type="button" id="ex1-play" class="sim-btn primary">暫停模擬</button>
+                <button type="button" id="ex1-reset" class="sim-btn">重設為題目數據</button>
+              </div>
+            </div>
+
+            <div class="canvas-frame">
+              <canvas id="canvas-ex1" class="sim-canvas" aria-label="氫氣放電管質子與電子交會動畫"></canvas>
+            </div>
+
+            <div class="readout-strip">
+              <div class="readout-box">
+                <div class="readout-label">質子貢獻電流 $I_+$</div>
+                <div class="readout-num" id="ex1-r-iplus">0.56 A (→)</div>
+              </div>
+              <div class="readout-box">
+                <div class="readout-label">電子貢獻電流 $I_-$</div>
+                <div class="readout-num" id="ex1-r-iminus">0.64 A (→)</div>
+              </div>
+              <div class="readout-box highlight">
+                <div class="readout-label">放電管總電流 $I = I_+ + I_-$</div>
+                <div class="readout-num" id="ex1-r-itotal">1.20 A (→)</div>
+              </div>
+            </div>
+
+            <div class="sim-controls-grid">
+              <div class="control-item">
+                <label for="ex1-ne"><span class="ctrl-title">每秒通過電子數 $N_e$</span><span class="control-val" id="ex1-ne-val">4.0 × 10¹⁸ /s</span></label>
+                <input id="ex1-ne" type="range" min="0" max="10" step="0.5" value="4.0">
+              </div>
+              <div class="control-item">
+                <label for="ex1-np"><span class="ctrl-title">每秒通過質子數 $N_p$</span><span class="control-val" id="ex1-np-val">3.5 × 10¹⁸ /s</span></label>
+                <input id="ex1-np" type="range" min="0" max="10" step="0.5" value="3.5">
+              </div>
+              <div class="control-item" style="justify-content: center;">
+                <label class="control-check">
+                  <input id="ex1-vectors" type="checkbox" checked>
+                  <span>顯示電場、靜電力 $\vec{F}$ 與電流方向力圖</span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <!-- Derivation -->
+          <section class="sol-block">
+            <h2 class="sol-heading"><span class="step-tag">STEP 2</span> 正規科學分步推導</h2>
+            <table class="var-table">
+              <thead>
+                <tr>
+                  <th>物理量符號</th>
+                  <th>物理意義</th>
+                  <th>題目數值與單位</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>$N_e$</td>
+                  <td>時間 $\Delta t = 1\,\mathrm{s}$ 內通過截面之電子個數</td>
+                  <td>$4 \times 10^{18}$</td>
+                </tr>
+                <tr>
+                  <td>$N_p$</td>
+                  <td>時間 $\Delta t = 1\,\mathrm{s}$ 內通過截面之質子個數</td>
+                  <td>$3.5 \times 10^{18}$</td>
+                </tr>
+                <tr>
+                  <td>$e$</td>
+                  <td>基本電荷量（電子與質子之帶電量值）</td>
+                  <td>$1.6 \times 10^{-19}\,\mathrm{C}$</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="derivation-steps">
+              <div class="deriv-step">
+                <div class="deriv-step-title">1. 建立正負電荷同向貢獻之總電量公式</div>
+                <div class="eq-display">
+                  $$\Delta Q = Q_{(+)} + Q_{(-)} = N_p e + N_e e = (N_p + N_e)\,e$$
+                  <span class="eq-num">(1.1)</span>
+                </div>
+              </div>
+
+              <div class="deriv-step">
+                <div class="deriv-step-title">2. 代入數值計算 $\Delta t = 1\,\mathrm{s}$ 內通過之總電量</div>
+                <div class="eq-display">
+                  $$\Delta Q = \left(3.5 \times 10^{18} + 4 \times 10^{18}\right) \times 1.6 \times 10^{-19}\,\mathrm{C} = \left(7.5 \times 10^{18}\right) \times \left(1.6 \times 10^{-19}\,\mathrm{C}\right) = 1.2\,\mathrm{C}$$
+                  <span class="eq-num">(1.2)</span>
+                </div>
+              </div>
+
+              <div class="deriv-step">
+                <div class="deriv-step-title">3. 由電流定義計算管中電流強度</div>
+                <div class="eq-display">
+                  $$I = \frac{\Delta Q}{\Delta t} = \frac{1.2\,\mathrm{C}}{1\,\mathrm{s}} = 1.2\,\mathrm{A}$$
+                  <span class="eq-num">(1.3)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="unit-check">
+              <strong>單位與合理性檢驗：</strong>$[\Delta Q / \Delta t] = \mathrm{C \cdot s^{-1}} = \mathrm{A}$。分開核算：$I_+ = 3.5\times 10^{18}\times 1.6\times 10^{-19} = 0.56\,\mathrm{A}$，$I_- = 4.0\times 10^{18}\times 1.6\times 10^{-19} = 0.64\,\mathrm{A}$，合計 $0.56 + 0.64 = 1.20\,\mathrm{A}$，與原講義解答完全吻合。
+            </div>
+          </section>
+
+          <!-- Final Answer -->
+          <div class="answer-box">
+            <span class="answer-label">最終答案（與原講義核對一致）</span>
+            <span class="answer-value">$I = 1.2\,\mathrm{A}$（1.2 安培）</span>
+          </div>
+
+          <!-- Misconceptions -->
+          <div class="pitfall-box">
+            <strong>⚠️ 常見陷阱與延伸思考</strong>
+            <ul>
+              <li><strong>陷阱一（誤把正負載子相減）：</strong>若誤算 $|4 - 3.5| \times 10^{18} \times e = 0.08\,\mathrm{A}$，是因為忽略了「負電荷反向運動等價於正電荷正向運動」。只有當正、負離子沿<strong>相同方向</strong>漂移時（例如高速離子束同向發射）才會相減！</li>
+              <li><strong>陷阱二（多價離子變形題）：</strong>若題目改為電解液中 $\mathrm{Cu}^{2+}$（帶 $+2e$）與 $\mathrm{SO}_4^{2-}$（帶 $-2e$）交會，公式須改寫為 $\Delta Q = (2 N_{\mathrm{Cu}^{2+}} + 2 N_{\mathrm{SO}_4^{2-}})\,e$，切記乘上各離子之價數。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- =====================================================================
+           EXAMPLE 2
+           ===================================================================== -->
+      <article id="ex2" class="example-card">
+        <div class="problem-section">
+          <div class="problem-header">
+            <div class="problem-id-group">
+              <span class="ex-badge">【例二】</span>
+              <span class="ex-topic">變電流 · $I\text{-}t$ 圖面積與定積分</span>
+            </div>
+            <span class="ex-source-page">講義 電流-3</span>
+          </div>
+
+          <div class="problem-statement">
+            已知一導線中，電流（安培）及時間（秒）關係為 $I = \dfrac{4 + t}{5}$，則 $0$ 至 $5$ 秒內所流過的總電量為多少庫侖？
+          </div>
+
+          <div class="problem-footer">
+            <span class="problem-hint">💡 思考提示：電流隨時間改變，不能直接套用 $Q = I t$！想想 $I\text{-}t$ 函數圖形下的面積代表什麼？</span>
+            <button type="button" class="btn-toggle-solution" aria-expanded="false" aria-controls="sol-ex2">
+              <span class="btn-label">顯示詳解</span>
+              <span class="btn-icon" aria-hidden="true">▼</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sol-ex2" class="solution-panel" hidden>
+          <section class="sol-block">
+            <h2 class="sol-heading"><span class="step-tag">STEP 1</span> 核心觀念與解題策略</h2>
+            <p>
+              由瞬時電流定義 $I(t) = \dfrac{\mathrm{d}Q}{\mathrm{d}t}$，在極短時間 $\mathrm{d}t$ 內流過的微小電量為 $\mathrm{d}Q = I(t)\,\mathrm{d}t$，幾何上即為 $I\text{-}t$ 圖形下寬度為 $\mathrm{d}t$、高度為 $I(t)$ 的微小矩形面積。將 $t = 0$ 至 $t = 5\,\mathrm{s}$ 的所有微小電量累加起來：
+            </p>
+            <div class="eq-display">
+              $$Q = \int_{t_1}^{t_2} I(t)\,\mathrm{d}t = \text{（}I\text{-}t\text{ 曲線與時間軸所圍之面積）}$$
+              <span class="eq-num">(2.1)</span>
+            </div>
+            <p>
+              本題 $I(t) = \dfrac{4+t}{5} = 0.8 + 0.2t$ 為<strong>一次線性函數</strong>（斜直線），故可同時用高中最直覺的<strong>梯形面積法</strong>，或以微積分<strong>定積分法</strong>直接求解，兩者結果完全等價！
+            </p>
+          </section>
+
+          <!-- Interactive Simulation 2 -->
+          <section class="sim-stage" aria-label="例二互動模擬">
+            <div class="sim-header">
+              <h2 class="sim-title"><span class="sim-badge">互動圖表 &amp; 模擬</span> $I\text{-}t$ 梯形面積、黎曼分割與導線電量累積</h2>
+              <div class="sim-toolbar">
+                <button type="button" id="ex2-play" class="sim-btn primary">暫停掃描</button>
+                <button type="button" id="ex2-reset" class="sim-btn">重設為 0→5 s</button>
+              </div>
+            </div>
+
+            <div class="canvas-frame">
+              <canvas id="canvas-ex2" class="sim-canvas" aria-label="I-t 關係圖面積與導線電量累積動態圖"></canvas>
+            </div>
+
+            <div class="readout-strip">
+              <div class="readout-box">
+                <div class="readout-label">此刻瞬時電流 $I(t)$</div>
+                <div class="readout-num" id="ex2-r-it">1.80 A</div>
+              </div>
+              <div class="readout-box highlight">
+                <div class="readout-label">已流過總電量 $Q(t)$</div>
+                <div class="readout-num" id="ex2-r-qt">6.50 C</div>
+              </div>
+              <div class="readout-box">
+                <div class="readout-label">區間平均電流 $\bar{I} = Q/t$</div>
+                <div class="readout-num" id="ex2-r-iavg">1.30 A</div>
+              </div>
+            </div>
+
+            <div class="sim-controls-grid">
+              <div class="control-item">
+                <label for="ex2-tend"><span class="ctrl-title">終止時間 $t_2$</span><span class="control-val" id="ex2-tend-val">0 → 5.0 s</span></label>
+                <input id="ex2-tend" type="range" min="1" max="6" step="0.5" value="5.0">
+              </div>
+              <div class="control-item">
+                <label for="ex2-slices"><span class="ctrl-title">黎曼分割矩形數 $N$</span><span class="control-val" id="ex2-slices-val">10 等分</span></label>
+                <input id="ex2-slices" type="range" min="2" max="40" step="1" value="10">
+              </div>
+              <div class="control-item" style="justify-content: center;">
+                <label class="control-check">
+                  <input id="ex2-riemann" type="checkbox">
+                  <span>疊加顯示黎曼分割矩形 $\sum I(t_i)\Delta t$</span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <!-- Derivation -->
+          <section class="sol-block">
+            <h2 class="sol-heading"><span class="step-tag">STEP 2</span> 雙軌正規推導（幾何梯形法 vs. 定積分法）</h2>
+            <div class="derivation-steps">
+              <div class="deriv-step">
+                <div class="deriv-step-title">方法一：幾何圖形（梯形面積法，高中首選）</div>
+                <p>先求出起點 $t = 0\,\mathrm{s}$ 與終點 $t = 5\,\mathrm{s}$ 的電流值：</p>
+                <div class="eq-display">
+                  $$I(0) = \frac{4 + 0}{5} = 0.8\,\mathrm{A}, \qquad I(5) = \frac{4 + 5}{5} = 1.8\,\mathrm{A}$$
+                  <span class="eq-num">(2.2)</span>
+                </div>
+                <p>因為 $I(t)$ 為線性函數，曲線下在 $[0, 5]$ 區間圍成一直角梯形（上底 $0.8\,\mathrm{A}$、下底 $1.8\,\mathrm{A}$、高 $5\,\mathrm{s}$）：</p>
+                <div class="eq-display">
+                  $$Q = \frac{\left[\,I(0) + I(5)\,\right] \times \Delta t}{2} = \frac{(0.8 + 1.8)\,\mathrm{A} \times 5\,\mathrm{s}}{2} = \frac{2.6 \times 5}{2}\,\mathrm{C} = 6.5\,\mathrm{C}$$
+                  <span class="eq-num">(2.3)</span>
+                </div>
+              </div>
+
+              <div class="deriv-step">
+                <div class="deriv-step-title">方法二：微積分定積分法（通用於任意函數 $I(t)$）</div>
+                <div class="eq-display">
+                  $$Q = \int_{0}^{5} \frac{4 + t}{5}\,\mathrm{d}t = \frac{1}{5}\left[\,4t + \frac{1}{2}t^2\,\right]_{0}^{5} = \frac{1}{5}\left(20 + \frac{25}{2}\right) = \frac{32.5}{5} = 6.5\,\mathrm{C}$$
+                  <span class="eq-num">(2.4)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="unit-check">
+              <strong>平均電流快速檢核：</strong>線性變化量的平均值等於端點算術平均，$\bar{I} = \dfrac{0.8 + 1.8}{2} = 1.3\,\mathrm{A}$，故總電量 $Q = \bar{I}\,\Delta t = 1.3\,\mathrm{A} \times 5\,\mathrm{s} = 6.5\,\mathrm{C}$，單位 $\mathrm{A \cdot s = C}$ 正確無誤。
+            </div>
+          </section>
+
+          <div class="answer-box">
+            <span class="answer-label">最終答案（與原講義核對一致）</span>
+            <span class="answer-value">$Q = 6.5\,\mathrm{C}$（6.5 庫侖）</span>
+          </div>
+
+          <div class="pitfall-box">
+            <strong>⚠️ 常見陷阱與延伸思考</strong>
+            <ul>
+              <li><strong>陷阱一（誤代入終點電流）：</strong>若直接拿 $I(5) = 1.8\,\mathrm{A}$ 乘以 $5\,\mathrm{s}$ 會算出 $9.0\,\mathrm{C}$，這相當於取了整個大矩形而忽略前段電流較小。</li>
+              <li><strong>陷阱二（非線性函數不可用梯形法）：</strong>只有 $I(t)$ 為一次線性函數時才可用 $\bar{I} = \frac{I_1+I_2}{2}$；若題目改為 $I(t) = 2t^2$ 或正弦交流電 $I_0 \sin(\omega t)$，就必須使用定積分 $Q = \int I(t)\,\mathrm{d}t$。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- =====================================================================
+           EXAMPLE 3
+           ===================================================================== -->
+      <article id="ex3" class="example-card">
+        <div class="problem-section">
+          <div class="problem-header">
+            <div class="problem-id-group">
+              <span class="ex-badge">【例三】</span>
+              <span class="ex-topic">氫原子軌道 · 庫侖力＝向心力 · 等效電流</span>
+            </div>
+            <span class="ex-source-page">講義 電流-3</span>
+          </div>
+
+          <div class="problem-statement">
+            氫原子中，若電子電量為 $e$，質量為 $m$，軌道半徑 $r$，則電子運轉所形成的電流大小？
+          </div>
+
+          <div class="problem-footer">
+            <span class="problem-hint">💡 思考提示：電子每繞一圈（時間 $T$）通過軌道上任一點一次，故 $I = e/T$。如何從靜電力求週期 $T$？</span>
+            <button type="button" class="btn-toggle-solution" aria-expanded="false" aria-controls="sol-ex3">
+              <span class="btn-label">顯示詳解</span>
+              <span class="btn-icon" aria-hidden="true">▼</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sol-ex3" class="solution-panel" hidden>
+          <section class="sol-block">
+            <h2 class="sol-heading"><span class="step-tag">STEP 1</span> 核心觀念與受力分析</h2>
+            <p>
+              在古典（波耳）氫原子模型中，質量為 $m$、帶電量為 $-e$ 的電子繞原子核（質子，帶電量 $+e$）作半徑為 $r$ 的<strong>等速圓周運動</strong>：
+            </p>
+            <ul>
+              <li><strong>力學橋樑：</strong>質子與電子間的<strong>庫侖靜電引力</strong> $F_e = \dfrac{k e^2}{r^2}$ 即為提供電子圓周運動所需的<strong>向心力</strong> $F_c = m \dfrac{4\pi^2 r}{T^2}$。</li>
+              <li><strong>電流橋樑：</strong>電子每繞行一圈（歷時一個週期 $T$），恰好有電量 $e$ 通過軌道上任意一個固定截面，因此等效環形電流大小為 $I = \dfrac{e}{T} = e f$（方向與電子繞行方向<strong>相反</strong>）。</li>
+            </ul>
+          </section>
+
+          <!-- Interactive Simulation 3 -->
+          <section class="sim-stage" aria-label="例三互動模擬">
+            <div class="sim-header">
+              <h2 class="sim-title"><span class="sim-badge">互動模擬 &amp; 力圖</span> 氫原子電子軌道力圖（$\vec{F}_e = \vec{F}_c$）與等效環形電流</h2>
+              <div class="sim-toolbar">
+                <button type="button" id="ex3-play" class="sim-btn primary">暫停運轉</button>
+                <button type="button" id="ex3-reset" class="sim-btn">重設為基態 $r_1$</button>
+              </div>
+            </div>
+
+            <div class="canvas-frame">
+              <canvas id="canvas-ex3" class="sim-canvas" aria-label="氫原子電子繞核運動力圖與等效電流模擬"></canvas>
+            </div>
+
+            <div class="readout-strip">
+              <div class="readout-box">
+                <div class="readout-label">電子切線速率 $v$</div>
+                <div class="readout-num" id="ex3-r-v">2.19 × 10⁶ m/s</div>
+              </div>
+              <div class="readout-box">
+                <div class="readout-label">軌道週期 $T$</div>
+                <div class="readout-num" id="ex3-r-T">1.52 × 10⁻¹⁶ s</div>
+              </div>
+              <div class="readout-box highlight">
+                <div class="readout-label">等效電流 $I = e/T$（基態實算）</div>
+                <div class="readout-num" id="ex3-r-I">1.054 mA</div>
+              </div>
+            </div>
+
+            <div class="sim-controls-grid">
+              <div class="control-item">
+                <label for="ex3-r"><span class="ctrl-title">軌道半徑倍率 $r / r_1$</span><span class="control-val" id="ex3-r-val">1.00 r₁</span></label>
+                <input id="ex3-r" type="range" min="0.5" max="2.5" step="0.05" value="1.0">
+              </div>
+              <div class="control-item" style="justify-content: center;">
+                <label class="control-check">
+                  <input id="ex3-vectors" type="checkbox" checked>
+                  <span>顯示靜電力 $\vec{F}_e$ 與切線速度 $\vec{v}$ 力圖</span>
+                </label>
+              </div>
+              <div class="control-item" style="justify-content: center;">
+                <label class="control-check">
+                  <input id="ex3-ring" type="checkbox" checked>
+                  <span>顯示順時針等效電流環 $I$</span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <!-- Derivation -->
+          <section class="sol-block">
+            <h2 class="sol-heading"><span class="step-tag">STEP 2</span> 正規符號推導與量綱檢驗</h2>
+            <div class="derivation-steps">
+              <div class="deriv-step">
+                <div class="deriv-step-title">1. 列寫圓周運動動力學方程式（庫侖引力 ＝ 向心力）</div>
+                <div class="eq-display">
+                  $$F_e = F_c \implies \frac{k e^2}{r^2} = m\,\frac{4\pi^2 r}{T^2}$$
+                  <span class="eq-num">(3.1)</span>
+                </div>
+              </div>
+
+              <div class="deriv-step">
+                <div class="deriv-step-title">2. 解出電子繞行一圈之週期 $T$</div>
+                <div class="eq-display">
+                  $$T^2 = \frac{4\pi^2 m r^3}{k e^2} \implies T = \sqrt{\frac{4\pi^2 m r^3}{k e^2}} = 2\pi \sqrt{\frac{m r^3}{k e^2}}$$
+                  <span class="eq-num">(3.2)</span>
+                </div>
+              </div>
+
+              <div class="deriv-step">
+                <div class="deriv-step-title">3. 代入等效電流定義 $I = \dfrac{e}{T}$ 並將 $e$ 移入根號整理</div>
+                <div class="eq-display">
+                  $$I = \frac{e}{T} = e \sqrt{\frac{k e^2}{4\pi^2 m r^3}} = \sqrt{\frac{k e^4}{4\pi^2 m r^3}}$$
+                  <span class="eq-num">(3.3)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="unit-check">
+              <strong>嚴格量綱檢驗（Dimensional Analysis）：</strong><br>
+              庫侖常數單位 $[k] = \mathrm{N\cdot m^2 \cdot C^{-2}} = \mathrm{kg\cdot m^3 \cdot s^{-2} \cdot C^{-2}}$。代入根號內：
+              $$\left[\frac{k e^4}{m r^3}\right] = \frac{(\mathrm{kg\cdot m^3\cdot s^{-2}\cdot C^{-2}})\cdot \mathrm{C^4}}{\mathrm{kg}\cdot \mathrm{m^3}} = \frac{\mathrm{C^2}}{\mathrm{s^2}} = \mathrm{A^2} \implies \left[\sqrt{\frac{k e^4}{4\pi^2 m r^3}}\right] = \mathrm{A} \quad \checkmark$$
+              此外，若代入波耳氫原子基態半徑 $r_1 \approx 5.29 \times 10^{-11}\,\mathrm{m}$，可得單一電子的等效電流高達 $I_1 \approx 1.05\,\mathrm{mA}$（豪安級）！
+            </div>
+          </section>
+
+          <div class="answer-box">
+            <span class="answer-label">最終答案（與原講義核對一致）</span>
+            <span class="answer-value">$I = \sqrt{\dfrac{k e^4}{4\pi^2 m r^3}}$</span>
+          </div>
+
+          <div class="pitfall-box">
+            <strong>⚠️ 常見陷阱與延伸思考</strong>
+            <ul>
+              <li><strong>陷阱一（$e$ 移入根號忘記平方）：</strong>$e \sqrt{\frac{ke^2}{4\pi^2 mr^3}}$ 移入根號時 $e$ 要變成 $e^2$，與原本的 $e^2$ 相乘得 $e^4$，而非 $e^3$！</li>
+              <li><strong>延伸比較（波耳能階與電流比例）：</strong>由 (3.3) 可見 $I \propto r^{-3/2}$。在波耳氫原子模型中，第 $n$ 軌道的半徑 $r_n \propto n^2$，因此等效電流滿足 $I_n \propto (n^2)^{-3/2} = n^{-3}$（第 2 軌道電流僅為基態的 $1/8$）。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- =====================================================================
+           EXAMPLE 4
+           ===================================================================== -->
+      <article id="ex4" class="example-card">
+        <div class="problem-section">
+          <div class="problem-header">
+            <div class="problem-id-group">
+              <span class="ex-badge">【例四】</span>
+              <span class="ex-topic">$\alpha$ 射線粒子束 · 線密度與多餘條件辨析</span>
+            </div>
+            <span class="ex-source-page">講義 電流-3</span>
+          </div>
+
+          <div class="problem-statement">
+            速率為 $1.2 \times 10^7\,\mathrm{m/s}$ 的 $\alpha$ 射線，每公尺內有 $2.5 \times 10^7$ 個 $\alpha$ 粒子，則此射線構成的電流為多少？（$\alpha$ 粒子質量為 $\dfrac{20}{3} \times 10^{-27}\,\mathrm{kg}$）
+          </div>
+
+          <div class="problem-footer">
+            <span class="problem-hint">💡 思考提示：$\alpha$ 粒子是氦原子核 ${}^{4}_{2}\mathrm{He}^{2+}$，帶多少基本電荷？另外，題末給的「質量」真的用得到嗎？</span>
+            <button type="button" class="btn-toggle-solution" aria-expanded="false" aria-controls="sol-ex4">
+              <span class="btn-label">顯示詳解</span>
+              <span class="btn-icon" aria-hidden="true">▼</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sol-ex4" class="solution-panel" hidden>
+          <section class="sol-block">
+            <h2 class="sol-heading"><span class="step-tag">STEP 1</span> 核心觀念與解題策略</h2>
+            <p>
+              本題是講義【三】漂移速度公式 $I = n e A v_d$ 的一維粒子束變體，也是測驗<strong>辨識關鍵物理量與干擾條件</strong>的經典好題：
+            </p>
+            <ul>
+              <li><strong>認清 $\alpha$ 粒子帶電量：</strong>$\alpha$ 粒子即氦原子核（${}^{4}_{2}\mathrm{He}^{2+}$），含有 2 個質子與 2 個中子，故單顆粒子的電荷量為 $q_\alpha = +2e = 3.2 \times 10^{-19}\,\mathrm{C}$。</li>
+              <li><strong>掃掠長度模型：</strong>在時間 $\Delta t$ 內，位於觀測截面 $A$ 上游距離 $L = v\,\Delta t$ 範圍內的所有 $\alpha$ 粒子都會通過截面。已知線個數密度（每公尺粒子數）為 $\lambda_N = 2.5 \times 10^7\,\mathrm{m}^{-1}$，則通過的粒子總數 $N = \lambda_N (v\,\Delta t)$。</li>
+              <li><strong>識破多餘條件：</strong>題目括號所給的「$\alpha$ 粒子質量 $m_\alpha = \frac{20}{3}\times 10^{-27}\,\mathrm{kg}$」只決定粒子動能 $K = \frac{1}{2}m_\alpha v^2$，在已知速率 $v$ 的情況下，<strong>與電流大小完全無關</strong>（命題干擾條件）！</li>
+            </ul>
+          </section>
+
+          <!-- Interactive Simulation 4 -->
+          <section class="sim-stage" aria-label="例四互動模擬">
+            <div class="sim-header">
+              <h2 class="sim-title"><span class="sim-badge">互動模擬 &amp; 實測</span> $\alpha$ 射線粒子束掃掠長度 $L = v\Delta t$ 與質量無關性驗證</h2>
+              <div class="sim-toolbar">
+                <button type="button" id="ex4-play" class="sim-btn primary">暫停粒子束</button>
+                <button type="button" id="ex4-reset" class="sim-btn">重設為題目數據</button>
+              </div>
+            </div>
+
+            <div class="canvas-frame">
+              <canvas id="canvas-ex4" class="sim-canvas" aria-label="α射線粒子束電流模擬與微安培計"></canvas>
+            </div>
+
+            <div class="readout-strip">
+              <div class="readout-box">
+                <div class="readout-label">每秒通過粒子數 $\lambda_N v$</div>
+                <div class="readout-num" id="ex4-r-rate">3.00 × 10¹⁴ 個/s</div>
+              </div>
+              <div class="readout-box highlight">
+                <div class="readout-label">粒子束電流 $I = 2e\,\lambda_N v$</div>
+                <div class="readout-num" id="ex4-r-I">96.0 μA</div>
+              </div>
+              <div class="readout-box distractor">
+                <div class="readout-label">單顆粒子動能 $K = \frac{1}{2}m_\alpha v^2$</div>
+                <div class="readout-num" id="ex4-r-ke">3.00 MeV (不影響 I)</div>
+              </div>
+            </div>
+
+            <div class="sim-controls-grid">
+              <div class="control-item">
+                <label for="ex4-v"><span class="ctrl-title">粒子速率 $v$</span><span class="control-val" id="ex4-v-val">1.2 × 10⁷ m/s</span></label>
+                <input id="ex4-v" type="range" min="0.2" max="3.0" step="0.1" value="1.2">
+              </div>
+              <div class="control-item">
+                <label for="ex4-lam"><span class="ctrl-title">線個數密度 $\lambda_N$</span><span class="control-val" id="ex4-lam-val">2.5 × 10⁷ 個/m</span></label>
+                <input id="ex4-lam" type="range" min="0.5" max="5.0" step="0.1" value="2.5">
+              </div>
+              <div class="control-item">
+                <label for="ex4-mass"><span class="ctrl-title">🧪 干擾實測：質量 $m_\alpha$</span><span class="control-val" id="ex4-mass-val">1.0× (6.67×10⁻²⁷ kg)</span></label>
+                <input id="ex4-mass" type="range" min="0.5" max="3.0" step="0.1" value="1.0">
+              </div>
+            </div>
+          </section>
+
+          <!-- Derivation -->
+          <section class="sol-block">
+            <h2 class="sol-heading"><span class="step-tag">STEP 2</span> 正規科學分步推導</h2>
+            <table class="var-table">
+              <thead>
+                <tr>
+                  <th>物理量符號</th>
+                  <th>物理意義</th>
+                  <th>數值與單位</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>$v$</td>
+                  <td>$\alpha$ 射線粒子行進速率</td>
+                  <td>$1.2 \times 10^7\,\mathrm{m/s}$</td>
+                </tr>
+                <tr>
+                  <td>$\lambda_N$</td>
+                  <td>單位長度內之 $\alpha$ 粒子個數（線個數密度）</td>
+                  <td>$2.5 \times 10^7\,\mathrm{m}^{-1}$</td>
+                </tr>
+                <tr>
+                  <td>$q_\alpha$</td>
+                  <td>單顆 $\alpha$ 粒子（${}^{4}_{2}\mathrm{He}^{2+}$）帶電量</td>
+                  <td>$+2e = 3.2 \times 10^{-19}\,\mathrm{C}$</td>
+                </tr>
+                <tr>
+                  <td>$m_\alpha$</td>
+                  <td>$\alpha$ 粒子質量（<strong>多餘干擾條件</strong>）</td>
+                  <td>$\dfrac{20}{3} \times 10^{-27}\,\mathrm{kg}$（不參與 $I$ 運算）</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="derivation-steps">
+              <div class="deriv-step">
+                <div class="deriv-step-title">1. 由掃掠長度建立粒子束電流通式</div>
+                <p>在時間 $\Delta t$ 內，長度為 $L = v\,\Delta t$ 之粒子束全數通過截面，其總電量為 $\Delta Q = N q_\alpha = (\lambda_N v\,\Delta t)(2e)$，故：</p>
+                <div class="eq-display">
+                  $$I = \frac{\Delta Q}{\Delta t} = \frac{\lambda_N \cdot (v\,\Delta t) \cdot (2e)}{\Delta t} = 2e\,\lambda_N v$$
+                  <span class="eq-num">(4.1)</span>
+                </div>
+              </div>
+
+              <div class="deriv-step">
+                <div class="deriv-step-title">2. 代入數值計算並換算為微安培（$\mu\mathrm{A}$）</div>
+                <div class="eq-display">
+                  $$I = \left(2 \times 1.6 \times 10^{-19}\,\mathrm{C}\right) \times \left(2.5 \times 10^7\,\mathrm{m}^{-1}\right) \times \left(1.2 \times 10^7\,\mathrm{m/s}\right)$$
+                  <span class="eq-num">(4.2)</span>
+                </div>
+                <div class="eq-display">
+                  $$I = \left(3.2 \times 10^{-19}\right) \times \left(3.0 \times 10^{14}\right)\,\mathrm{A} = 9.6 \times 10^{-5}\,\mathrm{A} = 96 \times 10^{-6}\,\mathrm{A} = 96\,\mu\mathrm{A}$$
+                  <span class="eq-num">(4.3)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="unit-check">
+              <strong>單位與延伸檢驗：</strong>$[q_\alpha \cdot \lambda_N \cdot v] = \mathrm{C} \cdot \mathrm{m}^{-1} \cdot (\mathrm{m \cdot s^{-1}}) = \mathrm{C \cdot s^{-1}} = \mathrm{A}$。若延伸追問「這束 $\alpha$ 射線的粒子動能為何？」則才會用到質量：$K = \frac{1}{2}\left(\frac{20}{3}\times 10^{-27}\right)(1.2\times 10^7)^2 = 4.8\times 10^{-13}\,\mathrm{J} = 3.0\,\mathrm{MeV}$。
+            </div>
+          </section>
+
+          <div class="answer-box">
+            <span class="answer-label">最終答案（與原講義核對一致）</span>
+            <span class="answer-value">$I = 96\,\mu\mathrm{A}$（$9.6 \times 10^{-5}\,\mathrm{A}$）</span>
+          </div>
+
+          <div class="pitfall-box">
+            <strong>⚠️ 常見陷阱與延伸思考</strong>
+            <ul>
+              <li><strong>陷阱一（忘記乘上 2）：</strong>若誤把 $\alpha$ 粒子當成帶 $+1e$，會得到 $48\,\mu\mathrm{A}$（剛好少一半！）。務必記住 $\alpha$ 粒子 = ${}^{4}_{2}\mathrm{He}^{2+}$，電荷量為 $+2e$。</li>
+              <li><strong>陷阱二（硬把質量塞進公式）：</strong>試著拖動上方模擬器中的「調變質量 $m_\alpha$」滑桿，可以看到動能 $K$ 改變，但微安培計的指針<strong>紋絲不動</strong>，藉此建立「先寫物理定義式、不被多餘數據干擾」的解題直覺！</li>
+              <li><strong>延伸變形（改給能量不給速率）：</strong>若進階題<strong>不給 $v$</strong>，改給「動能為 $3.0\,\mathrm{MeV}$ 的 $\alpha$ 射線」，這時就需要先用 $v = \sqrt{2K/m_\alpha}$ 求出速率，題末所給的質量就會派上用場！</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div>
+      <strong>作者：盧政良</strong> ｜ 原講義參考：廖寶瑾老師編《第十三章 電流》第一節 電動勢與電流 ｜ <span class="badge-gpt">GPT 版</span>
+    </div>
+    <div class="footer-links">
+      <a href="https://addielu-phy.github.io/">APG 首頁</a>
+      <span>·</span>
+      <a href="https://addielu-phy.github.io/works.html">全部作品集</a>
+    </div>
+  </footer>
+
+  <script src="physics-core.js"></script>
+  <script src="simulations.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
