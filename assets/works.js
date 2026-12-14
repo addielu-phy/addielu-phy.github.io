@@ -23,6 +23,23 @@ const CATS = ['自學評量', '錯題詳解', '探究與實作', '課程工具',
 
 const WORKS = [
 {
+  "id": "resistance-13-2-gpt",
+  "title": "13-2 電阻與歐姆定律｜互動例題（GPT 版）",
+  "desc": "講義例五至例十，涵蓋導線電阻、串並聯化簡、無限梯形網路、短接與支路電流，配有重繪電路圖和互動模擬。",
+  "url": "https://addielu-phy.github.io/resistance-13-2-gpt/",
+  "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/resistance-13-2-gpt",
+  "cat": "課程工具",
+  "tags": [
+    "電阻",
+    "歐姆定律",
+    "高中物理",
+    "互動模擬",
+    "GPT 版"
+  ],
+  "date": "2026-12",
+  "featured": true
+},
+{
   "id": "ch13-1-current-examples-gemini",
   "title": "第十三章 13-1 電動勢與電流｜例題詳解與互動模擬（Gemini 版）",
   "desc": "依廖寶瑾老師編第十三章講義製作 13-1 全四題例題互動詳解：預設隱藏解說、點選展開 KaTeX 科學公式推導、力圖與四組 Canvas 2D 互動模擬。",
