@@ -1,0 +1,92 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>13-3 電功率及電流熱效應｜互動例題｜GPT 版</title><style>:root{color-scheme:light;--ink:#161d33;--muted:#495475;--deep:#10182e;--paper:#f4f5fb;--line:#dce1f0;--violet:#5339ab;--violet-bg:#ede8ff;--lime:#e5ff8a;--panel:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:16px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif}a{color:inherit;text-underline-offset:.22em}button,select,input{font:inherit}button,summary,select,input[type=range]{cursor:pointer}:focus-visible{outline:3px solid #7855df;outline-offset:3px}
+.shell{width:min(1040px,calc(100% - 40px));margin:auto}.hero{background:radial-gradient(ellipse at 85% 12%,#322653 0,transparent 50%),var(--deep);color:#f5f6ff;padding:22px 0 45px;border-bottom:5px solid var(--lime)}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.89rem}.top a{color:#dcd8ff}.version{font-weight:750;color:var(--lime);margin-left:.65em}h1{font-size:clamp(2.05rem,5.6vw,3.9rem);line-height:1.13;margin:46px 0 10px;letter-spacing:-.045em}.hero p{color:#dedffc;margin:0}.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:24px;padding:24px 0}
+nav{align-self:start;position:sticky;top:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px}nav h2{font-size:1rem;margin:0 0 7px}nav ol{list-style:none;margin:0;padding:0}nav a{display:block;padding:8px;border-radius:8px;text-decoration:none;font-size:.94rem}nav a:hover{background:var(--violet-bg)}nav b{font-variant-numeric:tabular-nums;color:var(--violet);margin-right:7px}
+article{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:clamp(15px,3vw,27px);margin-bottom:14px;min-width:0}article:target{border-color:#907ad5}.meta{display:flex;gap:8px 14px;flex-wrap:wrap;color:var(--muted);font-size:.85rem}.meta strong{color:var(--violet)}article h2{font-size:clamp(1.22rem,2.9vw,1.67rem);line-height:1.35;margin:8px 0 11px}.question{margin:0 0 14px}details{min-width:0}summary{width:max-content;max-width:100%;padding:7px 13px;border-radius:8px;background:var(--violet-bg);color:#41258b;font-weight:700;list-style-position:inside}summary .hide,details[open] summary .show{display:none}details[open] summary .hide{display:inline}.solution{margin-top:15px;border-top:1px solid var(--line);padding-top:12px}.result{background:#eef5d7;padding:8px 12px;border-radius:8px;display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center}.steps{padding-left:1.55em}.steps li{margin:.7em 0;padding-left:.2em}.steps li div{color:#343f5b}math{font-size:1.12em;color:var(--ink)}math[display=block]{max-width:100%;margin:.45em 0}.lab{margin:15px 0 0;padding:12px;background:#e9ebf8;border-radius:12px}.lab h3{margin:0;font-size:1.04rem}.lab p{margin:3px 0 8px;font-size:.91rem;color:#424e6e}canvas{display:block;background:var(--deep);width:100%;height:auto;aspect-ratio:560/255;border-radius:8px}.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:9px}.controls label{display:grid;gap:1px;font-size:.82rem;font-weight:650;color:#334064}.controls label:has(input){flex:1;min-width:145px}.controls input{width:100%;accent-color:var(--violet);height:36px}.controls select,.controls button{border:1px solid #bbc3e0;background:#fff;color:var(--ink);border-radius:7px;min-height:36px;padding:4px 8px}.controls button[data-play]{background:#5035a1;border-color:#5035a1;color:#fff;min-width:4.2em}output{display:block;margin-top:7px;font-size:.89rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.foot{padding:0 0 25px;color:var(--muted);font-size:.86rem}
+@media(max-width:740px){.layout{grid-template-columns:minmax(0,1fr);gap:13px}.shell{width:calc(100% - 24px)}nav{position:static}nav ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding-bottom:28px}h1{margin-top:30px}}@media(max-width:390px){.controls label{flex-basis:100%}nav a{padding:5px;font-size:.86rem}.lab{padding:8px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin:12px 0}.circuit{margin:0;padding:8px 12px;background:#f6f4fc;border:1px solid var(--line);border-radius:10px}.circuit figcaption{font-size:.85rem;color:var(--muted);font-weight:700}.circuit svg,.screen svg{width:100%;height:auto;display:block}.screen{background:var(--deep);border-radius:8px;min-height:86px}.options{padding-left:1.55em;margin-bottom:0}.math-wrap{overflow-x:auto}.controls label:has(select){max-width:100%}.controls select{max-width:100%;width:100%;min-width:0}
+.choices{display:flex;gap:5px 12px;flex-wrap:wrap;margin-top:12px}.choices span{white-space:nowrap}.circuit{margin:16px auto;max-width:500px}.screen{padding:6px}svg{font-family:system-ui,sans-serif}math[display=block]{font-size:1.07em}output{font-size:1rem}.controls label{min-width:110px!important}h1{font-size:clamp(1.85rem,5vw,3.5rem)}</style></head>
+<body><header class="hero"><div class="shell"><div class="top"><div><strong>高雄中學｜選修物理</strong><span class="version">GPT 版</span></div><a href="../resistance-13-2-gpt/">上一節 13-2 電阻與歐姆定律</a></div><h1>13-3 電功率及電流熱效應</h1><p>先試作，再展開詳解與模擬。</p></div></header>
+<main class="shell layout"><nav aria-label="例題目錄"><h2>例題目錄</h2><ol><li><a href="#example-11"><b>11</b>扶梯與電流增量</a></li><li><a href="#example-12"><b>12</b>馬達與充電功率</a></li></ol></nav><section aria-label="例題與詳解"><article id="example-11"><div class="meta"><strong>例題 11</strong><span>重力位能與電功率</span><span>講義 電流-8</span></div><h2>扶梯多載一人，電流增加多少？</h2><div class="question">電動扶梯與水平夾角為 30°，沿斜面以 0.4 m/s 等速上行，馬達由 220 V 電源供電。一位 55 kg 的顧客站在踏階上，所需的提升功全部由馬達提供。取 <math><mi>g</mi><mo>=</mo><mn>10</mn><mtext> m/</mtext><msup><mtext>s</mtext><mn>2</mn></msup></math>，相較於顧客踏上前，馬達電流至少增加幾安培？<div class="choices"><span>（A）0.10 A</span><span>（B）0.30 A</span><span>（C）0.50 A</span><span>（D）0.70 A</span><span>（E）0.90 A</span></div></div><details><summary><span class="show">顯示詳解</span><span class="hide">收合詳解</span></summary><div class="solution"><div class="result"><strong>答案</strong>（C）0.50 A</div><ol class="steps"><li><strong>先看每秒升高多少</strong><div>顧客相對於踏階靜止，對地速度與扶梯相同。沿斜面的速度只有垂直分量能增加重力位能。<math display="block"><mrow><msub><mi>v</mi><mtext>y</mtext></msub><mo>=</mo><mi>v</mi><mi>sin</mi><mi>θ</mi></mrow></math><math display="block"><mrow><mn>0.4</mn><mo>×</mo><mi>sin</mi><mn>30</mn><mo>°</mo><mo>=</mo><mn>0.20</mn></mrow></math>所以每秒升高 0.20 m。</div></li>
+<li><strong>把高度增量換成每秒所需的功</strong><div>等速上行時動能固定。每秒增加的重力位能就是馬達額外提供的機械功率。<math display="block"><mrow><msub><mi>P</mi><mtext>機</mtext></msub><mo>=</mo><mi>m</mi><mi>g</mi><msub><mi>v</mi><mtext>y</mtext></msub></mrow></math><math display="block"><mrow><mn>55</mn><mo>×</mo><mn>10</mn><mo>×</mo><mn>0.20</mn><mo>=</mo><mn>110</mn><mtext> W</mtext></mrow></math></div></li>
+<li><strong>由「至少」決定效率</strong><div>假設新增的電功率全部轉成提升顧客的功率，沿用講義的電功率模型。<math display="block"><mrow><mi>Δ</mi><msub><mi>I</mi><mtext>最小</mtext></msub><mo>=</mo><mfrac><mrow><mn>110</mn><mtext> W</mtext></mrow><mrow><mn>220</mn><mtext> V</mtext></mrow></mfrac><mo>=</mo><mn>0.50</mn><mtext> A</mtext></mrow></math>若只有八成新增電功率用來提升顧客，同樣的 110 W 機械功率就需要增加 0.625 A。扶梯原本的耗電已在求差時抵消。</div></li></ol><figure class="lab" id="lab11"><h3>互動模擬</h3><p>固定速率與質量，播放顧客上行 5 秒的過程。改變仰角和效率，觀察相同時間內的高度與所需電流。</p><div class="screen"><svg viewBox="0 0 460 258" role="img" aria-label="扶梯斜面、顧客與垂直上升高度"><path d="M25 211H432" stroke="#7d8aaa" stroke-width="2"/><path id="slope" stroke="#c2aaff" stroke-width="11" stroke-linecap="round"/><path id="height" stroke="#e5ff8a" stroke-width="3" stroke-dasharray="5 4"/><g id="person" stroke="#ffcf88" stroke-width="5" stroke-linecap="round"><circle cy="-34" r="6" fill="#ffcf88"/><path d="M0-23V-10L-6 0M0-10L7 0M-8-17H8"/></g><g font-size="18" fill="#e5ff8a"><text x="20" y="28" id="rise"/><text x="20" y="53" id="angle"/><text x="20" y="242" fill="#ddd6ff">紫線為扶梯，虛線為上升高度</text></g></svg></div><div class="controls"><label>仰角（°）<input type="range" min="0" max="45" step="1" value="30"></label><label>效率（%）<input type="range" min="50" max="100" step="1" value="100"></label><label>時間（s）<input type="range" min="0" max="5" step="0.01" value="2.5"></label><button data-play>播放</button><button data-reset>重設</button></div><output></output></figure></div></details></article>
+<article id="example-12"><div class="meta"><strong>例題 12</strong><span>電動勢、內阻與能量守恆</span><span>講義 電流-8</span></div><h2>馬達作功與電池充電</h2><div class="question">如圖，兩電池的電動勢分別為 40 V 與 10 V，內阻各 1 Ω。外接 4 Ω 電阻的端電壓為 8 V，馬達 M 的內阻為 2 Ω。求（1）馬達對外作功的功率，（2）第二顆電池將電能轉為化學能的功率。<figure class="circuit"><svg viewBox="0 0 470 232" role="img" aria-label="單迴路的上下電池正極皆在左，左支為四歐姆電阻，右支為馬達"><g fill="none" stroke="#403869" stroke-width="3"><path d="M180 49H65V84l-8 6 16 10-16 10 16 10-16 10 16 10-8 6v40h115M192 186h136v-36M328 84V49H192M180 30v38m12-29v20M180 167v38m12-29v20"/><circle cx="328" cy="117" r="33"/><path d="M361 117h48v40m-20 0h40l9 29h-58Z"/></g><g fill="#332865" font-size="18" text-anchor="middle"><text x="185" y="20">ε₁ = 40 V</text><text x="185" y="225">ε₂ = 10 V</text><text x="129" y="121">R = 4 Ω</text><text x="328" y="124" font-size="23">M</text><text x="328" y="214">馬達內阻 2 Ω</text><text x="185" y="89">＋　−</text><text x="185" y="159">＋　−</text></g></svg><figcaption>長線端為電池正極。圖中兩電池的內阻均包含在電池內。</figcaption></figure></div><details><summary><span class="show">顯示詳解</span><span class="hide">收合詳解</span></summary><div class="solution"><div class="result"><strong>答案</strong>（1）28 W　（2）20 W</div><ol class="steps"><li><strong>從外電阻量出全迴路電流</strong><div>電路只有一條路徑，各元件的電流大小相同。<math display="block"><mrow><mi>I</mi><mo>=</mo><mfrac><msub><mi>V</mi><mi>R</mi></msub><mi>R</mi></mfrac><mo>=</mo><mfrac><mrow><mn>8</mn><mtext> V</mtext></mrow><mrow><mn>4</mn><mtext> Ω</mtext></mrow></mfrac><mo>=</mo><mn>2</mn><mtext> A</mtext></mrow></math>依題意馬達對外作功，40 V 電池供電。電流從它的正極流出，沿左側電阻向下，從 10 V 電池的正極流入，再向上經過馬達。</div></li>
+<li><strong>分清充電功率與端電功率</strong><div>供電電池每秒釋出 40 × 2＝80 J。第二顆電池充電時，化學儲能功率由電動勢決定。<math display="block"><mrow><msub><mi>P</mi><mtext>化</mtext></msub><mo>=</mo><msub><mi>ε</mi><mtext>2</mtext></msub><mi>I</mi><mo>=</mo><mn>10</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>20</mn><mtext> W</mtext></mrow></math>它的端電壓是 10＋2 × 1＝12 V，吸收的 24 W 中有 4 W 在本身的內阻發熱。</div></li>
+<li><strong>逐項計入焦耳熱</strong><div>外電阻 4 Ω、兩個電池內阻各 1 Ω、馬達內阻 2 Ω，合計 8 Ω。<math display="block"><mrow><msub><mi>P</mi><mtext>熱</mtext></msub><mo>=</mo><msup><mi>I</mi><mn>2</mn></msup><msub><mi>R</mi><mtext>總</mtext></msub><mo>=</mo><mn>4</mn><mo>×</mo><mn>8</mn><mo>=</mo><mn>32</mn><mtext> W</mtext></mrow></math>其中外電阻占 16 W、兩顆電池合計 8 W、馬達繞組占 8 W。</div></li>
+<li><strong>用能量守恆求馬達輸出</strong><div><math display="block"><mrow><msub><mi>P</mi><mtext>機</mtext></msub><mo>=</mo><mn>80</mn><mo>−</mo><mn>20</mn><mo>−</mo><mn>32</mn><mo>=</mo><mn>28</mn><mtext> W</mtext></mrow></math>也可用電壓核對。扣掉兩電池相反的電動勢與全部電阻壓降後，馬達反電動勢為 40－10－2 × 8＝14 V。乘上 2 A，同樣得到 28 W。</div></li></ol><figure class="lab" id="lab12"><h3>互動模擬</h3><p>改變馬達負載，以迴路電流表示不同穩態。播放可比較各功率的變化，題設電流為 2 A。內阻總熱包含兩顆電池與馬達。</p><div class="screen"><svg viewBox="0 0 470 263" role="img" aria-label="每一秒的能量分配，四條長條共用尺度"><g fill="#f1f3ff" font-size="18"><text x="15" y="29" id="supply"/><text x="15" y="71">馬達作功</text><rect x="117" y="56" height="18" width="240" rx="4" fill="#33415e"/><rect class="bar" x="117" y="56" height="18" rx="4" fill="#e5ff8a"/><text class="value" x="365" y="71"/><text x="15" y="111">電池儲能</text><rect x="117" y="96" height="18" width="240" rx="4" fill="#33415e"/><rect class="bar" x="117" y="96" height="18" rx="4" fill="#92e4eb"/><text class="value" x="365" y="111"/><text x="15" y="151">外電阻熱</text><rect x="117" y="136" height="18" width="240" rx="4" fill="#33415e"/><rect class="bar" x="117" y="136" height="18" rx="4" fill="#ffc581"/><text class="value" x="365" y="151"/><text x="15" y="191">內阻總熱</text><rect x="117" y="176" height="18" width="240" rx="4" fill="#33415e"/><rect class="bar" x="117" y="176" height="18" rx="4" fill="#c2aaff"/><text class="value" x="365" y="191"/><text x="15" y="239" fill="#e5ff8a" id="total"/></g></svg></div><div class="controls"><label>迴路電流（A）<input type="range" min="0" max="3.75" step="0.01" value="2"></label><button data-play>播放</button><button data-reset>重設</button></div><output></output></figure></div></details></article></section></main><footer class="shell foot">依廖寶瑾老師《第十三章 電流》電流-8 例十一、十二重述，圖解與模擬為自製。<br>高雄中學物理教學｜盧政良｜GPT 版</footer>
+<script>
+'use strict';
+const fmt = n => Number(n.toFixed(3));
+function lift(angle,efficiency,time){
+  const radians = angle * Math.PI / 180;
+  const speed = .4 * Math.sin(radians);
+  const power = 55 * 10 * speed;
+  return {speed, power, current:power/(220*efficiency/100), height:speed*time, radians};
+}
+function circuit(current){
+  const supply = 40*current;
+  const stored = 10*current;
+  const external = 4*current**2;
+  const internal = 4*current**2;
+  return {supply, parts:[supply-stored-external-internal, stored, external, internal]};
+}
+function renderLift(lab,[angle,efficiency,time]){
+  const s = lift(angle,efficiency,time);
+  const x = 35+218*Math.cos(s.radians), y = 211-218*Math.sin(s.radians);
+  const px = 35+(x-35)*time/5, py = 211+(y-211)*time/5;
+  lab.querySelector('#slope').setAttribute('d','M35 211L'+x+' '+y);
+  lab.querySelector('#person').setAttribute('transform','translate('+px+' '+py+')');
+  lab.querySelector('#height').setAttribute('d','M'+px+' 211V'+py);
+  lab.querySelector('#rise').textContent='升高 '+fmt(s.height)+' m';
+  lab.querySelector('#angle').textContent=angle+'°';
+  return '時間 '+fmt(time)+' s　｜　仰角 '+angle+'°　｜　效率 '+efficiency+'%　｜　垂直速度 '+fmt(s.speed)+' m/s　｜　機械功率 '+fmt(s.power)+' W　｜　增加電流 '+fmt(s.current)+' A';
+}
+function renderMotor(lab,[current]){
+  const s=circuit(current);
+  const bars=lab.querySelectorAll('.bar'), values=lab.querySelectorAll('.value');
+  lab.querySelector('#supply').textContent='供電電池釋出 '+fmt(s.supply)+' W';
+  s.parts.forEach((p,i)=>{
+    bars[i].setAttribute('width',240*p/60);
+    values[i].textContent=fmt(p)+' W';
+  });
+  lab.querySelector('#total').textContent='四項合計 '+fmt(s.parts.reduce((a,b)=>a+b,0))+' W';
+  return '電流 '+fmt(current)+' A　｜　外電阻電壓 '+fmt(4*current)+' V　｜　馬達輸出 '+fmt(s.parts[0])+' W　｜　化學儲能 '+fmt(s.parts[1])+' W';
+}
+function attach(lab,render){
+  const controls=Array.from(lab.querySelectorAll('input'));
+  const track=controls.at(-1), play=lab.querySelector('[data-play]');
+  let frame=null, start=null;
+  function paint(){
+    lab.querySelector('output').textContent=render(lab,controls.map(c=>Number(c.value)));
+  }
+  function stop(){
+    if(frame!==null)cancelAnimationFrame(frame);
+    start=null;
+    frame=null;
+    play.textContent='播放';
+  }
+  function tick(now){
+    start??=now-5000*Number(track.value)/Number(track.max);
+    const t=Math.min(1,(now-start)/5000);
+    track.value=String(t*Number(track.max));
+    paint();
+    if(t<1)frame=requestAnimationFrame(tick);
+    else stop();
+  }
+  play.onclick=()=>{
+    if(frame!==null){stop();return;}
+    if(Number(track.value)>=Number(track.max))track.value='0';
+    play.textContent='暫停';
+    frame=requestAnimationFrame(tick);
+  };
+  lab.querySelector('[data-reset]').onclick=()=>{
+    stop();
+    controls.forEach(c=>c.value=c.defaultValue);
+    paint();
+  };
+  controls.forEach(c=>c.oninput=()=>{stop();paint();});
+  lab.closest('details').ontoggle=event=>{if(!event.currentTarget.open)stop();};
+  paint();
+}
+attach(document.querySelector('#lab11'),renderLift);
+attach(document.querySelector('#lab12'),renderMotor);
+</script></body></html>
