@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第13章 13-1 電動勢與電流｜例題詳解與互動模擬（小沐製作）</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<style>
+:root{--ink:#1f2937;--muted:#6b7280;--accent:#b45309;--accent2:#0f766e;--bg:#fffaf0;--card:#fff;--line:#e5e0d5}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+header{background:linear-gradient(135deg,#92400e,#b45309);color:#fff;padding:28px 20px;text-align:center}
+header h1{margin:0 0 6px;font-size:1.5rem}header p{margin:0;opacity:.92;font-size:.95rem}
+main{max-width:860px;margin:0 auto;padding:18px 14px 40px}
+.concept{background:#fff7e6;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:18px;font-size:.97rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.card h2{margin:0 0 8px;font-size:1.15rem;color:var(--accent)}
+.q{font-size:1.05rem}
+button.toggle{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:10px 22px;font-size:1rem;cursor:pointer;margin-top:10px}
+button.toggle:active{transform:scale(.98)}
+.sol{display:none;border-top:2px dashed var(--line);margin-top:16px;padding-top:6px}
+.sol.open{display:block}
+.sol h3{color:var(--accent2);margin:14px 0 4px;font-size:1.02rem}
+.answer{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:10px 14px;font-weight:700}
+.trap{background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:10px 14px}
+.sim{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin-top:12px}
+.sim canvas{width:100%;height:auto;display:block;background:#fff;border-radius:8px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:10px;font-size:.93rem}
+.ctrl label{display:flex;align-items:center;gap:6px}
+input[type=range]{width:130px}
+.readout{font-weight:700;color:var(--accent2)}
+footer{text-align:center;color:var(--muted);font-size:.88rem;padding:20px}
+.katex-display{overflow-x:auto;padding:4px 0}
+</style>
+</head>
+<body>
+<header>
+<h1>第十三章 電流</h1>
+<p>13-1 電動勢與電流｜例題詳解與互動模擬</p>
+<p>先自己想一想，再點「顯示詳解」對照推導</p>
+</header>
+<main>
+<div class="concept">
+<strong>本節核心：</strong>電流是單位時間通過截面的淨電量 \(I=\dfrac{\Delta Q}{\Delta t}\)，方向規定為正電荷運動方向。
+正、負電荷反向運動時，電流相加不相減。電動勢 \(\varepsilon=\dfrac{\Delta U}{Q}=\dfrac{W}{Q}\) 是電池對單位電荷提供的能量，單位伏特（V）。
+基本電荷 \(e=1.6\times10^{-19}\ \mathrm{C}\)。
+</div>
+
+<!-- 例一 -->
+<section class="card">
+<h2>放電管中的電流</h2>
+<p class="q">在一加甚高電壓的氫氣放電管中，若每秒有 \(4\times10^{18}\) 個電子和 \(3.5\times10^{18}\) 個質子交會通過管中某一截面，則管中電流為多少安培？</p>
+<button class="toggle" data-target="sol1">顯示詳解</button>
+<div class="sol" id="sol1">
+<h3>想法</h3>
+<p>電子帶負電、質子帶正電，在電場中運動方向相反。電流方向規定為正電荷運動方向，所以電子反向運動對電流的貢獻，與質子同向運動相同，兩者<strong>相加</strong>。這就是講義寫的 \(\Delta Q = Q_{(+)} + Q_{(-)}\)，取的是通過截面的總淨電量大小。</p>
+<h3>逐步推導</h3>
+<p>每秒通過截面的電量大小：</p>
+$$\Delta Q = (4\times10^{18} + 3.5\times10^{18})\times 1.6\times10^{-19}\ \mathrm{C} = 7.5\times10^{18}\times1.6\times10^{-19}\ \mathrm{C} = 1.2\ \mathrm{C}$$
+$$I = \frac{\Delta Q}{\Delta t} = \frac{1.2\ \mathrm{C}}{1\ \mathrm{s}} = 1.2\ \mathrm{A}$$
+<p class="answer">答：\(1.2\ \mathrm{A}\)（與原書解答一致）</p>
+<p class="trap"><strong>易錯點：</strong>把電子與質子相減得到 \(0.08\ \mathrm{A}\) 是錯的。判斷口訣：負電荷往左跑，等效於正電荷往右跑。</p>
+<div class="sim">
+<strong>互動模擬：正負電荷交會</strong>
+<canvas id="cv1" width="760" height="220"></canvas>
+<div class="ctrl">
+<label>電子數率 <input type="range" id="r1e" min="0" max="8" step="0.5" value="4"><span id="v1e"></span></label>
+<label>質子數率 <input type="range" id="r1p" min="0" max="8" step="0.5" value="3.5"><span id="v1p"></span></label>
+<span class="readout" id="out1"></span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 例二 -->
+<section class="card">
+<h2>電流隨時間變化時的總電量</h2>
+<p class="q">已知一導線中，電流（安培）及時間（秒）關係為 \(I=\dfrac{4+t}{5}\)，則 0 至 5 秒內所流過的總電量為多少庫侖？</p>
+<button class="toggle" data-target="sol2">顯示詳解</button>
+<div class="sol" id="sol2">
+<h3>想法</h3>
+<p>電流不是常數，不能直接用 \(Q=It\)。\(I=\dfrac{dQ}{dt}\)，所以總電量是 \(I\) 對 \(t\) 的積分，也就是 \(I\text{-}t\) 圖線下的面積。</p>
+<h3>逐步推導</h3>
+$$Q = \int_{0}^{5} I\,dt = \int_{0}^{5}\frac{4+t}{5}\,dt = \frac{1}{5}\left[4t+\frac{t^{2}}{2}\right]_{0}^{5} = \frac{1}{5}\left(20+\frac{25}{2}\right) = \frac{32.5}{5} = 6.5\ \mathrm{C}$$
+<p>幾何驗算：\(t=0\) 時 \(I=0.8\ \mathrm{A}\)，\(t=5\) 時 \(I=1.8\ \mathrm{A}\)，圖形是梯形，面積 \(=\dfrac{(0.8+1.8)\times5}{2}=6.5\ \mathrm{C}\)，兩種算法一致。</p>
+<p class="answer">答：\(6.5\ \mathrm{C}\)（與原書解答一致）</p>
+<p class="trap"><strong>易錯點：</strong>只代入某一時刻的電流乘以時間。電流隨時間變，就要積分或算面積；平均電流 \(\bar I=\dfrac{0.8+1.8}{2}=1.3\ \mathrm{A}\) 乘以 5 秒也可以。</p>
+<div class="sim">
+<strong>互動模擬：\(I\text{-}t\) 圖下面積就是電量</strong>
+<canvas id="cv2" width="760" height="300"></canvas>
+<div class="ctrl">
+<label>結束時間 \(t\)（秒）<input type="range" id="r2t" min="0" max="10" step="0.5" value="5"><span id="v2t"></span></label>
+<span class="readout" id="out2"></span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 例三 -->
+<section class="card">
+<h2>氫原子中電子運轉形成的電流</h2>
+<p class="q">氫原子中，若電子電量為 \(e\)，質量為 \(m\)，軌道半徑 \(r\)，則電子運轉所形成的電流大小？</p>
+<button class="toggle" data-target="sol3">顯示詳解</button>
+<div class="sol" id="sol3">
+<h3>想法</h3>
+<p>電子繞原子核一圈，就有電量 \(e\) 通過軌道上任一點一次，所以等效電流 \(I=\dfrac{e}{T}\)。關鍵是先用庫侖力提供向心力，求出速率與週期。式中 \(k\) 為庫侖常數。</p>
+<h3>逐步推導</h3>
+<p>庫侖吸引力提供向心力（力圖：電子受力指向原子核）：</p>
+$$\frac{ke^{2}}{r^{2}} = \frac{mv^{2}}{r} \quad\Longrightarrow\quad v = e\sqrt{\frac{k}{mr}}$$
+<p>週期 \(T=\dfrac{2\pi r}{v}\)，所以</p>
+$$I = \frac{e}{T} = \frac{ev}{2\pi r} = \frac{e^{2}}{2\pi r}\sqrt{\frac{k}{mr}} = \sqrt{\frac{ke^{4}}{4\pi^{2}mr^{3}}}$$
+<p class="answer">答：\(I=\sqrt{\dfrac{ke^{4}}{4\pi^{2}mr^{3}}}\)（與原書解答一致）</p>
+<p class="trap"><strong>易錯點：</strong>方向與電子運動方向相反（電流方向規定為正電荷方向），題目只問大小。另注意 \(I\propto r^{-3/2}\)，半徑變大，電流變小得比 \(1/r\) 更快，因為速率也變慢。</p>
+<div class="sim">
+<strong>互動模擬：電子繞核與等效電流</strong>
+<canvas id="cv3" width="760" height="320"></canvas>
+<div class="ctrl">
+<label>軌道半徑（相對值）<input type="range" id="r3r" min="0.5" max="2" step="0.1" value="1"><span id="v3r"></span></label>
+<span class="readout" id="out3"></span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 例四 -->
+<section class="card">
+<h2>\(\alpha\) 射線構成的電流</h2>
+<p class="q">速率為 \(1.2\times10^{7}\) 米/秒的 \(\alpha\) 射線，每公尺內有 \(2.5\times10^{7}\) 個 \(\alpha\) 粒子，則此射線構成的電流為多少？（\(\alpha\) 粒子質量為 \(\dfrac{20}{3}\times10^{-27}\ \mathrm{kg}\)）</p>
+<button class="toggle" data-target="sol4">顯示詳解</button>
+<div class="sol" id="sol4">
+<h3>想法</h3>
+<p>\(\alpha\) 粒子是氦原子核，帶電量 \(+2e\)。每公尺有 \(2.5\times10^{7}\) 個、速率 \(1.2\times10^{7}\ \mathrm{m/s}\)，等於每秒有「線密度乘以速率」個粒子通過截面。這正是漂移速度公式 \(I=neAv_d\) 的一維版本。</p>
+<h3>逐步推導</h3>
+<p>每秒通過截面的粒子數：</p>
+$$N = (2.5\times10^{7}\ \mathrm{m^{-1}})(1.2\times10^{7}\ \mathrm{m/s}) = 3.0\times10^{14}\ \mathrm{s^{-1}}$$
+<p>每秒通過的電量與電流：</p>
+$$I = \frac{\Delta Q}{\Delta t} = N(2e) = 3.0\times10^{14}\times2\times1.6\times10^{-19}\ \mathrm{A} = 9.6\times10^{-5}\ \mathrm{A} = 96\ \mu\mathrm{A}$$
+<p class="answer">答：\(96\ \mu\mathrm{A}\)（與原書解答一致）</p>
+<p class="trap"><strong>易錯點：</strong>題目給的 \(\alpha\) 粒子質量是干擾資訊，算電流用不到；真正要記得的是 \(\alpha\) 粒子帶 \(2e\)，不是 \(e\)，漏乘 2 會得到 \(48\ \mu\mathrm{A}\)。</p>
+<div class="sim">
+<strong>互動模擬：\(\alpha\) 粒子束通過截面</strong>
+<canvas id="cv4" width="760" height="220"></canvas>
+<div class="ctrl">
+<label>速率（\(10^{7}\ \mathrm{m/s}\)）<input type="range" id="r4v" min="0.2" max="3" step="0.1" value="1.2"><span id="v4v"></span></label>
+<label>每公尺粒子數（\(10^{7}\)）<input type="range" id="r4n" min="0.5" max="5" step="0.5" value="2.5"><span id="v4n"></span></label>
+<span class="readout" id="out4"></span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer>第13章 13-1 電動勢與電流 例題詳解與互動模擬｜小沐製作<br>題目出自《chap13 電流電阻與電路》（廖寶瑾老師編）13-1 例一至例四</footer>
+
+<script>
+document.querySelectorAll('button.toggle').forEach(function(b){
+b.addEventListener('click',function(){
+var s=document.getElementById(b.dataset.target);
+var open=s.classList.toggle('open');
+b.textContent=open?'收合詳解':'顯示詳解';
+});
+});
+function setup(id){var c=document.getElementById(id);return[c,c.getContext('2d')];}
+var parts1=[],parts4=[],ang3=0;
+function loop(){
+// sim1
+var r=setup('cv1'),c=r[0],x=r[1],W=c.width,H=c.height;
+var ne=+document.getElementById('r1e').value,np=+document.getElementById('r1p').value;
+document.getElementById('v1e').textContent=ne+'×10¹⁸/s';
+document.getElementById('v1p').textContent=np+'×10¹⁸/s';
+document.getElementById('out1').textContent='I = ('+ne+' + '+np+')×10¹⁸×1.6×10⁻¹⁹ = '+((ne+np)*0.16).toFixed(2)+' A';
+x.clearRect(0,0,W,H);
+x.strokeStyle='#94a3b8';x.lineWidth=3;x.strokeRect(60,40,W-120,H-80);
+x.strokeStyle='#b45309';x.setLineDash([6,5]);x.beginPath();x.moveTo(W/2,30);x.lineTo(W/2,H-30);x.stroke();x.setLineDash([]);
+x.fillStyle='#b45309';x.font='15px sans-serif';x.fillText('截面',W/2+8,28);
+if(Math.random()<ne/8)parts1.push({x:70,y:60+Math.random()*(H-120),v:3.2,t:'e'});
+if(Math.random()<np/8)parts1.push({x:W-70,y:60+Math.random()*(H-120),v:-3.2,t:'p'});
+parts1=parts1.filter(function(p){return p.x>50&&p.x<W-50;});
+parts1.forEach(function(p){p.x+=p.v;x.beginPath();x.arc(p.x,p.y,10,0,7);
+x.fillStyle=p.t==='e'?'#2563eb':'#dc2626';x.fill();x.fillStyle='#fff';x.font='bold 13px sans-serif';
+x.textAlign='center';x.fillText(p.t==='e'?'−':'+',p.x,p.y+4);x.textAlign='left';});
+x.fillStyle='#2563eb';x.font='15px sans-serif';x.fillText('電子 →',70,28);
+x.fillStyle='#dc2626';x.fillText('← 質子（電流方向）',W-210,28);
+// sim2
+r=setup('cv2');c=r[0];x=r[1];W=c.width;H=c.height;
+var te=+document.getElementById('r2t').value;
+document.getElementById('v2t').textContent=te+' s';
+var Q=(4*te+te*te/2)/5;
+document.getElementById('out2').textContent='Q = 面積 = '+Q.toFixed(2)+' C';
+x.clearRect(0,0,W,H);
+var ox=70,oy=H-45,sx=(W-120)/10,sy=(H-90)/3;
+x.strokeStyle='#334155';x.lineWidth=2;x.beginPath();x.moveTo(ox,20);x.lineTo(ox,oy);x.lineTo(W-30,oy);x.stroke();
+x.fillStyle='#334155';x.font='15px sans-serif';x.fillText('I (A)',ox-8,16);x.fillText('t (s)',W-60,oy+22);
+x.beginPath();x.moveTo(ox,oy-0.8*sy);x.lineTo(ox+te*sx,oy-(4+te)/5*sy);x.lineTo(ox+te*sx,oy);x.lineTo(ox,oy);x.closePath();
+x.fillStyle='rgba(180,83,9,.25)';x.fill();
+x.beginPath();x.moveTo(ox,oy-0.8*sy);x.lineTo(ox+10*sx,oy-2.8*sy);x.strokeStyle='#b45309';x.lineWidth=3;x.stroke();
+x.fillStyle='#b45309';x.fillText('I = (4+t)/5',ox+6*sx,oy-2.35*sy);
+x.fillStyle='#0f766e';x.font='bold 17px sans-serif';x.fillText('面積 Q = '+Q.toFixed(2)+' C',ox+te*sx/2-40,oy-40);
+for(var i=0;i<=10;i+=2){x.fillStyle='#64748b';x.font='13px sans-serif';x.fillText(i,ox+i*sx-4,oy+18);}
+// sim3
+r=setup('cv3');c=r[0];x=r[1];W=c.width;H=c.height;
+var rr=+document.getElementById('r3r').value;
+document.getElementById('v3r').textContent=rr.toFixed(1)+' r₀';
+document.getElementById('out3').textContent='I ∝ r^(-3/2)，相對電流 = '+Math.pow(rr,-1.5).toFixed(2)+' I₀';
+x.clearRect(0,0,W,H);
+var cx=W/2,cy=H/2,R=95*rr;
+ang3+=0.045/Math.pow(rr,1.5);
+x.strokeStyle='#94a3b8';x.setLineDash([5,5]);x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();x.setLineDash([]);
+x.beginPath();x.arc(cx,cy,16,0,7);x.fillStyle='#dc2626';x.fill();
+x.fillStyle='#fff';x.font='bold 14px sans-serif';x.textAlign='center';x.fillText('+',cx,cy+5);
+var ex=cx+R*Math.cos(ang3),ey=cy+R*Math.sin(ang3);
+x.strokeStyle='#0f766e';x.lineWidth=2;x.beginPath();x.moveTo(ex,ey);x.lineTo(cx,cy);x.stroke();
+x.fillStyle='#0f766e';x.font='15px sans-serif';x.fillText('庫侖力（向心力）',(ex+cx)/2+10,(ey+cy)/2);
+x.beginPath();x.arc(ex,ey,11,0,7);x.fillStyle='#2563eb';x.fill();
+x.fillStyle='#fff';x.font='bold 13px sans-serif';x.fillText('−',ex,ey+4);x.textAlign='left';
+x.fillStyle='#334155';x.font='15px sans-serif';
+x.fillText('電子運動方向與等效電流方向相反',24,28);
+x.fillText('r 變大：速率變慢、週期變長，I 變小',24,H-16);
+// sim4
+r=setup('cv4');c=r[0];x=r[1];W=c.width;H=c.height;
+var vv=+document.getElementById('r4v').value,nn=+document.getElementById('r4n').value;
+document.getElementById('v4v').textContent=vv.toFixed(1);
+document.getElementById('v4n').textContent=nn.toFixed(1);
+document.getElementById('out4').textContent='I = '+nn+'×10⁷ × '+vv+'×10⁷ × 2e = '+(nn*vv*32).toFixed(0)+' μA';
+x.clearRect(0,0,W,H);
+x.strokeStyle='#b45309';x.setLineDash([6,5]);x.beginPath();x.moveTo(W*0.65,25);x.lineTo(W*0.65,H-25);x.stroke();x.setLineDash([]);
+x.fillStyle='#b45309';x.font='15px sans-serif';x.fillText('截面',W*0.65+8,22);
+if(Math.random()<nn/5)parts4.push({x:30,y:45+Math.random()*(H-90)});
+parts4=parts4.filter(function(p){return p.x<W-30;});
+parts4.forEach(function(p){p.x+=2+vv*2.2;x.beginPath();x.arc(p.x,p.y,11,0,7);
+x.fillStyle='#7c3aed';x.fill();x.fillStyle='#fff';x.font='bold 11px sans-serif';x.textAlign='center';
+x.fillText('α',p.x,p.y+4);x.textAlign='left';});
+x.fillStyle='#334155';x.font='15px sans-serif';x.fillText('α 粒子束（每個帶 +2e）→',30,22);
+requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
