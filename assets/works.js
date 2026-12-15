@@ -25,7 +25,7 @@ const WORKS = [
 {
   "id": "power-13-3-gpt",
   "title": "13-3 電功率及電流熱效應｜互動例題（GPT 版）",
-  "desc": "從扶梯的垂直速度求新增電流，再用馬達與兩顆電池的串聯電路，追蹤機械輸出、充電與焦耳熱。",
+  "desc": "從扶梯的垂直速度求新增電流，再用馬達與兩顆電池的串聯電路，追蹤機械輸出、充電與焦耳熱。附七組進階試題 PDF（學生版與教師版）。",
   "url": "https://addielu-phy.github.io/power-13-3-gpt/",
   "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/power-13-3-gpt",
   "cat": "課程工具",
@@ -59,7 +59,7 @@ const WORKS = [
 {
   "id": "resistance-13-2-gpt",
   "title": "13-2 電阻與歐姆定律｜互動例題（GPT 版）",
-  "desc": "講義例五至例十，涵蓋導線電阻、串並聯化簡、無限梯形網路、短接與支路電流，配有重繪電路圖和互動模擬。",
+  "desc": "講義例五至例十，涵蓋導線電阻、串並聯化簡、無限梯形網路、短接與支路電流，配有重繪電路圖和互動模擬。附七組進階試題 PDF（學生版與教師版）。",
   "url": "https://addielu-phy.github.io/resistance-13-2-gpt/",
   "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/resistance-13-2-gpt",
   "cat": "課程工具",
@@ -93,7 +93,7 @@ const WORKS = [
 {
   "id": "electric-current-13-1-gpt",
   "title": "13-1 電動勢與電流｜互動例題（GPT 版）",
-  "desc": "依高中物理講義整理 4 道例題，涵蓋放電管、電流圖面積、電子圓軌道與 α 粒子束。題目先顯示，可逐題展開解說與模擬。",
+  "desc": "依高中物理講義整理 4 道例題，涵蓋放電管、電流圖面積、電子圓軌道與 α 粒子束。題目先顯示，可逐題展開解說與模擬。附七組進階試題 PDF（學生版與教師版）。",
   "url": "https://addielu-phy.github.io/electric-current-13-1-gpt/",
   "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/electric-current-13-1-gpt",
   "cat": "課程工具",
