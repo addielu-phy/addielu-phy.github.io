@@ -1,0 +1,147 @@
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>直線運動學｜高一探究實驗室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:#163448;font:17px/1.8 system-ui,"Microsoft JhengHei",sans-serif}header{background:#102e40;color:white}header>div,main,footer{max-width:1080px;margin:auto;padding:32px 24px}header>div{display:flex;align-items:center;justify-content:space-between}header svg{width:38%}small,b,.k{font-weight:700;color:#08746e}header small{letter-spacing:3px;color:#83e4cd}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(31px,4vw,48px);letter-spacing:2px}header p{color:#cfe1e5;margin:0}nav{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid #ccdcd9}nav div,.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}nav div{max-width:1080px;margin:auto;padding:10px 24px}button,select,input{font:inherit;cursor:pointer;accent-color:#087970}button,select{background:#ebf3f1;color:#174754;border:1px solid #d1e1de;border-radius:9px;padding:7px 13px;font-weight:650;font-size:15px}button:hover,button.on,.open{background:#006b66;color:white;border-color:transparent}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ed903a}nav span{margin-left:auto;font-size:14px}article,details{scroll-margin-top:85px;background:white;border:1px solid #dce5e4;border-radius:18px;padding:26px;margin-bottom:20px;box-shadow:0 5px 16px #12334605}summary{cursor:pointer;font-weight:bold;color:#096c69}details p{margin:12px 0}h2{font-size:23px}small{letter-spacing:1px}.question,.split{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center}.question:not(:has(svg)){display:block}.opts{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:16px}.opts span{background:#f5f7f8;padding:3px 10px;border-radius:6px;font-size:16px}.open{padding:10px 20px}.answer{background:#e4f5ef;color:#075c58;padding:14px 18px;margin:22px 0;font-size:19px;font-weight:bold;border-radius:10px}.split{align-items:start;grid-template-columns:1fr 1.1fr}.step{padding-left:36px;position:relative}.step b{position:absolute;left:0;top:2px;border-radius:50%;background:#e8f2f1;text-align:center;width:26px;font-size:14px}.tip{border-left:3px solid #d98035;padding:8px 14px;background:#fff8ed;font-size:16px}.lab{background:#f1f6f6;padding:16px;border-radius:14px;min-width:0}svg{display:block;width:100%;max-width:490px;margin:auto}svg text{font:14px system-ui,sans-serif;fill:#27485b}.lab svg{background:white;border-radius:10px;margin:10px auto}.read{font-variant-numeric:tabular-nums;font-size:15px;color:#144c58;font-weight:bold;min-height:54px}.lab label{display:flex;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap}.lab input{flex:1;min-width:80px;width:100%;height:29px}.lab button{background:white;padding:5px 10px}.lab button.on,.lab button:hover{background:#174958}footer{color:#486373;font-size:14px}main{padding-bottom:0}.lab .bar{gap:5px}.lab small{letter-spacing:0;font-size:13px}article[hidden]{display:none}math{font-size:1.12em}
+@media(max-width:760px){header svg{display:none}main,footer,header>div{padding:18px 12px}.question,.split{display:block}article,details{padding:16px}nav div{padding:8px 10px;gap:5px}nav button,select{font-size:14px;padding:8px}nav span{display:none}.lab{margin:16px -9px 0;padding:10px}.question svg{margin-bottom:14px}h2{font-size:21px}.open{width:100%}body{font-size:16px}}
+</style><header><div><section><small>高一探究　／　基礎能力 01</small><h1>直線運動學</h1><p>從位置、速度到加速度，讀懂圖上的斜率與面積。</p></section><svg viewBox="0 0 360 135" aria-hidden="true"><path stroke="#436175" fill="none" d="M10 20H350M10 65H350M10 110H350M60 5V130M140 5V130M220 5V130M300 5V130"/><path d="M12 109 Q100 109 158 66 T348 25" stroke="#85e0c8" stroke-width="4" fill="none"/><path d="M76 127L240 5" stroke="#ffb776" stroke-width="2" stroke-dasharray="6 4"/><circle cx="158" cy="66" r="7" fill="#ffb776"/></svg></div></header>
+<nav><div><select id="group" aria-label="篩選頁碼"><option value="0">全部 34 題</option><option value="1">例題 1–4</option><option value="2">習題 1–30</option></select><select id="jump" aria-label="跳至指定題目"></select><button id="closeAll">全部收合</button><span id="count"></span></div></nav>
+<main><details><summary>P.1–3　讀圖前，先分清楚三個量</summary><p>把物體視為質點，先選原點與正向。位置 x 是相對原點的座標，位移 Δx＝末位置−初位置。路程是每段走過的長度總和，折返時要分段。</p><p>平均速度＝位移／總時間，平均速率＝路程／總時間。瞬時速率是 |v|。當 v 和 a 同號時變快，異號時變慢。</p><p>位置圖的斜率是速度，速度圖的斜率是加速度。兩點割線給區間平均，切線給瞬時值。速度圖的有號面積是位移，加速度圖的有號面積是速度變化量。</p></details><div id="cards"></div></main>
+<footer>依蔡萍實《高一探究講義理論部分》P.1–11 重新敘題、繪圖與推導。模擬播放速度僅供觀察，以圖上時間為準。折線轉角若斜率不連續，瞬時導數以「—」表示。<br>高一探究實驗室　·　GPT 版</footer>
+<script>
+const raw=`4|折返前後的位置|x＝2t²−4t＋3，採 SI 制。求初位置、最靠近原點的時刻與位置，以及前 4 秒的平均速度和平均速率。|＋3 m ｜ 1 s，＋1 m ｜ ＋4 m/s，5 m/s|代入 t＝0 得 x₀＝3 m。配方得 x＝2(t−1)²＋1，位置恆正，所以最小的 x 也是最小的原點距離。|v＝4t−4，於 1 s 由負轉正。此時 x＝1 m，至 4 s 時 x＝32−16＋3＝19 m。|位移＝19−3＝16 m，除以 4 得 4 m/s。路程須在折返處分段，(3−1)＋(19−1)＝20 m，除以 4 得 5 m/s。|把時間停在 1 s，觀察速度變號與路程持續增加的差別。
+5|隨時間增加的加速度|a＝t＋2，初速度為 2 m/s。求 3 s 末的速率及前 3 s 的平均速度大小（SI 制）。|12.5 m/s ｜ 6.5 m/s|a–t 梯形面積是速度增量，(2＋5)×3÷2＝10.5 m/s。加回初速得 12.5 m/s。|對任意 t，v＝2＋2t＋t²/2。逐項積分得位移 2t＋t²＋t³/6。|代入 3 得 6＋9＋4.5＝19.5 m，除以 3 得 6.5 m/s。|切到 v–t 圖。曲線向上彎，直接平均兩端速度會高估。
+5|速度圖中的正負面積|依圖求前 10 s 平均速度與平均速率、前 7 s 平均加速度、6 s 末加速度，以及相對起點的最大正位移。|5.8 m/s ｜ 7.4 m/s ｜ 4/7 m/s² ｜ −4 m/s² ｜ 66 m|0～2、2～5、5～8 s 的面積依次為 2×12÷2＝12、3×12＝36、3×12÷2＝18 m。8 s 時速度由正轉負，正位移最大為 66 m。|8～10 s 貢獻 −2×8÷2＝−8 m。位移為 58 m，路程為 74 m，各除以 10 得 5.8、7.4 m/s。|5～10 s 的斜率＝(−8−12)/5＝−4 m/s²，適用於 6 s。故 v(7)＝12−4×2＝4 m/s，前 7 s 平均加速度為 (4−0)/7。|拖過 8 s，對照負面積、位移與路程。
+6|由加速度找轉向時刻|從 x＝0、v₀＝18 m/s 起動，依圖求 0～6 s 的最大正速度、正位移最大的時刻及 4～6 s 的平均加速度。|24 m/s ｜ 6 s ｜ −9 m/s²|直線斜率為 (0−6)/2＝−3，故 a＝6−3t。前 2 s 正面積為 6，速度從 18 升到 24 m/s，之後下降。|v＝18＋6t−1.5t²＝−1.5(t−6)(t＋2)。0～6 s 內先正、末端為零，故 x 在 6 s 最大。若依原式延續，接著反向。|v(4)＝18，v(6)＝0，平均加速度＝(0−18)/2＝−9 m/s²。|比較 2 s 與 6 s。加速度為零和速度為零對應不同事件。
+6|太極圖上的行走路線|大圓半徑 R，中央 S 由兩個等半圓接成。沿 A→B→C→O→A→D→C 走，求路程及位移大小。|3πR ｜ 2R|A 經 B 到 C 是左半圓，長 πR。A 經 D 到 C 是右半圓，也長 πR。|C 到 O 及 O 到 A 各是直徑 R 的半圓，半徑 R/2，合長 πR。|全程長 3πR。起點 A 到終點 C 的直線指向上方，長度為大圓直徑 2R。|改變半徑，觀察走過的弧與起終點連線。
+6|原路下山|上山和原路下山的平均速率各為 6、12 km/h。全程平均速率為多少 km/h？~0;2;6;8;10|D　8 km/h|設單程 12 km，上山費時 12÷6＝2 h，下山費時 12÷12＝1 h。|兩程合計 24 km、3 h，故平均速率為 24÷3＝8 km/h。|一般式為 2d/(d/6＋d/12)，距離 d 消去。回到起點僅表示平均速度為零。|調整下山速率，看看較慢的上山段占多少時間。
+6|已知上下山時間比|來回走同一段坡道，上山所需時間是下山的兩倍。全程平均速率為下山平均速率的幾倍？~4/3;3/4;1/2;1/3;2/3|E　2/3 倍|設單程 d，下山用時 τ，則下山平均速率為 d/τ。|上山用 2τ，往返總時間 3τ，總路程 2d。|用 2d/(3τ) 除以 d/τ，約去相同因子得到 2/3。|設定單程 12 km、下山 1 h，改動上山時間比較比例。
+7|加速度減小時|選出成立的敘述。~加速度減小時速度仍可能增加;加速度非零時速度必不為零;瞬時速度為零必有加速度為零;加速度最大時速度必最大;近地自由落下時加速度也愈來愈大|A|例如 a＝4−t，在 0～4 s 持續下降卻仍非負。由靜止起動，v＝4t−t²/2 逐漸增加，A 成立。|起動瞬間 v＝0、a＝4，足以否定 B、C。此刻加速度最大，速度卻最小，D 也不成立。|忽略空阻且高度變化小時，重力加速度近似固定，故 E 錯。|看 v–t 曲線如何在斜率變小時繼續上升。
+7|速度的變化率|哪項敘述正確？~速度愈大加速度必愈大;速度變化率愈大加速度愈大;加速度減小則速度必減小;加速度增加則速度必增加;速度為零時加速度一定為零|B|加速度定義為 a＝dv/dt，B 正確。高速等速行駛仍有 a＝0，A 錯。|a＝4−t 在前 4 s 逐漸減小但 v 增加。反過來 a＝t−4 在前 4 s 增加但 v 減小，分別否定 C、D。|取 v₀＝0、a₀＝−4 就能反駁 E。|把初加速度從負調到正，對照速度曲線的斜率。
+7|向東走的人|以東為正，選出所有正確敘述。~v＝0 必有 a＝0;向東且變快時加速度向東;向東且變慢時加速度向西;a＞0 一定變快;a＜0 一定變慢|B、C|向東時 v＞0，速率就是 v。若速率上升則 a＞0，若下降則 a＜0，故選 B、C。|設 v＝4−2t。2 s 時速度過零而 a 仍為 −2，A 錯。之後向西愈走愈快，E 錯。|若 v＝−4＋2t，起初向西減速，雖然 a＞0 仍變慢，D 錯。|調整恆定加速度；比較 v 和 a 同號、異號時的速率。
+7|折線上的第十秒|依圖分別求前 5 s 的位移與平均速度、前 10 s 的位移、平均速度及平均速率，最後求第 10 秒內的平均速度。|10 m、2 m/s ｜ −5 m、−0.5 m/s、5.5 m/s ｜ ＋15 m/s|讀出 0、5、7、9、10 s 的位置依次為 5、15、15、−15、0 m。前 5 s 位移＝15−5＝10 m，平均速度＝10/5＝2 m/s。|前 10 s 位移＝0−5＝−5 m，平均速度＝−0.5 m/s。路程＝10＋0＋30＋15＝55 m，平均速率＝5.5 m/s。|第 10 秒是 9～10 s，平均速度＝[0−(−15)]/1＝15 m/s。|停在 9 s，再移到 10 s，比較最後一段與全程。
+7|三輛單車相會|三人的位置圖交於 A。通過 A 時誰最快？~甲;乙;丙;一樣快;資料不足|A　甲|交點 A 對應 20 s、20 m。三人此時在同一位置，速度要比較各線斜率。|甲從 (10,0) 到 (20,20)，速度 20/10＝2 m/s。乙由原點出發，速度 20/20＝1 m/s。|丙從 10 m 出發，速度 (20−10)/20＝0.5 m/s。三者皆正，速率以甲最大。|將進度拉到 20 s，看三個位置重合時的速度差。
+7|三條位置曲線|依甲、乙、丙的位置圖，選出所有正確敘述。~甲初速率最大;乙等速;丙正向且逐漸減速;甲的加速度與速度同向;丙的加速度與速度反向|B、C、D、E|初始切線以丙最陡，甲最平，故 A 錯。乙斜率固定，B 對。|甲斜率為正且愈來愈大，v、a 同為正，D 對。|丙在圖示區間內斜率為正且漸小，v＞0、a＜0，故 C、E 對。|以相對尺度重建曲線，比較三條切線。
+8|割線與切線|由位置圖估計 1～3 s 的平均速度、3 s 的瞬時速度，以及速度為零的時刻。虛線為 3 s 處切線。|約 0 m/s ｜ 約 0.5 m/s ｜ 約 2 s|讀圖 x(1) 和 x(3) 都約為 1 m，故 Δx/Δt 約為 0/2＝0。|虛線通過約 (1,0)、(5,2)，斜率 (2−0)/(5−1)＝0.5 m/s。取點要在同一條切線上。|曲線最低點約在 2 s，該點切線水平，故 v＝0。|圖形為依格線讀值的平滑近似。拖到 3 s，比較切線和水平割線。
+8|負速度、正加速度|位置曲線的哪一段符合 v＜0 且 a＞0？~AB;BC;CD;DE;EF|C　CD|速度是位置圖的斜率。先找下降的區段，僅 BC、CD 符合。|BC 從水平變得更陡，斜率變得更負，故 a＜0。|CD 逐漸變平，斜率由負往零增加，故 a＞0。D 點本身 v＝0。|用示意曲線追蹤 C 到 D 的切線。
+8|穿越時間軸|取向右為正，判斷前 4 s 哪些敘述正確。~全程向右;先向左，2 s 後向右;前兩秒在起點左側，後兩秒在右側;2 s 時向左離起點最遠;4 s 時離起點最遠|B、D|0～2 s 速度為負，2～4 s 為正，故先左後右，A 錯、B 對。|前半的有號面積＝−5×2/2＝−5 m，2 s 時轉向，D 對。|後半補回 5 m，4 s 才回到起點，未越過起點，故 C、E 錯。|切到 x–t 圖，比對速度過零與位置回零。
+8|恆加速度下的比值|速度以固定變化率由＋2 降到 −6 m/s，求平均速度大小與平均速率之比。|4 ∶ 5|設總時間 T。速度改變 8 m/s，其中前 2 m/s 用掉 T/4，這一刻折返。|正面積＝2×(T/4)/2＝T/4，負面積＝−6×(3T/4)/2＝−9T/4，總位移為 −2T。|平均速度大小為 2 m/s，平均速率為 (T/4＋9T/4)/T＝2.5 m/s，兩者比值為 4/5。|改變總時間，檢查比值是否改變。
+8|分段計算面積|依圖判斷 0～10 s 內的運動。~共轉向兩次;1～2 s 靜止;速度變化量為零;位移為＋8 m;路程為 32 m|A、C、D、E|3、7 s 速度變號，故轉向兩次。1～2 s 是 4 m/s 等速，故 A 對、B 錯。起末速度均零，C 對。|0～3 s 正面積為 2＋4＋2＝8 m。3～7 s 負面積大小為 2＋8＋2＝12 m。|7～10 s 正面積為 3×8/2＝12 m。位移＝8−12＋12＝8 m，路程＝8＋12＋12＝32 m，D、E 對。|在 3、7、10 s 分別讀取累積位移。
+8|一個週期的往返|依圖示正弦型速度曲線，週期為 T。哪些敘述成立？~T/4 和 3T/4 同位置;T/8 和 7T/8 同位置;T/2 時速度為零且加速度最大;0 到 T/4 速度與加速度反向;T/2 到 3T/4 速率增加|A、B、E（加速度採有號值）|以 v＝V sin(2πt/T) 表示。t 與 T−t 間的正負面積相消，故兩端位置相同，A、B 對。|a＝(2πV/T) cos(2πt/T)。T/2 時 a 最負，量值最大。若 C 的「最大」專指量值，則 C 也成立。|第一個四分之一週期 v、a 同正，D 錯。第三個四分之一週期 v 從 0 降至 −V，速率上升，E 對。|以峰值 1 m/s 示範，改變週期後比較對稱時刻。
+9|加速與煞停|測試車從靜止開始，5 s 達 1080 km/h，接著用 1 s 停下。分別求兩段平均加速度的大小。|60 m/s² ｜ 300 m/s²|先統一單位。1080 km/h＝1080×1000/3600＝300 m/s。|取前進為正，加速段 (300−0)/5＝60 m/s²。|煞停段 (0−300)/1＝−300 m/s²，取大小為 300 m/s²。相同速度差用時愈短，平均加速度量值愈大。|以兩段等加速度示範，原題只能確定各段平均值。改變煞停時間再比較。
+9|從向東到向西|滑車起初向東 4 m/s，10 s 後向西 2 m/s。平均加速度為何？選項單位 m/s²。~東 0.6;西 0.6;東 0.2;西 0.2;東 0.8|B　向西 0.6 m/s²|向東取正，初速度為＋4，末速度為 −2 m/s。|速度變化量＝−2−4＝−6 m/s，負號表示向西。|平均加速度＝−6/10＝−0.6 m/s²。若僅將兩速率相減，就漏掉了方向改變。|以等加速度連接起末速度，過程為可能情境之一。
+9|跑車的切線|速度曲線在 P 點與直線 L 相切。求 6 s 末的瞬時加速度大小，單位 m/s²。~1;2;5;10;5/3|C　5 m/s²|P 的座標為 (6 s,10 m/s)，切線 L 延長至時間軸交於 (4 s,0)。|切線的斜率＝(10−0)/(6−4)＝5 m/s²。|10/6＝5/3 是從起點到 P 的平均加速度。切線在 4 s 處的高度也不代表跑車當時的速度。|平滑曲線是符合指定切點和斜率的示意模型。將時間移至 6 s。
+9|速度一路下降|從原點出發，依速度圖選出正確敘述。~加速度隨時間變化;正向位移最大為 30 m;加速度始終與運動反向;正向位移最大時加速度為零;前 10 s 平均加速度大小為 5/3 m/s²|B、E|速度圖為直線，斜率 (0−10)/6＝−5/3 m/s²，恆定且非零。故 A、D 錯，E 對。|6 s 時 v 由正變負，此前的三角形面積＝6×10/2＝30 m，B 對。|6 s 後速度和加速度皆負，物體沿負向愈跑愈快，C 錯。|拖過 6 s，觀察負速度如何讓累積面積減少。
+9|三車速度相同時|圖中三車都由靜止開始，未提供初位置。在標示時間 t 判斷下列敘述何者必然成立。~三車相遇;丙在最前方;瞬時加速度大小為甲＜乙＜丙;從開始至 t 平均速度相同;從開始至 t 平均加速度相同|E|交點只給出共同末速 v。三車初速均為零，平均加速度皆為 v/t，E 對。|末端斜率為甲＞乙＞丙，故 C 錯。面積則丙＞乙＞甲，除以相同時間後平均速度仍不同，D 錯。|初位置未知，末位置＝初位置＋位移，無法保證 A 或 B。若另設同地出發，丙才在最前。|在相對尺度下改變丙的起點，看交點與車序是否一起改變。
+9|何時追上前車|乙通過靜止的甲時，甲立刻起動。依圖延續兩車運動至 25 s，選出正確敘述。~甲加速度為 2 m/s²;乙加速度為零;10 s 時兩車同速;同速時相距 100 m;25 s 末甲領先 150 m|A、B、C、D|斜率給出甲的加速度 20/10＝2 m/s²，乙等速。v甲＝2t，v乙＝20，故 10 s 同速。|由面積得 x甲＝t²，x乙＝20t。10 s 時分別走 100、200 m，甲仍落後 100 m。|令 t²＝20t，除起點外在 20 s 追上。25 s 時差距 625−500＝125 m，E 錯。|分別停在 10、20、25 s，比較同速、相遇與超越。
+10|初速與負面積|從原點以＋10 m/s 出發，依加速度圖判斷何時正向位移最大。選項單位為秒。~4;7;8;9|D　9 s|0～4 s 正面積為 2×20/2＋1×20＋1×20/2＝50 m/s。加初速後 v(4)＝60 m/s，維持至 5 s。|5～7 s 速度減少 2×20/2＝20 m/s，剩 40 m/s。接著 a＝−20 m/s²，再過 40/20＝2 s 才停。|9 s 後仍有負加速度，速度轉負，所以 x 在 9 s 最大。|切換至 v–t 圖，找出累積負面積抵銷初速和正面積的時刻。
+10|階梯狀加速度|初速度為＋4 m/s，按圖中各時段的加速度判斷。~首秒位移 1 m;3 s 末速率 4 m/s;前 2 s 平均速度大小 5.5 m/s;4 s 末速度為零;前 4 s 平均加速度 0.75 m/s²|C|首秒 a＝2，故 v(1)＝6，位移＝(4＋6)/2×1＝5 m，A 錯。|第二秒 a＝0，再走 6 m。前兩秒平均速度＝(5＋6)/2＝5.5 m/s，C 對。|2～4 s 的加速度為 −1，故 v(3)＝5、v(4)＝4 m/s，B、D 錯。首末速度相等，平均加速度為零，E 錯。|注意 a＝0 的區間仍會累積位移。
+10|何時離原點最遠|由原點靜止出發。依圖求 0～8 s 內離原點最遠時的座標，單位為 m。~60;50;40;30;20|A　＋60 m|前 4 s，v 從 0 升至 5×4＝20 m/s，位移＝20×4/2＝40 m。|接著 a＝−10，經 20/10＝2 s 才停下。再走 20×2/2＝20 m，故 x(6)＝60 m。|6～8 s 反向走 10×2²/2＝20 m，末位置 40 m。比較兩端與轉折點的距離，最大為 60 m。|加速度在 4 s 變號。切換到位置圖確認轉向時刻。
+10|三角波速度圖|觀察 0～7 s 的折線，選出正確敘述。~1 s 時反向;第 2、3 秒內加速度等大反向;第 3 秒內速率增加;全程位移為負;前 2 s 與前 6 s 路程相同|C|1 s 前後速度都為正，僅斜率換號，A 錯。1～3 s 同一條直線的斜率為 −1 m/s²，B 錯。|第 3 秒即 2～3 s，速度從零降到 −1 m/s，速率由零增為 1，C 對。|四段位移為＋1、−1、＋1、−0.5 m，合計＋0.5 m。前 2 s 路程 1 m，前 6 s 為 3 m，故 D、E 錯。|比較 1 s 和 2 s，找出速度真正變號的位置。
+10|五秒內的總路程|x＝−2t²＋12t＋3（SI 制）。求前 5 s 的平均速率，單位 m/s。~5.2;5.0;4.8;4.6;4.4|A　5.2 m/s|位置式微分得 v＝−4t＋12，於 3 s 由正變負。|代入得 x(0)＝3、x(3)＝−18＋36＋3＝21、x(5)＝−50＋60＋3＝13 m。|先走 18 m，再回走 8 m。平均速率＝(18＋8)/5＝5.2 m/s。只用末位置減初位置會算成平均速度 2 m/s。|觀察 3 s 後位置下降時路程的變化。
+10|回到出發點|已知直線上的位置 x＝t²−2t＋1（SI 制）。哪些敘述成立？~空間軌跡為拋物線;前 2 s 位移為 1 m;2 s 末速率為 0.5 m/s;前 2 s 平均速度大小等於平均速率;2 s 末回到出發點|E|x＝(t−1)²，位置對時間的圖是拋物線，實際只沿直線走，A 錯。|x(0)＝1、x(1)＝0、x(2)＝1 m，位移為零，故 B 錯、E 對。|v＝2t−2，末速率 2 m/s，C 錯。路程 2 m，平均速率 1 m/s，平均速度為零，D 錯。|比較上方直線軌道與下方位置曲線。
+11|三次式的兩次微分|x＝t³＋2t²−3t＋4（SI 制）。依序求 1～3 s 的平均速度、3 s 的速度、1～3 s 的平均加速度及 3 s 的加速度。|18 m/s ｜ 36 m/s ｜ 16 m/s² ｜ 22 m/s²|x(1)＝1＋2−3＋4＝4，x(3)＝27＋18−9＋4＝40 m。故平均速度＝(40−4)/(3−1)＝18 m/s。|v＝3t²＋4t−3，代入 1、3 得 4、36 m/s。平均加速度＝(36−4)/2＝16 m/s²。|再微分得 a＝6t＋4，代入 3 得 22 m/s²。|在 1 s 與 3 s 讀取位置和速度，分辨區間與單一時刻。
+11|由速度還原位置|v＝2t−3，初位置 −2 m（SI 制）。判斷各項，並留意 B 未限定運動時間。~x＝t²−3t−2;在 x 軸上距起點最遠為 9/4 m;承 B，時刻為 5/2 s;前 2 s 平均速率 1 m/s;3/2 s 再次回到出發點|按全程解讀選 A；若限首次向負方向運動則 A、B|積分得 x＝t²−3t＋C，初始條件給 C＝−2。配方得 x＝(t−1.5)²−4.25，於 1.5 s 折返，向左最遠 2.25 m，C 錯。|全程若不限時間，向右距離會無限增加，B 沒有全程最大值。令 x＝−2 得 t(t−3)＝0，再次回到起點是 3 s，E 錯。|x(2)＝−4 m，折返後走 0.25 m，平均速率＝(2.25＋0.25)/2＝1.25 m/s，D 錯。|拖到 4 s，檢查此時離起點是否已超過 9/4 m。
+11|從加速度積分兩次|a＝2t−1，初速度 −2 m/s、初位置 −2 m。判斷各項（SI 制）。~x＝t³/3−t²/2−2t−2;在負 x 軸上距起點最遠為 10/3 m;速度轉折發生在 5/2 s;前 2 s 平均速度為 1 m/s;前 2 s 平均速率為 5/3 m/s|A、B、E|積分並代入初值，v＝t²−t−2＝(t−2)(t＋1)，再積分得 x＝t³/3−t²/2−2t−2，A 對。|速度在 a＝0 時即 0.5 s 取最小值，運動方向則在 2 s 改變，兩者皆非 2.5 s。x(2)＝8/3−2−4−2＝−16/3 m。負半軸上向左最多離起點 10/3 m，向右至原點僅 2 m，B 對。|前 2 s 全程向負方向，位移 −10/3 m，平均速度 −5/3 m/s。路程為 10/3 m，平均速率 5/3 m/s，D 錯、E 對。|分別停在 0.5 s、2 s，對照速度最低與位置最低。`.split('\n').map(x=>x.split('|')), $=s=>document.querySelector(s), colors=['#00796f','#c45217','#6851ab'],fmt=x=>Number.isFinite(x)?String(+x.toFixed(3)):'—', pi=Math.PI;
+function model(n,p){
+let T=4,k=0,F,pts=[],notes=[],axis='',unit=['m','m/s','m/s²','s'],dots=[],tag='',guide=[],marks=[],relative=false;
+function line(K,P,x=0,v=0){
+ k=K;pts=P;T=P.at(-1)[0];F=t=>{let X=x,V=v,A=0;
+ for(let i=1;i<P.length;i++){let [s,y]=P[i-1],[e,z]=P[i],u=Math.min(t,e)-s;if(e===s)continue;let m=(z-y)/(e-s);
+ if(K===0){X=y+m*u;V=m;A=0}
+ if(K===1){X+=y*u+m*u*u/2;V=y+m*u;A=m}
+ if(K===2){X+=V*u+y*u*u/2+m*u**3/6;V+=y*u+m*u*u/2;A=y+m*u}
+ if(t<e||i===P.length-1)break
+ }return [X,V,A]}}
+const poly=(a,b,c,d)=>t=>[a*t**3+b*t*t+c*t+d,3*a*t*t+2*b*t+c,6*a*t+2*b];
+switch(n){
+case -3:F=poly(0,2,-4,3);break;
+case -2:line(2,[[0,2],[3,5]],0,2);break;
+case -1:line(1,[[0,0],[2,12],[5,12],[8,0],[10,-8],[12,0]]);marks=[7];break;
+case 0:line(2,[[0,6],[2,0],[6,-12]],0,18);break;
+case 1:T=3;F=t=>[t*pi*p,pi*p,0];break;
+case 2:case 3:{let h=n===2?2:p;line(0,[[0,0],[h,12],[h+(n===2?12/p:1),0]]);unit=['km','km/h','km/h²','h'];break}
+case 4:line(2,[[0,4],[4,0]]);k=1;break;
+case 5:line(2,[[0,p],[4,0]]);k=1;break;
+case 6:F=poly(0,p/2,4,0);k=1;break;
+case 7:line(0,[[0,5],[5,15],[7,15],[9,-15],[10,0]]);marks=[8];break;
+case 8:T=22;F=t=>[Math.max(0,2*t-20),t<10?0:2,0];dots=[t=>[t,1,0],t=>[10+t/2,.5,0]];marks=[10,20];notes=[[20,20,'A']];break;
+case 9:case 20:T=1;relative=true;k=n===9?0:1;unit=['','','',''];F=k?t=>[t**3/3,t*t,2*t]:t=>[t*t,t*2,2];dots=k?[t=>[t*t/2,t,1],t=>[p+t*t-t**3/3,2*t-t*t,2-2*t]]:[t=>[t,1,0],t=>[2*t-t*t,2-2*t,-2]];break;
+case 10:T=6;F=t=>{let z=t-2,u=Math.min(t-1,0);return [.75+.25*z*z+.75*u*u,.5*z+1.5*u,t<1?2:.5]};guide=[[1,0],[6,2.5]];break;
+case 11:T=6;relative=true;unit=['','','',''];F=t=>t<2?[Math.sin(pi*t/4),pi/4*Math.cos(pi*t/4),-pi*pi/16*Math.sin(pi*t/4)]:[.65+.35*Math.cos(pi*(t-2)/2),-.175*pi*Math.sin(pi*(t-2)/2),-.0875*pi*pi*Math.cos(pi*(t-2)/2)];notes=[0,2,3,4,5,6].map((t,i)=>[t,F(t)[0],'ABCDEF'[i]]);break;
+case 12:line(1,[[0,-5],[2,0],[4,5]]);break;
+case 13:line(1,[[0,2],[p,-6]]);break;
+case 14:line(1,[[0,0],[1,4],[2,4],[4,-4],[6,-4],[9,8],[10,0]]);marks=[3,7];break;
+case 15:{T=p;k=1;let w=2*pi/T;F=t=>[(1-Math.cos(w*t))/w,Math.sin(w*t),w*Math.cos(w*t)];break}
+case 16:line(1,[[0,0],[5,300],[5+p,0]]);break;
+case 17:line(1,[[0,4],[10,-2]]);break;
+case 18:T=7;k=1;F=t=>[10*t**4/864,10*(t/6)**3,5*(t/6)**2];guide=[[4,0],[7,15]];notes=[[6,10,'P']];break;
+case 19:line(1,[[0,10],[6,0],[12,-10]]);break;
+case 21:T=25;k=1;F=t=>[t*t,2*t,2];dots=[t=>[20*t,20,0]];marks=[10,20];break;
+case 22:line(2,[[0,0],[2,20],[3,20],[4,0],[5,0],[7,-20],[9,-20],[12,0]],0,10);break;
+case 23:line(2,[[0,2],[1,2],[1,0],[2,0],[2,-1],[4,-1]],0,4);break;
+case 24:line(2,[[0,5],[4,5],[4,-10],[8,-10]]);break;
+case 25:line(1,[[0,0],[1,1],[3,-1],[5,1],[7,-1]]);break;
+case 26:T=5;F=poly(0,-2,12,3);break;
+case 27:T=2;F=poly(0,1,-2,1);break;
+case 28:T=3;F=poly(1,2,-3,4);break;
+case 29:F=poly(0,1,-3,-2);k=1;break;
+case 30:F=poly(1/3,-.5,-2,-2);k=2;break}
+let fs=[F,...dots],times=[...new Set([...Array.from({length:241},(_,i)=>T*i/240),...pts.map(r=>r[0])])].sort((a,b)=>a-b);
+let series=fs.map(f=>times.map(t=>[t,...f(t)])),xs=series.flat().map(r=>r[1]),lo=Math.min(0,...xs),hi=Math.max(0,...xs);
+return {n,T,k,F,fs,pts,notes,guide,unit,relative,marks,times,series,lo,hi,p}}
+const path=(a,c,w=2.7,extra='')=>'<polyline points="'+a.map(q=>q.map(v=>+v.toFixed(2)).join(',')).join(' ')+'" stroke="'+c+'" stroke-width="'+w+'" fill="none" '+extra+'/>',txt=(x,y,s,c='#27485b',anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" style="fill:'+c+'">'+s+'</text>',dot=(x,y,c)=>'<circle cx="'+x+'" cy="'+y+'" r="5" stroke="white" stroke-width="1.5" fill="'+c+'"/>',svg=(s,h)=>'<svg viewBox="0 0 400 '+h+'" role="img" aria-label="運動圖示">'+s+'</svg>';
+function yin(m,t){let pt=u=>{let a=u*pi;return u<=1?[200-82*Math.sin(a),110+82*Math.cos(a)]:u<=1.5?[200-41*Math.sin(2*a),69-41*Math.cos(2*a)]:u<=2?[200+41*Math.sin(2*a-pi),151+41*Math.cos(2*a)]:[200+82*Math.sin(a),110+82*Math.cos(a)]},curve=u=>Array.from({length:301},(_,i)=>pt(i*u/300)),s=path(curve(3),'#6e8795')+txt(200,16,'C')+txt(200,212,'A')+txt(103,115,'B')+txt(297,115,'D')+txt(215,111,'O');
+if(t!=null){let [x,y]=pt(t);s+=path(curve(t),colors[0],4)+path([[200,192],[x,y]],colors[1],2,'stroke-dasharray="5 3"')+dot(x,y,colors[1]);return [svg(s,220),'路程 '+fmt(t*pi*m.p)+' m　位移大小 '+fmt(Math.hypot(x-200,y-192)*m.p/82)+' m']}return [svg(s,220)]}
+function draw(m,t,j=m.k){
+let {T,F,fs,series,marks,unit,relative,pts,notes,guide,k,n,lo,hi}=m;if(n===1)return yin(m,t);
+let active=t!=null,multi=fs.length>1,vals=series.flat().map(r=>r[j+1]),a=Math.min(0,...vals),b=Math.max(0,...vals);if(a===b)b++;
+let X=u=>50+316*u/T,Y=v=>173-137*(v-a)/(b-a),s='',g='#dce6e8',r='',lab='xva'[j],ut=unit[3],un=unit[j],z=Y(0),ticks=[...new Set([0,T,...marks,...pts.map(q=>q[0])])].sort((x,y)=>x-y);
+if(ticks.length<=3&&Number.isInteger(T)&&T<=12)ticks=Array.from({length:T+1},(_,i)=>i);
+if(n===15)ticks=[0,T/4,T/2,3*T/4,T];
+if(n===19)ticks=[0,2,4,6,8,10,12];if(n===21)ticks=[0,10,20,25];
+if(n===8)ticks=[0,10,20];
+if(n===-1)ticks=[0,2,5,7,8,10,12];if(relative)ticks=[0,T];
+if(active&&n===15)ticks=Array.from({length:5},(_,i)=>i*T/4);
+let yt=[a,0,b];if(n===-1&&j===1)yt.push(4);if(j===k)yt.push(...pts.map(q=>q[1]));if(n===8&&j===0)yt=[0,10,20];if(n===10&&j===0)yt=[0,1,2,3,4];if(n===18&&j===1)yt=[0,5,10,15];if(n===21&&j===1)yt=[0,20,50];if(n===15&&!active)yt=[0];if(relative)yt=[0];
+for(let v of new Set(yt)){s+=path([[50,Y(v)],[370,Y(v)]],g,1)+txt(43,Y(v)+5,fmt(v),'#486374','end')}
+for(let [i,u] of ticks.entries()){s+=path([[X(u),36],[X(u),173]],g,1)+txt(X(u),193,relative?(n===20&&u?'t':u?'':'0'):n===15&&!active?['0','T/4','T/2','3T/4','T'][i]:fmt(u))}
+s+=path([[50,26],[50,178]],'#647f90',1.3)+path([[50,z],[378,z]],'#647f90',1.3)+txt(10,17,lab+(relative?'':n===15&&!active?'':' ('+un+')'),colors[0],'start')+txt(389,211,'t'+(ut&&!(n===15&&!active)?' ('+ut+')':''),'#456','end');
+if(multi)s+=fs.map((_,i)=>txt(170+65*i,17,'● '+'甲乙丙'[i],colors[i])).join('');
+if(n===10&&active&&j===0)s+=path([[X(1),Y(1)],[X(3),Y(1)]],colors[2],2);if(j===k){if(guide.length)s+=path(guide.map(([u,v])=>[X(u),Y(v)]),'#b25720',1.8,'stroke-dasharray="5 4"');for(let [u,v,l] of notes)s+=txt(X(u)+5,Y(v)-9,l)}
+let rows=fs.map(f=>f(t||0)),track='',H=0;
+if(active){
+H=multi?fs.length*26+9:40;
+let pos=x=>50+315*(x-lo)/(hi-lo||1);
+rows.forEach(([x,v],i)=>{let y=19+26*i;track+=txt(23,y+5,multi?'甲乙丙'[i]:'x')+path([[50,y],[365,y]],g,4)+path([[pos(0),y-6],[pos(0),y+6]],'#72899b',1)+path([[pos(fs[i](0)[0]),y],[pos(x),y]],colors[i],2)+dot(pos(x),y,colors[i])});
+if(j>0&&!multi){let arr=series[0].filter(q=>q[0]<t).concat([[t,...rows[0]]]);for(let i=1;i<arr.length;i++){let u=arr[i-1][0],v=arr[i][0],h=F((u+v)/2)[j];s+=path([[X(u),z],[X(u),Y(h)],[X(v),Y(h)],[X(v),z]],h<0?'#f7dbc5':'#bee8df',.6,'style="fill:'+(h<0?'#f7dbc5':'#bee8df')+'"')}}
+s+=path([[X(t),26],[X(t),178]],'#a66d36',1.4,'stroke-dasharray="4 4"')}
+let corner=pts.slice(1,-1).some(q=>Math.abs(q[0]-t)<1e-7)&&![0,12,19].includes(n);
+series.forEach((arr,i)=>{let c=colors[i],q=j===k&&pts.length?pts:arr.map(r=>[r[0],r[j+1]]);
+if(n===8&&i===0)q=j===0?[[10,0],[22,24]]:j===1?[[0,0],[10,0],[10,2],[22,2]]:q;if(j>k&&pts.length){for(let h=1;h<pts.length;h++){let u=pts[h-1][0],v=pts[h][0],y=Y(F((u+v)/2)[j]);s+=path([[X(u),y],[X(v),y]],c)}}else s+=path(q.map(([u,v])=>[X(u),Y(v)]),c);
+if(active){let h=rows[i][j],sl=rows[i][j+1],u=X(t),v=Y(h);if(sl!=null&&!(corner&&j>=k)){let d=Math.min(.13*T,.28*(b-a)/(Math.abs(sl)||.001)),l=Math.min(t,d),rr=Math.min(T-t,d);s+=path([[X(t-l),Y(h-sl*l)],[X(t+rr),Y(h+sl*rr)]],multi?c:'#d77a31',2,'stroke-dasharray="4 2"')}
+if(!(corner&&j>=k))s+=dot(u,v,c)}});
+if(active){r=rows.map((row,i)=>(multi?'<span style="color:'+colors[i]+'">'+'甲乙丙'[i]+'　</span>':'')+row.map((v,h)=>'xva'[h]+' '+fmt((corner&&h>k)||(k===2&&corner&&h===2)||(n===10&&t===1&&h===2)||(n===11&&t===2&&h===2)?NaN:v)+(unit[h]?' '+unit[h]:'')).join('　')).join('<br>');
+if(!multi){let last=F(0)[0],d=0;for(let q of series[0]){if(q[0]>t)break;d+=Math.abs(q[1]-last);last=q[1]}let dx=rows[0][0]-F(0)[0];d+=Math.abs(rows[0][0]-last);r+='<br>位移 '+fmt(dx)+'　路程 ≈ '+fmt(d)+' '+unit[0];if(t>0)r+='<br>平均速度 '+fmt(dx/t)+'　平均速率 ≈ '+fmt(d/t)+' '+unit[1]}
+if(n===21)r+='<br>甲相對乙的位置 '+fmt(rows[0][0]-rows[1][0])+' m'}
+return [svg(track+'<g transform="translate(0 '+H+')">'+s+'</g>',H+217),r]}
+const params={1:['半徑 R（m）',1,5,1,2],2:['下山速率（km/h）',4,24,1,12],3:['上山時間（h）',1,5,.5,2],5:['初加速度（m/s²）',-6,6,1,-4],6:['加速度（m/s²）',-4,4,.5,-2],13:['總時間（s）',2,10,1,4],15:['週期（s）',2,12,1,8],16:['煞停時間（s）',1,5,.5,1],20:['丙的初位置',-1,1,.1,0]};
+const has=[-1,0,1,7,8,9,10,11,12,14,15,18,19,20,21,22,23,24,25],cards=$('#cards'),group=$('#group'),jump=$('#jump'),states=[];
+for(let p=4;p<=11;p++)group.add(new Option('P.'+p,p));
+const math=s=>s.replace(/(\d+)\/(\d+)(?![\d.])/g,'<math><mfrac><mn>$1</mn><mn>$2</mn></mfrac></math>');
+raw.forEach(([page,title,body,ans,...steps],i)=>{
+let n=i-3,name=n<=0?'例題 '+(n+4):'習題 '+n,[prompt,opts]=body.split('~'),param=params[n],m=model(n,param?.[4]),article=document.createElement('article'),tip=steps.pop();
+article.id='q'+(i+1);article.innerHTML='<small>P.'+page+'　／　'+name+'</small><h2>'+title+'</h2><div class="question"><div><p>'+prompt+'</p>'+(opts?'<div class="opts">'+opts.split(';').map((s,j)=>'<span><b>'+String.fromCharCode(65+j)+'</b>　'+math(s)+'</span>').join('')+'</div>':'')+'</div>'+(has.includes(n)?draw(m,null)[0]:'')+'</div><button class="open" aria-expanded="false" aria-controls="a'+i+'">＋　展開詳解與模擬</button><section hidden id="a'+i+'"><div class="answer">'+math(ans)+'</div><div class="split"><div>'+steps.map((s,h)=>'<p class="step"><b>'+(h+1)+'</b>'+s+'</p>').join('')+'<p class="tip"><b>試一試　</b>'+tip+'</p></div><div class="lab"><div class="bar">'+(n===1?'<b>路徑追蹤</b>':['位置 x','速度 v','加速度 a'].map((s,h)=>'<button data-j="'+h+'">'+s+'</button>').join(''))+'</div><div class="plot"></div><div class="read"></div><label><span class="time"></span><input class="scrub" aria-label="動畫進度" type=range min=0 max=1200 value=0></label>'+(param?'<label>'+param[0]+' <b></b><input type=range class="par" min="'+param[1]+'" max="'+param[2]+'" step="'+param[3]+'" value="'+param[4]+'"></label>':'')+'<div class="bar"><button class="play on">▶ 播放</button><button class="reset">重設</button><select aria-label="播放倍率"><option value="1">正常</option><option value=".5">慢速</option><option value="2">快速</option></select></div><small>'+(n===1?'綠線為路程，橘線為位移':(m.relative?'相對尺度示意　':'')+'上方圓點為位置，下圖可切換物理量。'+(param?'調參只影響模擬。':''))+'</small></div></div></section>';
+cards.append(article);let q=s=>article.querySelector(s),op=q('.open'),panel=q('section'),play=q('.play'),slider=q('.scrub'),par=q('.par'),j=m.k,id=0,prev=0,v=0;
+function render(){let t=m.T*v/1200,[pic,read]=draw(m,t,j);q('.plot').innerHTML=pic;q('.read').innerHTML=read;q('.time').textContent=(m.relative||n===1?'進度 '+fmt(v/12)+'%':'t = '+fmt(t)+' / '+fmt(m.T)+' '+m.unit[3]);if(par)q('label b').textContent=par.value;
+article.querySelectorAll('[data-j]').forEach(b=>{b.classList.toggle('on',+b.dataset.j===j);b.setAttribute('aria-pressed',+b.dataset.j===j)})}
+function pause(){cancelAnimationFrame(id);id=0;play.textContent='▶ 播放'}
+function frame(now){if(!prev)prev=now;if(now-prev>=32){v=Math.min(1200,v+(now-prev)*.15*+q('select').value);prev=now;slider.value=v;render()}if(v>=1200)pause();else id=requestAnimationFrame(frame)}
+function toggle(show){pause();panel.hidden=!show;op.setAttribute('aria-expanded',show);op.textContent=show?'－　收合詳解與模擬':'＋　展開詳解與模擬';if(show)render();count()}
+op.onclick=()=>toggle(panel.hidden);play.onclick=()=>{if(id)return pause();if(v>=1200)v=0;prev=0;play.textContent='Ⅱ 暫停';id=requestAnimationFrame(frame)};
+slider.oninput=()=>{pause();v=+slider.value;render()};article.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{j=+b.dataset.j;render()});
+if(par)par.oninput=()=>{pause();m=model(n,+par.value);render()};
+q('.reset').onclick=()=>{pause();v=slider.value=0;if(par){par.value=param[4];m=model(n,param[4])}j=m.k;render()};
+states.push({article,n,name,toggle,page,panel})});
+function count(){$('#count').textContent='已展開 '+states.filter(s=>!s.panel.hidden).length+' / '+states.filter(s=>!s.article.hidden).length}
+function filter(){let h=+group.value;jump.innerHTML='<option value="">跳至題號</option>';for(let s of states){s.article.hidden=!(h===0||(h===1&&s.n<=0)||(h===2&&s.n>0)||+s.page===h);if(s.article.hidden)s.toggle(false);else jump.add(new Option(s.name,s.article.id))}count()}
+group.onchange=()=>{filter();cards.scrollIntoView();window.scrollBy(0,-80)};jump.onchange=()=>{if(jump.value){$('#'+jump.value).scrollIntoView();jump.value=''}};$('#closeAll').onclick=()=>states.forEach(s=>s.toggle(false));filter();if(/^#q\d+$/.test(location.hash))$(location.hash)?.scrollIntoView();
+</script></html>
