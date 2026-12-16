@@ -23,6 +23,22 @@ const CATS = ['自學評量', '錯題詳解', '探究與實作', '課程工具',
 
 const WORKS = [
 {
+  "id": "motion-inquiry-01-gpt",
+  "title": "高一探究｜直線運動學 P.1–11（GPT 版）",
+  "desc": "4 道例題與 30 道補充習題。沿時間軸拖曳，對照位置、速度與加速度，從圖線斜率和面積判讀折返與追及。",
+  "url": "https://addielu-phy.github.io/motion-inquiry-01-gpt/",
+  "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/motion-inquiry-01-gpt",
+  "cat": "探究與實作",
+  "tags": [
+    "物理",
+    "運動學",
+    "互動模擬",
+    "GPT 版"
+  ],
+  "date": "2026-12",
+  "featured": true
+},
+{
   "id": "power-13-3-gpt",
   "title": "13-3 電功率及電流熱效應｜互動例題（GPT 版）",
   "desc": "從扶梯的垂直速度求新增電流，再用馬達與兩顆電池的串聯電路，追蹤機械輸出、充電與焦耳熱。附七組進階試題 PDF（學生版與教師版）。",
