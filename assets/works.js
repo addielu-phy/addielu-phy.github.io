@@ -23,6 +23,24 @@ const CATS = ['自學評量', '錯題詳解', '探究與實作', '課程工具',
 
 const WORKS = [
 {
+  "id": "typt-2027-p05-lab",
+  "title": "TYPT 2027 第 5 題｜Y 形擺研究室（GPT 版）",
+  "desc": "從兩個擺長到李薩如圖形。同步觀察正面、側面與俯視動畫，比較小角度與非線性模型，匯入 CSV 擬合頻率、相位與阻尼。",
+  "url": "https://addielu-phy.github.io/typt-2027-p05-lab/",
+  "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/typt-2027-p05-lab",
+  "cat": "探究與實作",
+  "tags": [
+    "TYPT 2027",
+    "Y 形擺",
+    "互動模擬",
+    "數據建模"
+  ],
+  "date": "2026-12",
+  "featured": true,
+  "embed": false,
+  "note": "需教材共用碼"
+},
+{
   "id": "motion-inquiry-01-gpt",
   "title": "高一探究｜直線運動學 P.1–11（GPT 版）",
   "desc": "4 道例題與 30 道補充習題。沿時間軸拖曳，對照位置、速度與加速度，從圖線斜率和面積判讀折返與追及。",
