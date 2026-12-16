@@ -23,6 +23,22 @@ const CATS = ['自學評量', '錯題詳解', '探究與實作', '課程工具',
 
 const WORKS = [
 {
+  "id": "wave-optics-11-1-2-gpt",
+  "title": "物理光學 11-1、11-2｜光的模型與干涉（GPT 版）",
+  "desc": "4 道例題與 48 道練習。比較質點與波動模型，拖曳游標檢驗亮暗紋、異色重合與薄膜光程差，逐題展開推導。",
+  "url": "https://addielu-phy.github.io/wave-optics-11-1-2-gpt/",
+  "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/wave-optics-11-1-2-gpt",
+  "cat": "課程工具",
+  "tags": [
+    "高中物理",
+    "物理光學",
+    "雙狹縫",
+    "GPT 版"
+  ],
+  "date": "2026-12",
+  "featured": true
+},
+{
   "id": "typt-2027-p05-lab",
   "title": "TYPT 2027 第 5 題｜Y 形擺研究室（GPT 版）",
   "desc": "從兩個擺長到李薩如圖形。同步觀察正面、側面與俯視動畫，比較小角度與非線性模型，匯入 CSV 擬合頻率、相位與阻尼。",
