@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>物理光學（波動光學）教學資源脈絡庫｜教案・動畫・評量・GitHub 開源（Gemini 版）</title>
+  <meta name="description" content="系統化彙整 GitHub 開源物理光學專案、PhET／oPhysics／Walter Fendt／JavaLab 互動動畫、國內外 108 課綱教案與 PER 線上評量，依六大教學脈絡編排並內建波動光學即時模擬台（Gemini 版）。">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script>
+    (function () {
+      var t;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="spectrum-bar" aria-hidden="true"></div>
+
+  <header class="site-topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="brand-title" href="#top">物理光學資源脈絡庫</a>
+        <span class="gemini-badge">✨ Gemini 版</span>
+      </div>
+      <nav class="top-nav" aria-label="頁面快速導覽">
+        <a class="nav-link" href="#pathway">六階段脈絡</a>
+        <a class="nav-link" href="#interactive-lab">互動模擬台</a>
+        <a class="nav-link" href="#directory">全庫檢索</a>
+        <a class="nav-link" href="#bundles">備課組合包</a>
+        <a class="nav-link" href="#methodology">查核說明</a>
+      </nav>
+      <div class="top-actions">
+        <a class="btn-back" href="../works.html">← 全部作品</a>
+        <button type="button" class="btn-theme" id="theme-toggle" aria-label="切換深淺色主題" title="切換深淺色主題">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="page-title">
+      <p class="hero-eyebrow">108 課綱選修物理 III · WAVE OPTICS CURATED HUB · GEMINI EDITION</p>
+      <h1 id="page-title">物理光學（波動光學）教學資源脈絡庫</h1>
+      <p class="hero-lead">
+        跨平台彙整 <strong>GitHub 開源波動光學模擬器</strong>、<strong>PhET／oPhysics／Walter Fendt／JavaLab 互動動畫</strong>、<strong>台灣 108 課綱與國際開放教案</strong>、<strong>PER 研究級線上診斷評量</strong>，並串聯 <strong>APG 站內雙狹縫與單狹縫互動實驗室</strong>。依「概念建構 → 干涉 → 繞射 → 薄膜 → 偏振 → 實作評量」六階段脈絡編排，讓備課、課堂演示與探究實作一次到位。
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#pathway">從六階段教學脈絡開始 ↓</a>
+        <a class="btn-secondary" href="#interactive-lab">直接操作內建光學模擬台</a>
+        <a class="btn-secondary" href="#directory">依條件檢索全部資源</a>
+      </div>
+      <div class="kpi-strip" id="kpi-strip" aria-label="收錄資源統計"></div>
+    </section>
+
+    <!-- Section 1: 6-Stage Curriculum Pathway -->
+    <section class="section-block" id="pathway" aria-labelledby="pathway-heading">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">01 · CURRICULUM PATHWAY</p>
+          <h2 id="pathway-heading">六階段教學脈絡地圖</h2>
+          <p class="section-sub">點選各學習階段，立即檢視核心公式、物理教育研究（PER）常見迷思、建議課堂流程與「教案 × 動畫 × 評量 × 開源」四維推薦配對。</p>
+        </div>
+      </div>
+
+      <div class="pathway-tabs" id="pathway-tabs" role="tablist" aria-label="物理光學六階段脈絡"></div>
+      <div class="stage-detail-card" id="stage-detail" aria-live="polite"></div>
+    </section>
+
+    <!-- Section 2: Built-in Interactive Wave Optics Lab -->
+    <section class="section-block" id="interactive-lab" aria-labelledby="lab-heading">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">02 · INTERACTIVE SANDBOX</p>
+          <h2 id="lab-heading">內建波動光學即時模擬對照台</h2>
+          <p class="section-sub">免切換分頁，課堂投影即可即時比較雙狹縫繞射包絡與缺級、單狹縫中央亮紋寬度、薄膜半波損失與三偏振片馬呂斯定律。</p>
+        </div>
+      </div>
+
+      <div class="lab-shell">
+        <div class="lab-mode-bar" role="group" aria-label="選擇光學模擬模式">
+          <button type="button" class="lab-mode-btn active" data-mode="double-slit" aria-pressed="true">雙狹縫干涉 × 繞射包絡</button>
+          <button type="button" class="lab-mode-btn" data-mode="single-slit" aria-pressed="false">單狹縫繞射</button>
+          <button type="button" class="lab-mode-btn" data-mode="thin-film" aria-pressed="false">薄膜干涉與半波損失</button>
+          <button type="button" class="lab-mode-btn" data-mode="polarization" aria-pressed="false">偏振與馬呂斯定律</button>
+        </div>
+
+        <div class="lab-layout">
+          <div class="lab-canvas-wrap">
+            <canvas id="optics-canvas" aria-label="波動光學即時互動模擬畫布"></canvas>
+            <div class="lab-readout" id="lab-readout" aria-live="polite"></div>
+          </div>
+          <div class="lab-controls" id="lab-controls" aria-label="模擬參數控制面板"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Full Resource Directory -->
+    <section class="section-block" id="directory" aria-labelledby="dir-heading">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">03 · RESOURCE DIRECTORY</p>
+          <h2 id="dir-heading">全庫資源檢索與多維篩選</h2>
+          <p class="section-sub">支援依「資源類型、教學階段、語言、適用層級與關鍵字」交叉篩選，並可一鍵複製 Markdown 或匯出 JSON 供 Google Classroom 與備課筆記使用。</p>
+        </div>
+      </div>
+
+      <div class="filter-panel">
+        <div class="filter-top-row">
+          <div>
+            <label class="sr-only" for="search-input">搜尋資源關鍵字</label>
+            <input id="search-input" class="search-input" type="search" placeholder="搜尋關鍵字：雙狹縫、偏振、Python、PhET、PhysPort、半波損失…" autocomplete="off">
+          </div>
+          <div>
+            <label class="sr-only" for="filter-stage">依教學階段篩選</label>
+            <select id="filter-stage" class="filter-select"></select>
+          </div>
+          <div>
+            <label class="sr-only" for="filter-lang">依語言篩選</label>
+            <select id="filter-lang" class="filter-select"></select>
+          </div>
+          <div>
+            <label class="sr-only" for="filter-level">依適用層級篩選</label>
+            <select id="filter-level" class="filter-select"></select>
+          </div>
+        </div>
+
+        <div class="cat-pills" id="cat-pills" role="group" aria-label="依資源類型篩選"></div>
+
+        <div class="directory-toolbar">
+          <p class="result-status" id="result-status" role="status" aria-live="polite"></p>
+          <div class="toolbar-right">
+            <button type="button" class="btn-small active" id="btn-view-grouped">依脈絡分組</button>
+            <button type="button" class="btn-small" id="btn-view-flat">全部卡片檢視</button>
+            <button type="button" class="btn-small" id="btn-reset-filters">重設篩選</button>
+            <button type="button" class="btn-small" id="btn-copy-md">複製 Markdown</button>
+            <button type="button" class="btn-small" id="btn-export-json">匯出 JSON</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="directory-results" aria-live="polite"></div>
+    </section>
+
+    <!-- Section 4: Ready-to-Teach Classroom Bundles -->
+    <section class="section-block" id="bundles" aria-labelledby="bundles-heading">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">04 · TEACHING RECIPES</p>
+          <h2 id="bundles-heading">情境式備課組合包</h2>
+          <p class="section-sub">依據四種常見教學情境（標準進度、探究實作、段考診斷、資優物奧），直接串好「一步接一步」的跨平台資源流程。</p>
+        </div>
+      </div>
+      <div class="bundle-grid" id="bundle-grid"></div>
+    </section>
+
+    <!-- Section 5: Curation & Verification Notes -->
+    <section class="section-block" id="methodology" aria-labelledby="method-heading">
+      <div class="method-panel">
+        <p class="section-kicker">05 · CURATION & VERIFICATION</p>
+        <h2 id="method-heading" style="margin:0; font-family:'Noto Serif TC',serif; font-size:1.3rem;">收錄原則、查核紀錄與使用說明（Gemini 版）</h2>
+        <div class="method-grid">
+          <div class="method-item">
+            <h3>GitHub 與跨平台實測查核</h3>
+            <p>所有 GitHub 專案之星數、主要語言與授權條款均於 2026-12-16 透過 GitHub API 查核；PhET、oPhysics、Walter Fendt、JavaLab、OpenStax、PhysPort、MIT OCW、均一及 APG 站內連結皆以實查網址建檔，杜絕失效空泛連結。</p>
+          </div>
+          <div class="method-item">
+            <h3>對齊 108 課綱與國際 PER</h3>
+            <p>依台灣高中選修物理 III 教學順序為主幹，並於各階段補充物理教育研究（PER）常見迷思概念，將「動畫演示」與「診斷評量、實拍數據剖析」有脈絡地配對，避免流於單純看動畫。</p>
+          </div>
+          <div class="method-item">
+            <h3>授權與校園網路提醒</h3>
+            <p>本站僅彙整公開教育與開源資源索引，不蒐集使用者個資。部分進階工具（如 PhET 教師教案下載或 PhysPort 完整量表）需免費教師驗證；課堂使用前建議先於校內網路測試 YouTube 與外部網站連線。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>物理光學（波動光學）教學資源脈絡庫 · <strong>Gemini 版</strong>（2026-12 策展彙整）</span>
+      <span><a href="../works.html">回到 APG 全部作品</a> · <a href="https://github.com/addielu-phy/addielu-phy.github.io/tree/main/wave-optics-resources-gemini" target="_blank" rel="noopener">檢視 GitHub 原始碼</a></span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="lab.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

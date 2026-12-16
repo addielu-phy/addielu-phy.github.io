@@ -23,6 +23,23 @@ const CATS = ['自學評量', '錯題詳解', '探究與實作', '課程工具',
 
 const WORKS = [
 {
+  "id": "wave-optics-resources-gemini",
+  "title": "物理光學（波動光學）教學資源脈絡庫（Gemini 版）",
+  "desc": "系統化彙整 GitHub 開源模擬、PhET／oPhysics／Walter Fendt／JavaLab 動畫、國內外教案與 PER 線上評量，依六大教學脈絡編排，內建雙狹縫、單狹縫、薄膜與偏振即時模擬台。",
+  "url": "https://addielu-phy.github.io/wave-optics-resources-gemini/",
+  "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/wave-optics-resources-gemini",
+  "cat": "課程工具",
+  "tags": [
+    "物理光學",
+    "波動光學",
+    "資源脈絡",
+    "開源模擬",
+    "Gemini 版"
+  ],
+  "date": "2026-12",
+  "featured": true
+},
+{
   "id": "wave-optics-gpt",
   "title": "波動光學｜六站探究與教學資源（GPT 版）",
   "desc": "從疊加、雙縫、單縫到光柵、薄膜與偏振。24 項資源、六節課教案、互動光強圖與 12 題即時評量。",
