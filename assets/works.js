@@ -23,6 +23,23 @@ const CATS = ['自學評量', '錯題詳解', '探究與實作', '課程工具',
 
 const WORKS = [
 {
+  "id": "wave-optics-gpt",
+  "title": "波動光學｜六站探究與教學資源（GPT 版）",
+  "desc": "從疊加、雙縫、單縫到光柵、薄膜與偏振。24 項資源、六節課教案、互動光強圖與 12 題即時評量。",
+  "url": "https://addielu-phy.github.io/wave-optics-gpt/",
+  "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/wave-optics-gpt",
+  "cat": "課程工具",
+  "tags": [
+    "高中物理",
+    "物理光學",
+    "干涉與繞射",
+    "線上評量",
+    "GPT 版"
+  ],
+  "date": "2026-12",
+  "featured": true
+},
+{
   "id": "wave-optics-11-1-2-gpt",
   "title": "物理光學 11-1、11-2｜光的模型與干涉（GPT 版）",
   "desc": "4 道例題與 48 道練習。比較質點與波動模型，拖曳游標檢驗亮暗紋、異色重合與薄膜光程差，逐題展開推導。",
