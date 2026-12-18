@@ -23,6 +23,22 @@ const CATS = ['自學評量', '錯題詳解', '探究與實作', '課程工具',
 
 const WORKS = [
 {
+  "id": "ai-perceptron-gpt",
+  "title": "解密 AI 黑盒子｜感知器與邏輯迴歸（GPT 版）",
+  "desc": "配合 62 頁教材的 8 單元、13 個互動實驗。逐筆修正感知器、旋轉三維平面，並以鳶尾花比較資料切分對 Softmax 分類的影響。",
+  "url": "https://addielu-phy.github.io/ai-perceptron-gpt/",
+  "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/ai-perceptron-gpt",
+  "cat": "AI × 教育",
+  "tags": [
+    "感知器",
+    "邏輯迴歸",
+    "鳶尾花",
+    "GPT 版"
+  ],
+  "date": "2026-12",
+  "featured": true
+},
+{
   "id": "wave-optics-resources-gemini",
   "title": "物理光學（波動光學）教學資源脈絡庫（Gemini 版）",
   "desc": "系統化彙整 GitHub 開源模擬、PhET／oPhysics／Walter Fendt／JavaLab 動畫、國內外教案與 PER 線上評量，依六大教學脈絡編排，內建雙狹縫、單狹縫、薄膜與偏振即時模擬台。",
