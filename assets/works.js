@@ -22,6 +22,7 @@
 const CATS = ['自學評量', '錯題詳解', '探究與實作', '課程工具', '社群與共備', 'AI × 教育'];
 
 const WORKS = [
+{"id":"optics-10-gpt","title":"第十章 幾何光學｜動態講義（GPT 版）","desc":"從折射、虹霓到薄透鏡，依 43 頁講義順序選讀。35 組例題與類題附分步推導和互動光路，另有 61 題自測。","url":"https://addielu-phy.github.io/optics-10-gpt/","repo":"https://github.com/addielu-phy/addielu-phy.github.io/tree/main/optics-10-gpt","cat":"錯題詳解","tags":["幾何光學","折射","色散","薄透鏡","GPT 版"],"date":"2026-12","featured":true},
 {"id":"inquiry-108","title":"身體的探究｜108 班期末進度","desc":"查看各組研究方向、三個實驗總覽、數據與分析進度，展開各組建議。","url":"https://addielu-phy.github.io/inquiry-108/","repo":"","cat":"探究與實作","tags":["實驗設計","進度追蹤","GPT"],"date":"2026-12","featured":true,"embed":false,"note":"需密碼"},
 {"id":"inquiry-106","title":"身體的探究｜106 班期末進度","desc":"檢視各組實驗設計、數據與下一步建議。","url":"https://addielu-phy.github.io/inquiry-106/","repo":"","cat":"探究與實作","tags":["實驗設計","進度追蹤","GPT"],"date":"2026-12","featured":true,"embed":false,"note":"需密碼"},
 {
