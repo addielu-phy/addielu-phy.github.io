@@ -22,6 +22,42 @@
 const CATS = ['自學評量', '錯題詳解', '探究與實作', '課程工具', '社群與共備', 'AI × 教育'];
 
 const WORKS = [
+{
+  "id": "ch10-geometric-optics-handout-gemini",
+  "title": "第十章 幾何光學｜原版動態講義（Gemini 版）",
+  "desc": "完整保留張峻輔老師第十章講義 43 頁原版版面，點選全章 103 張圖表即可在原位播放動態光學概念圖，涵蓋司乃耳定律、視深、全反射、三稜鏡色散與薄透鏡成像。",
+  "url": "https://addielu-phy.github.io/ch10-geometric-optics-handout-gemini/",
+  "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/ch10-geometric-optics-handout-gemini",
+  "cat": "課程工具",
+  "tags": [
+    "高中物理",
+    "幾何光學",
+    "動態講義",
+    "互動模擬",
+    "Gemini 版"
+  ],
+  "date": "2026-12",
+  "featured": true,
+  "series": "ch10-geometric-optics-gemini"
+},
+{
+  "id": "ch10-geometric-optics-examples-gemini",
+  "title": "第十章 幾何光學｜全章 20 道例題詳解與互動模擬（Gemini 版）",
+  "desc": "完整收錄第十章（§10-1 折射與全反射、§10-2 色散與偏向角、§10-3 薄透鏡）全 20 道例題：預設隱藏詳解、點擊展開 KaTeX 科學推導與 20 組即時互動光路／力圖模擬。",
+  "url": "https://addielu-phy.github.io/ch10-geometric-optics-examples-gemini/",
+  "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/ch10-geometric-optics-examples-gemini",
+  "cat": "錯題詳解",
+  "tags": [
+    "高中物理",
+    "幾何光學",
+    "例題詳解",
+    "互動模擬",
+    "Gemini 版"
+  ],
+  "date": "2026-12",
+  "featured": true,
+  "series": "ch10-geometric-optics-gemini"
+},
 {"id":"optics-10-gpt","title":"第十章 幾何光學｜動態講義（GPT 版）","desc":"從折射、虹霓到薄透鏡，依 43 頁講義順序選讀。35 組例題與類題附分步推導和互動光路，另有 61 題自測。","url":"https://addielu-phy.github.io/optics-10-gpt/","repo":"https://github.com/addielu-phy/addielu-phy.github.io/tree/main/optics-10-gpt","cat":"錯題詳解","tags":["幾何光學","折射","色散","薄透鏡","GPT 版"],"date":"2026-12","featured":true},
 {"id":"inquiry-108","title":"身體的探究｜108 班期末進度","desc":"查看各組研究方向、三個實驗總覽、數據與分析進度，展開各組建議。","url":"https://addielu-phy.github.io/inquiry-108/","repo":"","cat":"探究與實作","tags":["實驗設計","進度追蹤","GPT"],"date":"2026-12","featured":true,"embed":false,"note":"需密碼"},
 {"id":"inquiry-106","title":"身體的探究｜106 班期末進度","desc":"檢視各組實驗設計、數據與下一步建議。","url":"https://addielu-phy.github.io/inquiry-106/","repo":"","cat":"探究與實作","tags":["實驗設計","進度追蹤","GPT"],"date":"2026-12","featured":true,"embed":false,"note":"需密碼"},

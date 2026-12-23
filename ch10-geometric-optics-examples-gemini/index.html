@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第十章 幾何光學｜全章 20 道例題詳解與互動模擬（Gemini 版）</title>
+  <meta name="description" content="高中物理第十章《幾何光學》（§10-1 光的折射與全反射、§10-2 色散現象、§10-3 薄透鏡）全 20 道例題互動詳解：預設隱藏解答，點擊展開 KaTeX 正規科學推導與 20 組 HTML5 Canvas 互動光學模擬動畫（Gemini 版）。">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)})();</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="style.css">
+  <script defer src="sims.js?v=20261223-1"></script>
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="back-link" href="../works.html" title="返回 APG 全部作品">← APG 作品集</a>
+        <a class="back-link" href="../ch10-geometric-optics-handout-gemini/" title="返回第十章原版動態講義">📖 原版動態講義</a>
+        <div class="brand-title">
+          <span>第十章 幾何光學<span class="hide-xs">｜全章例題互動詳解</span></span>
+          <span class="badge-gemini" title="由 Gemini 製作">✨ Gemini 版</span>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <button type="button" id="btn-toggle-all" class="btn-ghost" aria-pressed="false">全部展開詳解</button>
+        <button type="button" id="btn-theme" class="btn-ghost">🌙 深色模式</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="hero-card" aria-label="單元總覽">
+      <div class="hero-kicker">
+        <span>CH.10 GEOMETRIC OPTICS</span>
+        <span>·</span>
+        <span>§10-1 ~ §10-3 FULL EXAMPLES</span>
+        <span>·</span>
+        <span>✨ Gemini 版</span>
+      </div>
+      <h1>第十章 幾何光學：全章 20 道例題詳解與互動模擬</h1>
+      <p class="hero-lead">
+        完整收錄張峻輔老師《第十章 幾何光學》講義內全部 <strong>20 道例題</strong>（含 §10-1 折射與全反射 13 題、§10-2 色散與偏向角 3 題、§10-3 薄透鏡成像 4 題）。每題先呈現原題與示意圖並預設隱藏詳解，點選<strong>「顯示詳解」</strong>即可於題目下方展開專屬互動光路／力圖模擬動畫與 KaTeX 正規科學推導。
+      </p>
+      <div class="hero-chips">
+        <span class="chip">📘 參考講義：chap10 幾何光學(111)</span>
+        <span class="chip">🔬 20 組即時光路與力圖模擬</span>
+        <span class="chip">∑ KaTeX 正規科學公式排版</span>
+        <span class="chip">✨ 版本註記：Gemini 版</span>
+      </div>
+      <div class="filter-bar">
+        <div class="filter-pills" role="group" aria-label="依小節篩選例題">
+          <button type="button" class="filter-pill active" data-filter="all">全部 20 題</button>
+          <button type="button" class="filter-pill" data-filter="10-1">§10-1 折射與全反射 (13)</button>
+          <button type="button" class="filter-pill" data-filter="10-2">§10-2 色散與偏向角 (3)</button>
+          <button type="button" class="filter-pill" data-filter="10-3">§10-3 薄透鏡成像 (4)</button>
+        </div>
+      </div>
+    </section>
+
+    <nav class="jump-strip" aria-label="例題快速跳轉">
+      <span class="jump-label">快速跳轉：</span>
+      <a class="jump-pill" href="#ex-1">10-1 例</a><a class="jump-pill" href="#ex-2">10-1 範1</a><a class="jump-pill" href="#ex-3">10-1 範2</a><a class="jump-pill" href="#ex-4">10-1 例1</a><a class="jump-pill" href="#ex-5">10-1 例2</a><a class="jump-pill" href="#ex-6">10-1 例3</a><a class="jump-pill" href="#ex-7">10-1 例4</a><a class="jump-pill" href="#ex-8">10-1 例5</a><a class="jump-pill" href="#ex-9">10-1 例6</a><a class="jump-pill" href="#ex-10">10-1 例7</a><a class="jump-pill" href="#ex-11">10-1 例8</a><a class="jump-pill" href="#ex-12">10-1 例9</a><a class="jump-pill" href="#ex-13">10-1 例10</a><a class="jump-pill" href="#ex-14">10-2 例1</a><a class="jump-pill" href="#ex-15">10-2 例2</a><a class="jump-pill" href="#ex-16">10-2 例3</a><a class="jump-pill" href="#ex-17">10-3 例1</a><a class="jump-pill" href="#ex-18">10-3 例2</a><a class="jump-pill" href="#ex-19">10-3 例3</a><a class="jump-pill" href="#ex-20">10-3 例4</a>
+    </nav>
+
+    <details class="concept-details">
+      <summary class="concept-summary">
+        <span>📖 展開第十章核心物理公式與符號規則速覽（司乃耳定律、視深、全反射、偏向角、薄透鏡）</span>
+        <span class="chev">▼</span>
+      </summary>
+      <div class="concept-grid">
+        <div class="concept-box">
+          <h3>§10-1 司乃耳定律與視深</h3>
+          <p>$$n_1\sin\theta_1 = n_2\sin\theta_2, \quad n = \frac{c}{v} = \frac{\lambda_0}{\lambda}$$</p>
+          <p>多層平介面視深：$$\frac{h'}{n'} = \frac{h_1}{n_1} + \frac{h_2}{n_2} + \cdots + \frac{h_k}{n_k}$$</p>
+        </div>
+        <div class="concept-box">
+          <h3>§10-1 全反射與臨界角</h3>
+          <p>光由光密（$n_1$）射向光疏（$n_2$）且 $\theta > \theta_c$：</p>
+          <p>$$\sin\theta_c = \frac{n_2}{n_1}, \quad \text{光纖}:\; \sin\theta < \sqrt{n_1^2 - n_2^2}$$</p>
+        </div>
+        <div class="concept-box">
+          <h3>§10-2 三稜鏡偏向角與色散</h3>
+          <p>$$r_1 + r_2 = \theta, \quad \delta = i_1 + i_2 - \theta$$</p>
+          <p>同介質中：$n_{\text{紫}} > n_{\text{紅}}$、$v_{\text{紅}} > v_{\text{紫}}$、$\delta_{\text{紫}} > \delta_{\text{紅}}$。</p>
+        </div>
+        <div class="concept-box">
+          <h3>§10-3 薄透鏡成像與放大率</h3>
+          <p>$$\frac{1}{p} + \frac{1}{q} = \frac{1}{f}, \qquad M = \frac{h_i}{h_0} = -\frac{q}{p}$$</p>
+          <p>凸透鏡 $f > 0$、凹透鏡 $f < 0$；實物 $p > 0$、實像 $q > 0$、虛像 $q < 0$。</p>
+        </div>
+      </div>
+    </details>
+
+    <div class="examples-list">
+      
+      <article id="ex-1" class="problem-card" data-sec="10-1">
+        <div class="problem-section">
+          <div class="problem-header">
+            <div class="problem-id-group">
+              <span class="ex-badge">【例】</span>
+              <span class="ex-sec-tag">§10-1 折射定律</span>
+              <span class="ex-topic">平行玻璃板與橫向位移推導</span>
+            </div>
+            <span class="ex-source-page">講義 10-3</span>
+          </div>
+
+          <div class="problem-body has-fig">
+            <div class="problem-statement"><p>光線入射平行玻璃板後，入射光線和射出光線互相平行。若玻璃板的折射率為 $n$，厚度為 $d$，入射角為 $i$，求橫向位移 $s$。</p></div>
+            <figure class="problem-figure"><svg viewBox="0 0 260 150" aria-label="平行玻璃板橫向位移示意圖">
+    <rect x="62" y="34" width="136" height="68" fill="#e0f2fe" stroke="#334155" stroke-width="1.6"/>
+    <line x1="95" y1="8" x2="95" y2="112" stroke="#94a3b8" stroke-dasharray="4 3"/>
+    <line x1="128" y1="26" x2="128" y2="138" stroke="#94a3b8" stroke-dasharray="4 3"/>
+    <line x1="42" y1="8" x2="95" y2="34" stroke="#dc2626" stroke-width="2.2"/>
+    <line x1="95" y1="34" x2="128" y2="102" stroke="#0284c7" stroke-width="2.2"/>
+    <line x1="128" y1="102" x2="188" y2="132" stroke="#dc2626" stroke-width="2.2"/>
+    <line x1="95" y1="34" x2="215" y2="93" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <line x1="128" y1="102" x2="146" y2="66" stroke="#059669" stroke-width="2"/>
+    <text x="74" y="24" font-size="11" fill="#dc2626" font-weight="700">i</text>
+    <text x="101" y="66" font-size="11" fill="#0284c7" font-weight="700">r</text>
+    <text x="148" y="88" font-size="11" fill="#059669" font-weight="700">s</text>
+    <text x="72" y="72" font-size="11" fill="#334155">d</text>
+    <text x="90" y="30" font-size="11" fill="#1e293b">A</text>
+    <text x="115" y="114" font-size="11" fill="#1e293b">B</text>
+  </svg><figcaption>原講義附圖重繪（【例】）</figcaption></figure>
+          </div>
+
+          <div class="problem-footer">
+            <span class="problem-hint">💡 思考提示：先在板內以直角三角形求出玻璃內部光程 $\overline{AB} = d/\cos r$，再投射到垂直原光線方向即可得 $s = \overline{AB}\sin(i-r)$。</span>
+            <button type="button" class="btn-reveal" aria-expanded="false" aria-controls="sol-ex1">
+              <span class="btn-label">顯示詳解</span>
+              <span class="btn-icon" aria-hidden="true">▼</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sol-ex1" class="solution-panel" hidden>
+          <div class="answer-banner">
+            <span class="answer-tag">官方參考答案</span>
+            <span>$s = d\sin i\left(1 - \dfrac{\cos i}{\sqrt{n^2 - \sin^2 i}}\right)$</span>
+          </div>
+
+          <section class="sim-stage" aria-label="【例】互動模擬">
+            <div class="sim-header">
+              <h2 class="sim-title"><span class="sim-badge">互動光學模擬</span> 平行玻璃板橫向位移光路模擬</h2>
+            </div>
+            <div class="sim-legend"><span class="leg-dot" style="background:#dc2626"></span>入射／出射光　<span class="leg-dot" style="background:#0284c7"></span>玻璃內折射光　<span class="leg-dot" style="background:#059669"></span>橫向位移 $s$</div>
+            <div class="canvas-frame">
+              <canvas id="canvas-ex1" class="sim-canvas" aria-label="平行玻璃板橫向位移光路模擬"></canvas>
+            </div>
+            <div class="sim-controls">
+      <label class="ctrl-group">入射角 $i$<input type="range" id="ex1-i" min="5" max="80" step="1" value="50"><span class="ctrl-val" id="ex1-i-val">50°</span></label>
+      <label class="ctrl-group">折射率 $n$<input type="range" id="ex1-n" min="1.15" max="2.10" step="0.05" value="1.50"><span class="ctrl-val" id="ex1-n-val">1.50</span></label>
+      <label class="ctrl-group">厚度 $d$<input type="range" id="ex1-d" min="3" max="12" step="0.5" value="8.0"><span class="ctrl-val" id="ex1-d-val">8.0 cm</span></label>
+      <button type="button" id="ex1-reset" class="sim-btn">重設預設值</button>
+    </div>
+            <div id="ex1-readout" class="readout-strip"></div>
+          </section>
+
+          <section class="derivation-section">
+            <h2 class="sol-heading"><span class="step-tag">DERIVATION</span> 科學推導與詳解</h2>
+            
+      <div class="deriv-step"><p><strong>步驟 1：驗證出射光與入射光平行</strong><br>在頂面 $A$ 點由司乃耳定律得 $\sin i = n\sin r$；光線射至平行底面 $B$ 點時，入射角仍為 $r$，故 $n\sin r = \sin i'$，得 $i' = i$，因此出射光與原入射方向平行。</p></div>
+      <div class="deriv-step"><p><strong>步驟 2：幾何投影求橫向位移 $s$</strong><br>由厚度直角三角形知玻璃內光程 $\overline{AB} = \dfrac{d}{\cos r}$，光線在 $A$ 點偏轉角為 $(i - r)$，因此橫向位移：</p>
+        <div class="math-block">$$s = \overline{AB}\sin(i - r) = \frac{d}{\cos r}(\sin i\cos r - \cos i\sin r) = d(\sin i - \cos i\tan r)$$</div>
+      </div>
+      <div class="deriv-step"><p><strong>步驟 3：消去折射角 $r$</strong><br>由 $\sin r = \dfrac{\sin i}{n}$，得 $\tan r = \dfrac{\sin r}{\sqrt{1 - \sin^2 r}} = \dfrac{\sin i}{\sqrt{n^2 - \sin^2 i}}$，代入上式即得：</p>
+        <div class="math-block">$$s = d\sin i\left[1 - \frac{\cos i}{\sqrt{n^2 - \sin^2 i}}\right]$$</div>
+      </div>
+    
+          </section>
+
+          <div class="callout-tip"><strong>物理直覺與特例檢驗：</strong>當垂直入射（$i = 0^\circ$）或無玻璃（$n = 1$）時，$s = 0$；當掠射（$i \to 90^\circ$）時，$\cos i \to 0$，$s \to d$，恰等於玻璃板厚度！</div>
+        </div>
+      </article>
+      <article id="ex-2" class="problem-card" data-sec="10-1">
+        <div class="problem-section">
+          <div class="problem-header">
+            <div class="problem-id-group">
+              <span class="ex-badge">【範例1】</span>
+              <span class="ex-sec-tag">§10-1 全反射</span>
+              <span class="ex-topic">直角三稜鏡兩次全反射條件與浸液比較</span>
+            </div>
+            <span class="ex-source-page">講義 10-6</span>
+          </div>
+
+          <div class="problem-body has-fig">
+            <div class="problem-statement"><p>如圖所示的直角三稜鏡，是由折射率為 $2.0$ 的透明物質所製成，其邊角之一為 $\theta$，入射光的方向垂直於斜邊。問：</p><ol><li>$\theta$ 角在什麼範圍內，入射光才會經由兩次的全反射而從斜邊射出？</li><li>若整個稜鏡浸入折射率 $1.5$ 的透明液體中，則上一問題的答案為何？</li></ol></div>
+            <figure class="problem-figure"><svg viewBox="0 0 260 140" aria-label="直角三稜鏡兩次全反射示意圖">
+    <polygon points="24,114 152,24 236,114" fill="#e0f2fe" stroke="#334155" stroke-width="1.8"/>
+    <line x1="138" y1="136" x2="138" y2="34" stroke="#dc2626" stroke-width="2.2"/>
+    <line x1="138" y1="34" x2="206" y2="82" stroke="#dc2626" stroke-width="2.2"/>
+    <line x1="206" y1="82" x2="206" y2="136" stroke="#dc2626" stroke-width="2.2"/>
+    <text x="58" y="108" font-size="12" fill="#1e293b" font-style="italic">θ</text>
+    <text x="112" y="86" font-size="12" fill="#0f5499" font-weight="700">n = 2.0</text>
+    <text x="172" y="100" font-size="10.5" fill="#475569">90°-θ</text>
+  </svg><figcaption>原講義附圖重繪（【範例1】）</figcaption></figure>
+          </div>
+
+          <div class="problem-footer">
+            <span class="problem-hint">💡 思考提示：畫出兩次反射的法線，利用互餘角關係找出第一、第二個直角邊的入射角分別為 $\theta$ 與 $90^\circ - \theta$。</span>
+            <button type="button" class="btn-reveal" aria-expanded="false" aria-controls="sol-ex2">
+              <span class="btn-label">顯示詳解</span>
+              <span class="btn-icon" aria-hidden="true">▼</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sol-ex2" class="solution-panel" hidden>
+          <div class="answer-banner">
+            <span class="answer-tag">官方參考答案</span>
+            <span>(1) $30^\circ < \theta < 60^\circ$；(2) $\theta$ 不存在（無法達成兩次全反射）</span>
+          </div>
+
+          <section class="sim-stage" aria-label="【範例1】互動模擬">
+            <div class="sim-header">
+              <h2 class="sim-title"><span class="sim-badge">互動光學模擬</span> 直角三稜鏡雙次全反射與外部介質切換模擬</h2>
+            </div>
+            <div class="sim-legend"><span class="leg-dot" style="background:#dc2626"></span>入射光　<span class="leg-dot" style="background:#d97706"></span>全反射光　<span class="leg-dot" style="background:#059669"></span>成功由斜邊射出　<span class="leg-dot" style="background:#0284c7"></span>折射漏出</div>
+            <div class="canvas-frame">
+              <canvas id="canvas-ex2" class="sim-canvas" aria-label="直角三稜鏡雙次全反射與外部介質切換模擬"></canvas>
+            </div>
+            <div class="sim-controls">
+      <label class="ctrl-group">底角 $\theta$<input type="range" id="ex2-th" min="15" max="75" step="1" value="45"><span class="ctrl-val" id="ex2-th-val">45°</span></label>
+      <button type="button" id="ex2-air" class="sim-btn active">外部：空氣 ($n_0=1.0$)</button>
+      <button type="button" id="ex2-liq" class="sim-btn">外部：液體 ($n_0=1.5$)</button>
+      <button type="button" id="ex2-reset" class="sim-btn">重設</button>
+    </div>
+            <div id="ex2-readout" class="readout-strip"></div>
+          </section>
+
+          <section class="derivation-section">
+            <h2 class="sol-heading"><span class="step-tag">DERIVATION</span> 科學推導與詳解</h2>
+            
+      <div class="deriv-step"><p><strong>(1) 稜鏡置於空氣中（$n_0 = 1.0$）</strong><br>光線垂直入射斜邊不偏折。射抵第一條直角邊時入射角為 $\theta$，經反射後射抵第二條直角邊時，由直角三角形內角和可知入射角必為 $90^\circ - \theta$。臨界角滿足 $\sin\theta_c = \dfrac{1}{n} = \dfrac{1}{2.0} = 0.5 \implies \theta_c = 30^\circ$。</p>
+        <div class="math-block">$$\begin{cases} \theta > 30^\circ & \text{（第一面全反射）} \\ 90^\circ - \theta > 30^\circ \implies \theta < 60^\circ & \text{（第二面全反射）} \end{cases} \implies 30^\circ < \theta < 60^\circ$$</div>
+      </div>
+      <div class="deriv-step"><p><strong>(2) 稜鏡浸入折射率 $n_0 = 1.5$ 液體中</strong><br>臨界角變大：$\sin\theta_c' = \dfrac{1.5}{2.0} = \dfrac{3}{4} \implies \theta_c' \approx 48.6^\circ$。</p>
+        <div class="math-block">$$\theta > 48.6^\circ \quad \text{且} \quad 90^\circ - \theta > 48.6^\circ \implies \theta < 41.4^\circ$$</div>
+        <p>兩不等式無交集，故 <strong>$\theta$ 不存在</strong>（根本原因在於 $\theta_c' > 45^\circ$）。</p>
+      </div>
+    
+          </section>
+
+          <div class="callout-tip"><strong>速解關鍵：</strong>兩次全反射的入射角互餘（和為 $90^\circ$），因此「存在可行角度」的充要條件就是臨界角必須小於 $45^\circ$，也就是相對折射率必須大於 $\sqrt{2} \approx 1.414$！本題浸液後 $2.0/1.5 = 1.333 < \sqrt{2}$，立即可判斷無解。</div>
+        </div>
+      </article>
+      <article id="ex-3" class="problem-card" data-sec="10-1">
+        <div class="problem-section">
+          <div class="problem-header">
+            <div class="problem-id-group">
+              <span class="ex-badge">【範例2】</span>
+              <span class="ex-sec-tag">§10-1 全反射</span>
+              <span class="ex-topic">光纖導光與最大接收角（數值孔徑）</span>
+            </div>
+            <span class="ex-source-page">講義 10-6～7</span>
+          </div>
+
+          <div class="problem-body has-fig">
+            <div class="problem-statement"><p>圖為光纖的剖面圖，$n_1$ 和 $n_2$ 分別為纖芯和包層物質的折射率（$n_1 > n_2$）。欲使光線自空氣中以入射角 $\theta$ 進入纖芯後，依靠全反射傳遞，則 $\sin\theta$ 有何限制？</p></div>
+            <figure class="problem-figure"><svg viewBox="0 0 260 130" aria-label="光纖剖面示意圖">
+    <rect x="66" y="20" width="180" height="22" fill="#cbd5e1" stroke="#334155"/>
+    <rect x="66" y="42" width="180" height="46" fill="#e0f2fe" stroke="#334155"/>
+    <rect x="66" y="88" width="180" height="22" fill="#cbd5e1" stroke="#334155"/>
+    <line x1="18" y1="65" x2="250" y2="65" stroke="#94a3b8" stroke-dasharray="4 3"/>
+    <polyline points="28,96 66,65 112,42 184,88 228,60" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+    <text x="34" y="82" font-size="11" fill="#dc2626" font-style="italic">θ</text>
+    <text x="74" y="61" font-size="10.5" fill="#1e293b" font-style="italic">α</text>
+    <text x="208" y="35" font-size="11" fill="#334155">n₂</text>
+    <text x="208" y="68" font-size="11" fill="#0f5499" font-weight="700">n₁ (纖芯)</text>
+    <text x="208" y="103" font-size="11" fill="#334155">n₂</text>
+  </svg><figcaption>原講義附圖重繪（【範例2】）</figcaption></figure>
+          </div>
+
+          <div class="problem-footer">
+            <span class="problem-hint">💡 思考提示：先在端面用司乃耳定律找折射角 $\alpha$，再對纖芯–包層界面的入射角 $(90^\circ - \alpha)$ 施加全反射條件！</span>
+            <button type="button" class="btn-reveal" aria-expanded="false" aria-controls="sol-ex3">
+              <span class="btn-label">顯示詳解</span>
+              <span class="btn-icon" aria-hidden="true">▼</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sol-ex3" class="solution-panel" hidden>
+          <div class="answer-banner">
+            <span class="answer-tag">官方參考答案</span>
+            <span>$\sin\theta < \sqrt{n_1^2 - n_2^2}$</span>
+          </div>
+
+          <section class="sim-stage" aria-label="【範例2】互動模擬">
+            <div class="sim-header">
+              <h2 class="sim-title"><span class="sim-badge">互動光學模擬</span> 光纖端面接收角與纖芯全反射模擬</h2>
+            </div>
+            <div class="sim-legend"><span class="leg-dot" style="background:#dc2626"></span>空氣入射光　<span class="leg-dot" style="background:#d97706"></span>纖芯內全反射　<span class="leg-dot" style="background:#059669"></span>最大接收角錐</div>
+            <div class="canvas-frame">
+              <canvas id="canvas-ex3" class="sim-canvas" aria-label="光纖端面接收角與纖芯全反射模擬"></canvas>
+            </div>
+            <div class="sim-controls">
+      <label class="ctrl-group">入射角 $\theta$<input type="range" id="ex3-th" min="5" max="82" step="1" value="35"><span class="ctrl-val" id="ex3-th-val">35°</span></label>
+      <label class="ctrl-group">纖芯 $n_1$<input type="range" id="ex3-n1" min="1.35" max="1.80" step="0.02" value="1.50"><span class="ctrl-val" id="ex3-n1-val">1.50</span></label>
+      <label class="ctrl-group">包層 $n_2$<input type="range" id="ex3-n2" min="1.05" max="1.50" step="0.02" value="1.30"><span class="ctrl-val" id="ex3-n2-val">1.30</span></label>
+      <button type="button" id="ex3-reset" class="sim-btn">重設</button>
+    </div>
+            <div id="ex3-readout" class="readout-strip"></div>
+          </section>
+
+          <section class="derivation-section">
+            <h2 class="sol-heading"><span class="step-tag">DERIVATION</span> 科學推導與詳解</h2>
+            
+      <div class="deriv-step"><p><strong>步驟 1：光線進入端面折射</strong><br>設折射角為 $\alpha$，由司乃耳定律得：</p>
+        <div class="math-block">$$1\cdot\sin\theta = n_1\sin\alpha \implies \sin\alpha = \frac{\sin\theta}{n_1}$$</div>
+      </div>
+      <div class="deriv-step"><p><strong>步驟 2：纖芯與包層界面全反射條件</strong><br>每次射至側壁之入射角皆為 $90^\circ - \alpha$，須大於臨界角 $\theta_c$：</p>
+        <div class="math-block">$$\sin(90^\circ - \alpha) > \sin\theta_c = \frac{n_2}{n_1} \implies \cos\alpha > \frac{n_2}{n_1}$$</div>
+      </div>
+      <div class="deriv-step"><p><strong>步驟 3：以畢氏恆等式 $\sin^2\alpha + \cos^2\alpha = 1$ 合併</strong></p>
+        <div class="math-block">$$1 = \sin^2\alpha + \cos^2\alpha > \left(\frac{\sin\theta}{n_1}\right)^2 + \left(\frac{n_2}{n_1}\right)^2 \implies \sin\theta < \sqrt{n_1^2 - n_2^2}$$</div>
+      </div>
+    
+          </section>
+
+          <div class="callout-tip"><strong>光學工程連結：</strong>物理量 $\mathrm{NA} = \sqrt{n_1^2 - n_2^2}$ 就是光纖通訊規格表上的「數值孔徑（Numerical Aperture）」；若 $\sqrt{n_1^2 - n_2^2} \ge 1$，代表任何角度（$0^\circ \sim 90^\circ$）射入端面的光都能全反射導光！</div>
+        </div>
+      </article>
+      <article id="ex-4" class="problem-card" data-sec="10-1">
+        <div class="problem-section">
+          <div class="problem-header">
+            <div class="problem-id-group">
+              <span class="ex-badge">例題 1</span>
+              <span class="ex-sec-tag">§10-1 折射率</span>
+              <span class="ex-topic">絕對折射率與相對折射率換算</span>
+            </div>
+            <span class="ex-source-page">講義 10-7</span>
+          </div>
+
+          <div class="problem-body">
+            <div class="problem-statement"><p>光線自空氣以入射角 $45^\circ$ 射入水中，折射角為 $30^\circ$，同樣的光線以入射角 $30^\circ$ 自某玻璃中射入空氣，折射角為 $60^\circ$，則該玻璃對水之折射率為 $n_{\text{wg}}$ 為何？</p></div>
+            
+          </div>
+
+          <div class="problem-footer">
+            <span class="problem-hint">💡 思考提示：先各自求出水與玻璃對空氣的絕對折射率 $n_w$ 與 $n_g$，注意「玻璃對水」是指 $n_{\text{wg}} = n_g / n_w$。</span>
+            <button type="button" class="btn-reveal" aria-expanded="false" aria-controls="sol-ex4">
+              <span class="btn-label">顯示詳解</span>
+              <span class="btn-icon" aria-hidden="true">▼</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sol-ex4" class="solution-panel" hidden>
+          <div class="answer-banner">
+            <span class="answer-tag">官方參考答案</span>
+            <span>$\sqrt{\dfrac{3}{2}}$</span>
+          </div>
+
+          <section class="sim-stage" aria-label="例題 1互動模擬">
+            <div class="sim-header">
+              <h2 class="sim-title"><span class="sim-badge">互動光學模擬</span> 三介質折射角與相對折射率對照模擬</h2>
+            </div>
+            <div class="sim-legend"><span class="leg-dot" style="background:#dc2626"></span>入射光　<span class="leg-dot" style="background:#0284c7"></span>折射光</div>
+            <div class="canvas-frame">
+              <canvas id="canvas-ex4" class="sim-canvas" aria-label="三介質折射角與相對折射率對照模擬"></canvas>
+            </div>
+            <div class="sim-controls">
+      <label class="ctrl-group">水→玻璃入射角<input type="range" id="ex4-i" min="10" max="80" step="1" value="45"><span class="ctrl-val" id="ex4-i-val">45°</span></label>
+      <button type="button" id="ex4-reset" class="sim-btn">重設</button>
+    </div>
+            <div id="ex4-readout" class="readout-strip"></div>
+          </section>
+
+          <section class="derivation-section">
+            <h2 class="sol-heading"><span class="step-tag">DERIVATION</span> 科學推導與詳解</h2>
+            
+      <div class="deriv-step"><p><strong>步驟 1：求水的絕對折射率 $n_w$</strong></p>
+        <div class="math-block">$$1\cdot\sin 45^\circ = n_w\sin 30^\circ \implies n_w = \frac{\sqrt{2}/2}{1/2} = \sqrt{2}$$</div>
+      </div>
+      <div class="deriv-step"><p><strong>步驟 2：求玻璃的絕對折射率 $n_g$</strong></p>
+        <div class="math-block">$$n_g\sin 30^\circ = 1\cdot\sin 60^\circ \implies n_g = \frac{\sqrt{3}/2}{1/2} = \sqrt{3}$$</div>
+      </div>
+      <div class="deriv-step"><p><strong>步驟 3：求玻璃對水的相對折射率 $n_{\text{wg}}$</strong></p>
+        <div class="math-block">$$n_{\text{wg}} = \frac{n_g}{n_w} = \frac{\sqrt{3}}{\sqrt{2}} = \sqrt{\frac{3}{2}}$$</div>
+      </div>
+    
+          </section>
+
+          <div class="callout-tip"><strong>符號易錯提醒：</strong>中文「乙對甲的折射率」記為 $n_{\text{甲乙}} = \dfrac{n_\text{乙}}{n_\text{甲}}$（光由甲射入乙時的 $\sin\theta_\text{甲}/\sin\theta_\text{乙}$），下標順序與分子分母恰好相反，建議每次都直接寫出 $n_1\sin\theta_1 = n_2\sin\theta_2$ 最不易出錯！</div>
+        </div>
+      </article>
+      <article id="ex-5" class="problem-card" data-sec="10-1">
+        <div class="problem-section">
+          <div class="problem-header">
+            <div class="problem-id-group">
+              <span class="ex-badge">例題 2</span>
+              <span class="ex-sec-tag">§10-1 折射定律</span>
+              <span class="ex-topic">杯底觀察點與視線偏折求液體折射率</span>
+            </div>
+            <span class="ex-source-page">講義 10-8</span>
+          </div>
+
+          <div class="problem-body has-fig">
+            <div class="problem-statement"><p>如圖中杯底一小點位於 $A$，當杯中未注入液體時恰可沿 $DC$ 看見 $A$，當杯中充滿某液體時，則沿 $EC$ 方向恰可看見 $A$，今已知 $\overline{AB} = 3.0\text{ cm}$，$\overline{BC} = 4.0\text{ cm}$，$\angle DCE = 16^\circ$，試求液體之折射率？</p></div>
+            <figure class="problem-figure"><svg viewBox="0 0 240 165" aria-label="杯底A點折射視線示意圖">
+    <rect x="52" y="72" width="76" height="76" fill="#e0f2fe" opacity="0.6"/>
+    <polyline points="52,72 52,148 128,148 128,72" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+    <line x1="128" y1="16" x2="128" y2="112" stroke="#94a3b8" stroke-dasharray="4 3"/>
+    <line x1="52" y1="148" x2="165" y2="26" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <line x1="52" y1="148" x2="128" y2="72" stroke="#dc2626" stroke-width="2.2"/>
+    <line x1="128" y1="72" x2="196" y2="28" stroke="#0284c7" stroke-width="2.2"/>
+    <text x="38" y="154" font-size="12" fill="#1e293b">A</text>
+    <text x="132" y="156" font-size="12" fill="#1e293b">B</text>
+    <text x="134" y="84" font-size="12" fill="#1e293b">C</text>
+    <text x="116" y="24" font-size="11" fill="#64748b">N</text>
+    <text x="166" y="22" font-size="11" fill="#64748b">D</text>
+    <text x="200" y="28" font-size="11" fill="#0284c7" font-weight="700">E</text>
+    <text x="156" y="64" font-size="11" fill="#0284c7">16°</text>
+  </svg><figcaption>原講義附圖重繪（例題 2）</figcaption></figure>
+          </div>
+
+          <div class="problem-footer">
+            <span class="problem-hint">💡 思考提示：注意 $\triangle ABC$ 是 $3:4:5$ 直角三角形！先找出 $AC$ 與杯壁法線的夾角（$37^\circ$），再加上 $16^\circ$ 即為空氣中折射角！</span>
+            <button type="button" class="btn-reveal" aria-expanded="false" aria-controls="sol-ex5">
+              <span class="btn-label">顯示詳解</span>
+              <span class="btn-icon" aria-hidden="true">▼</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sol-ex5" class="solution-panel" hidden>
+          <div class="answer-banner">
+            <span class="answer-tag">官方參考答案</span>
+            <span>$n = \dfrac{4}{3}$</span>
+          </div>
+
+          <section class="sim-stage" aria-label="例題 2互動模擬">
+            <div class="sim-header">
+              <h2 class="sim-title"><span class="sim-badge">互動光學模擬</span> 空杯 vs 注滿液體視線折射模擬</h2>
+            </div>
+            <div class="sim-legend"><span class="leg-dot" style="background:#dc2626"></span>液中光線 $AC$　<span class="leg-dot" style="background:#0284c7"></span>空氣折射視線 $CE$　<span class="leg-dot" style="background:#64748b"></span>空杯視線 $CD$</div>
+            <div class="canvas-frame">
+              <canvas id="canvas-ex5" class="sim-canvas" aria-label="空杯 vs 注滿液體視線折射模擬"></canvas>
+            </div>
+            <div class="sim-controls">
+      <button type="button" id="ex5-fill" class="sim-btn active">目前：注滿液體（點此倒空）</button>
+      <label class="ctrl-group">液體折射率 $n$<input type="range" id="ex5-n" min="1.00" max="1.80" step="0.01" value="1.333"><span class="ctrl-val" id="ex5-n-val">1.33</span></label>
+      <button type="button" id="ex5-reset" class="sim-btn">重設為題目條件</button>
+    </div>
+            <div id="ex5-readout" class="readout-strip"></div>
+          </section>
+
+          <section class="derivation-section">
+            <h2 class="sol-heading"><span class="step-tag">DERIVATION</span> 科學推導與詳解</h2>
+            
+      <div class="deriv-step"><p><strong>步驟 1：由空杯幾何求水中入射角 $\theta_1$</strong><br>杯壁 $BC$ 垂直液面，即為 $C$ 點的法線 $N$。在直角 $\triangle ABC$ 中，$\overline{AB} = 3.0\text{ cm}$、$\overline{BC} = 4.0\text{ cm}$，故斜邊 $\overline{AC} = 5.0\text{ cm}$：</p>
+        <div class="math-block">$$\sin\theta_1 = \frac{\overline{AB}}{\overline{AC}} = \frac{3}{5} \implies \theta_1 \approx 37^\circ$$</div>
+      </div>
+      <div class="deriv-step"><p><strong>步驟 2：求空氣中折射角 $\theta_2$</strong><br>注滿液體後視線由 $CD$ 往外偏折 $16^\circ$ 至 $CE$，故光線在空氣中與法線夾角：</p>
+        <div class="math-block">$$\theta_2 = \theta_1 + 16^\circ = 37^\circ + 16^\circ = 53^\circ \implies \sin\theta_2 = \sin 53^\circ = \frac{4}{5}$$</div>
+      </div>
+      <div class="deriv-step"><p><strong>步驟 3：代入司乃耳定律求 $n$</strong></p>
+        <div class="math-block">$$n\sin\theta_1 = 1\cdot\sin\theta_2 \implies n = \frac{\sin 53^\circ}{\sin 37^\circ} = \frac{4/5}{3/5} = \frac{4}{3}$$</div>
+      </div>
+    
+          </section>
+
+          <div class="callout-tip"><strong>物理直覺：</strong>這就是經典「杯底硬幣浮現實驗」的定量版！空杯時杯緣擋住視線，加水後光線在液面偏離法線，原本低於杯緣的視線就能「繞過杯口」看見杯底硬幣。</div>
+        </div>
+      </article>
+      <article id="ex-6" class="problem-card" data-sec="10-1">
+        <div class="problem-section">
+          <div class="problem-header">
+            <div class="problem-id-group">
+              <span class="ex-badge">例題 3</span>
+              <span class="ex-sec-tag">§10-1 折射定律</span>
+              <span class="ex-topic">由平行玻璃板旁側位移反求折射率</span>
+            </div>
+            <span class="ex-source-page">講義 10-8</span>
+          </div>
+
+          <div class="problem-body">
+            <div class="problem-statement"><p>厚度為 $10\text{ cm}$ 的平行玻璃板，一光線以入射角 $53^\circ$ 自頂面射入，經底部射出時，旁側位移為 $3.5\text{ cm}$，求玻璃的折射率為若干？</p></div>
+            
+          </div>
+
+          <div class="problem-footer">
+            <span class="problem-hint">💡 思考提示：直接套用精簡橫向位移式 $s = d(\sin i - \cos i\tan r)$，先解出 $\tan r$，立刻就能讀出特殊角 $r$！</span>
+            <button type="button" class="btn-reveal" aria-expanded="false" aria-controls="sol-ex6">
+              <span class="btn-label">顯示詳解</span>
+              <span class="btn-icon" aria-hidden="true">▼</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sol-ex6" class="solution-panel" hidden>
+          <div class="answer-banner">
+            <span class="answer-tag">官方參考答案</span>
+            <span>$\dfrac{4}{3}$</span>
+          </div>
+
+          <section class="sim-stage" aria-label="例題 3互動模擬">
+            <div class="sim-header">
+              <h2 class="sim-title"><span class="sim-badge">互動光學模擬</span> 10 cm 玻璃板旁側位移反推模擬</h2>
+            </div>
+            <div class="sim-legend"><span class="leg-dot" style="background:#dc2626"></span>$53^\circ$ 入射／出射光　<span class="leg-dot" style="background:#0284c7"></span>板內折射光　<span class="leg-dot" style="background:#059669"></span>橫向位移 $s$</div>
+            <div class="canvas-frame">
+              <canvas id="canvas-ex6" class="sim-canvas" aria-label="10 cm 玻璃板旁側位移反推模擬"></canvas>
+            </div>
+            <div class="sim-controls">
+      <label class="ctrl-group">嘗試折射率 $n$<input type="range" id="ex6-n" min="1.05" max="1.80" step="0.005" value="1.333"><span class="ctrl-val" id="ex6-n-val">1.333</span></label>
+      <button type="button" id="ex6-reset" class="sim-btn">鎖定題目正解 (4/3)</button>
+    </div>
+            <div id="ex6-readout" class="readout-strip"></div>
+          </section>
+
+          <section class="derivation-section">
+            <h2 class="sol-heading"><span class="step-tag">DERIVATION</span> 科學推導與詳解</h2>
+            
+      <div class="deriv-step"><p><strong>步驟 1：代入橫向位移公式求 $\tan r$</strong><br>已知 $d = 10\text{ cm}$、$i = 53^\circ$（$\sin 53^\circ = 0.8$、$\cos 53^\circ = 0.6$）、$s = 3.5\text{ cm}$：</p>
+        <div class="math-block">$$s = d(\sin i - \cos i\tan r) \implies 3.5 = 10(0.8 - 0.6\tan r)$$</div>
+        <div class="math-block">$$0.35 = 0.8 - 0.6\tan r \implies 0.6\tan r = 0.45 \implies \tan r = \frac{3}{4} \implies r = 37^\circ$$</div>
+      </div>
+      <div class="deriv-step"><p><strong>步驟 2：套用司乃耳定律求 $n$</strong></p>
+        <div class="math-block">$$n = \frac{\sin i}{\sin r} = \frac{\sin 53^\circ}{\sin 37^\circ} = \frac{4/5}{3/5} = \frac{4}{3}$$</div>
+      </div>
+    
+          </section>
+
+          <div class="callout-tip"><strong>解題技巧：</strong>切忌一開始就硬展開複雜的根號公式！先用 $s = d(\sin i - \cos i\tan r)$ 解出 $\tan r = 3/4$，再由 $3:4:5$ 得出 $\sin r = 3/5$，運算量瞬間少一半！</div>
+        </div>
+      </article>
+      <article id="ex-7" class="problem-card" data-sec="10-1">
+        <div class="problem-section">
+          <div class="problem-header">
+            <div class="problem-id-group">
+              <span class="ex-badge">例題 4</span>
+              <span class="ex-sec-tag">§10-1 視深與實深</span>
+              <span class="ex-topic">隔著平行玻璃板觀看物體的移近量</span>
+            </div>
+            <span class="ex-source-page">講義 10-9</span>
+          </div>
+
+          <div class="problem-body">
+            <div class="problem-statement"><p>一玻璃板之厚度為 $d$，折射率為 $n$，今隔此板且與板面垂直觀看對面的景物時，覺得物體移近若干？</p></div>
+            
+          </div>
+
+          <div class="problem-footer">
+            <span class="problem-hint">💡 思考提示：運用多層平介面視深公式，比較「無玻璃板時的真實距離」與「放入玻璃板後的總視距」，空氣段厚度與折射率不變，唯一變短的是玻璃段！</span>
+            <button type="button" class="btn-reveal" aria-expanded="false" aria-controls="sol-ex7">
+              <span class="btn-label">顯示詳解</span>
+              <span class="btn-icon" aria-hidden="true">▼</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sol-ex7" class="solution-panel" hidden>
+          <div class="answer-banner">
+            <span class="answer-tag">官方參考答案</span>
+            <span>$\dfrac{(n - 1)d}{n}$</span>
+          </div>
+
+          <section class="sim-stage" aria-label="例題 4互動模擬">
+            <div class="sim-header">
+              <h2 class="sim-title"><span class="sim-badge">互動光學模擬</span> 平行玻璃板近軸成像移近模擬</h2>
+            </div>
+            <div class="sim-legend"><span class="leg-dot" style="background:#dc2626"></span>空氣光線　<span class="leg-dot" style="background:#d97706"></span>玻璃內光線　<span class="leg-dot" style="background:#0284c7"></span>虛像延長線　<span class="leg-dot" style="background:#059669"></span>移近量 $\Delta$</div>
+            <div class="canvas-frame">
+              <canvas id="canvas-ex7" class="sim-canvas" aria-label="平行玻璃板近軸成像移近模擬"></canvas>
+            </div>
+            <div class="sim-controls">
+      <label class="ctrl-group">玻璃厚度 $d$<input type="range" id="ex7-d" min="2" max="10" step="0.5" value="6.0"><span class="ctrl-val" id="ex7-d-val">6.0 cm</span></label>
+      <label class="ctrl-group">折射率 $n$<input type="range" id="ex7-n" min="1.10" max="2.20" step="0.05" value="1.50"><span class="ctrl-val" id="ex7-n-val">1.50</span></label>
+      <button type="button" id="ex7-reset" class="sim-btn">重設</button>
+    </div>
+            <div id="ex7-readout" class="readout-strip"></div>
+          </section>
+
+          <section class="derivation-section">
+            <h2 class="sol-heading"><span class="step-tag">DERIVATION</span> 科學推導與詳解</h2>
+            
+      <div class="deriv-step"><p><strong>步驟 1：建立多層介質視深關係</strong><br>設物體到玻璃板後面的空氣距離為 $x$，眼睛位於玻璃板前方的空氣中（$n' = 1$）。沒有玻璃板時，物體距玻璃前表面的真實距離為 $L = x + d$。</p></div>
+      <div class="deriv-step"><p><strong>步驟 2：計算隔著玻璃板時的視距 $L'$</strong><br>由多層平介面視深公式 $\dfrac{h'}{n'} = \sum \dfrac{h_k}{n_k}$：</p>
+        <div class="math-block">$$L' = \frac{x}{1} + \frac{d}{n} = x + \frac{d}{n}$$</div>
+      </div>
+      <div class="deriv-step"><p><strong>步驟 3：求物體向觀察者移近的距離 $\Delta$</strong></p>
+        <div class="math-block">$$\Delta = L - L' = (x + d) - \left(x + \frac{d}{n}\right) = d - \frac{d}{n} = \frac{(n - 1)d}{n}$$</div>
+      </div>
+    
+          </section>
+
+          <div class="callout-tip"><strong>黃金重要結論：</strong>移近量 $\Delta = d\left(1 - \dfrac{1}{n}\right)$ <strong>完全與物體到玻璃板的距離 $x$ 無關</strong>！只要把厚度 $d$ 的玻璃板插在眼睛與物體之間（近軸垂直觀察），像一律朝眼睛方向平移 $d(1 - 1/n)$。</div>
+        </div>
+      </article>
+      <article id="ex-8" class="problem-card" data-sec="10-1">
+        <div class="problem-section">
+          <div class="problem-header">
+            <div class="problem-id-group">
+              <span class="ex-badge">例題 5</span>
+              <span class="ex-sec-tag">§10-1 視深與力學</span>
+              <span class="ex-topic">液中下沉物體的受力分析與視加速度</span>
+            </div>
+            <span class="ex-source-page">講義 10-9</span>
+          </div>
+
+          <div class="problem-body">
+            <div class="problem-statement"><p>密度 $d_1$ 的物體，自液面靜止沉入密度為 $d_2$ 的液中，若液體折射率為 $n$，則自空氣中所見像的加速度為若干？</p></div>
+            
+          </div>
+
+          <div class="problem-footer">
+            <span class="problem-hint">💡 思考提示：結合牛頓第二定律（重力 $W$ 與浮力 $B$ 之力圖）求真實加速度 $a$，再將視深公式 $h' = h/n$ 對時間微分兩次！</span>
+            <button type="button" class="btn-reveal" aria-expanded="false" aria-controls="sol-ex8">
+              <span class="btn-label">顯示詳解</span>
+              <span class="btn-icon" aria-hidden="true">▼</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sol-ex8" class="solution-panel" hidden>
+          <div class="answer-banner">
+            <span class="answer-tag">官方參考答案</span>
+            <span>$\dfrac{(d_1 - d_2)g}{d_1 n}$</span>
+          </div>
+
+          <section class="sim-stage" aria-label="例題 5互動模擬">
+            <div class="sim-header">
+              <h2 class="sim-title"><span class="sim-badge">互動光學模擬</span> 下沉物體自由體力圖 (FBD) 與實物／虛像加速度同步模擬</h2>
+            </div>
+            <div class="sim-legend"><span class="leg-dot" style="background:#dc2626"></span>重力 $W$ / 實物加速度 $a$　<span class="leg-dot" style="background:#0284c7"></span>浮力 $B$ / 虛像位置　<span class="leg-dot" style="background:#059669"></span>視加速度 $a'$</div>
+            <div class="canvas-frame">
+              <canvas id="canvas-ex8" class="sim-canvas" aria-label="下沉物體自由體力圖 (FBD) 與實物／虛像加速度同步模擬"></canvas>
+            </div>
+            <div class="sim-controls">
+      <label class="ctrl-group">物體密度 $d_1$<input type="range" id="ex8-d1" min="1.3" max="5.0" step="0.1" value="2.5"><span class="ctrl-val" id="ex8-d1-val">2.5</span></label>
+      <label class="ctrl-group">液體密度 $d_2$<input type="range" id="ex8-d2" min="0.8" max="1.8" step="0.1" value="1.0"><span class="ctrl-val" id="ex8-d2-val">1.0</span></label>
+      <label class="ctrl-group">折射率 $n$<input type="range" id="ex8-n" min="1.00" max="2.00" step="0.05" value="1.33"><span class="ctrl-val" id="ex8-n-val">1.33</span></label>
+      <button type="button" id="ex8-reset" class="sim-btn">重設</button>
+    </div>
+            <div id="ex8-readout" class="readout-strip"></div>
+          </section>
+
+          <section class="derivation-section">
+            <h2 class="sol-heading"><span class="step-tag">DERIVATION</span> 科學推導與詳解</h2>
+            
+      <div class="deriv-step"><p><strong>步驟 1：繪製力圖並求液中真實加速度 $a$</strong><br>設物體體積為 $V$，完全沒入後受向下重力 $W = d_1 V g$ 與向上浮力 $B = d_2 V g$，由牛頓第二定律 $F_{\text{淨}} = ma$：</p>
+        <div class="math-block">$$d_1 V g - d_2 V g = (d_1 V) a \implies a = \frac{d_1 - d_2}{d_1} g$$</div>
+      </div>
+      <div class="deriv-step"><p><strong>步驟 2：利用視深關係換算視速度與視加速度</strong><br>任一時刻實深 $h(t)$ 與視深 $h'(t)$ 滿足線性比例 $h'(t) = \dfrac{h(t)}{n}$，對時間 $t$ 連續微分兩次：</p>
+        <div class="math-block">$$v' = \frac{dh'}{dt} = \frac{v}{n}, \qquad a' = \frac{d^2 h'}{dt^2} = \frac{a}{n} = \frac{(d_1 - d_2)g}{d_1 n}$$</div>
+      </div>
+    
+          </section>
+
+          <div class="callout-tip"><strong>跨章整合關鍵：</strong>由於 $h'$ 與 $h$ 成固定正比 $1/n$，因此不僅位置變為 $1/n$ 倍，連表觀速度 $v'$ 與表觀加速度 $a'$ 也同步縮小為原來的 $1/n$ 倍！</div>
+        </div>
+      </article>
+      <article id="ex-9" class="problem-card" data-sec="10-1">
+        <div class="problem-section">
+          <div class="problem-header">
+            <div class="problem-id-group">
+              <span class="ex-badge">例題 6</span>
+              <span class="ex-sec-tag">§10-1 視深與面鏡</span>
+              <span class="ex-topic">水箱底平面鏡所成兩像之距離</span>
+            </div>
+            <span class="ex-source-page">講義 10-9</span>
+          </div>
+
+          <div class="problem-body">
+            <div class="problem-statement"><p>有一水箱其底為一平面鏡，盛水計深 $20\text{ cm}$，有一小物體靜態懸於水面下 $8\text{ cm}$ 處，若水面上直視此物，則所見兩像的距離為若干 $\text{cm}$？（水的折射率 $n = 4/3$）</p></div>
+            
+          </div>
+
+          <div class="problem-footer">
+            <span class="problem-hint">💡 思考提示：兩道成像路徑分別為：(1) 物體光線直接向上折射出水面；(2) 物體光線先向下經底鏡反射（像在鏡後 $12\text{ cm}$，距水面 $32\text{ cm}$），再折射出水面！</span>
+            <button type="button" class="btn-reveal" aria-expanded="false" aria-controls="sol-ex9">
+              <span class="btn-label">顯示詳解</span>
+              <span class="btn-icon" aria-hidden="true">▼</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sol-ex9" class="solution-panel" hidden>
+          <div class="answer-banner">
+            <span class="answer-tag">官方參考答案</span>
+            <span>$18\text{ cm}$</span>
+          </div>
+
+          <section class="sim-stage" aria-label="例題 6互動模擬">
+            <div class="sim-header">
+              <h2 class="sim-title"><span class="sim-badge">互動光學模擬</span> 水箱平面鏡雙光路成像模擬</h2>
+            </div>
+            <div class="sim-legend"><span class="leg-dot" style="background:#dc2626"></span>直接折射成像（像1）　<span class="leg-dot" style="background:#0284c7"></span>鏡底反射後折射（像2）　<span class="leg-dot" style="background:#059669"></span>兩像距離</div>
+            <div class="canvas-frame">
+              <canvas id="canvas-ex9" class="sim-canvas" aria-label="水箱平面鏡雙光路成像模擬"></canvas>
+            </div>
+            <div class="sim-controls">
+      <label class="ctrl-group">物體深度<input type="range" id="ex9-h" min="2" max="18" step="1" value="8"><span class="ctrl-val" id="ex9-h-val">8 cm</span></label>
+      <button type="button" id="ex9-reset" class="sim-btn">重設為 8 cm</button>
+    </div>
+            <div id="ex9-readout" class="readout-strip"></div>
+          </section>
+
+          <section class="derivation-section">
+            <h2 class="sol-heading"><span class="step-tag">DERIVATION</span> 科學推導與詳解</h2>
+            
+      <div class="deriv-step"><p><strong>步驟 1：第一像（物體直接折射）之視深 $h_1'$</strong><br>物體實深 $h_1 = 8\text{ cm}$，經水面（$n = 4/3$）折射至空氣（$n' = 1$）：</p>
+        <div class="math-block">$$h_1' = \frac{h_1}{n} = \frac{8}{4/3} = 6\text{ cm}$$</div>
+      </div>
+      <div class="deriv-step"><p><strong>步驟 2：第二像（先經底鏡反射再折射）之視深 $h_2'$</strong><br>物體距箱底平面鏡 $20 - 8 = 12\text{ cm}$，故平面鏡反射所成之虛像位於鏡面下方 $12\text{ cm}$ 處。對水面而言，此反射光線宛如來自水面下 $h_2 = 20 + 12 = 32\text{ cm}$ 的水中光源，再經水面折射後視深為：</p>
+        <div class="math-block">$$h_2' = \frac{h_2}{n} = \frac{32}{4/3} = 24\text{ cm}$$</div>
+      </div>
+      <div class="deriv-step"><p><strong>步驟 3：兩像距離 $\Delta h'$</strong></p>
+        <div class="math-block">$$\Delta h' = h_2' - h_1' = 24 - 6 = 18\text{ cm}$$</div>
+      </div>
+    
+          </section>
+
+          <div class="callout-tip"><strong>深入思考：</strong>注意第二像雖然幾何位置在鏡面下方，但所有反射光線在進入空氣前都在「水中」傳播，因此整個 $32\text{ cm}$ 的等效深度都要除以水的折射率 $4/3$！</div>
+        </div>
+      </article>
+      <article id="ex-10" class="problem-card" data-sec="10-1">
+        <div class="problem-section">
+          <div class="problem-header">
+            <div class="problem-id-group">
+              <span class="ex-badge">例題 7</span>
+              <span class="ex-sec-tag">§10-1 介面曲率與視深</span>
+              <span class="ex-topic">五種壓克力透明體形狀對視距的影響</span>
+            </div>
+            <span class="ex-source-page">講義 10-10</span>
+          </div>
+
+          <div class="problem-body has-fig">
+            <div class="problem-statement"><p>以折射率大於 $1$ 的透明壓克力，作成 $5$ 塊外形不同的透明體，其側視圖如下：甲是厚度為 $R$ 的長方體；乙、丙均是半徑為 $R$ 的半圓球；丁是厚度為 $R$ 的長方體，挖去半徑為 $R$ 的半圓球之後的剩餘部分；戊是直徑為 $R$ 的圓球。由側上方觀察壓克力 $P$ 點與 $S$ 點的距離，哪些透明體所見的結果相同？</p><div class="options-grid"><span class="opt-item">(A) 甲</span><span class="opt-item">(B) 乙</span><span class="opt-item">(C) 丙</span><span class="opt-item">(D) 丁</span><span class="opt-item">(E) 戊</span></div></div>
+            <figure class="problem-figure"><svg viewBox="0 0 320 105" aria-label="五種壓克力透明體側視圖">
+    <g stroke="#334155" stroke-width="1.4" fill="#e0f2fe">
+      <rect x="12" y="34" width="44" height="42"/>
+      <path d="M72,34 A22,22 0 0,0 116,34 Z"/>
+      <path d="M132,76 A22,22 0 0,1 176,76 Z"/>
+      <path d="M192,76 L192,34 L236,34 L236,76 A22,22 0 0,0 192,76 Z"/>
+      <circle cx="278" cy="55" r="21"/>
+    </g>
+    <g font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700">
+      <text x="34" y="22">甲</text><text x="94" y="22">乙</text><text x="154" y="22">丙</text><text x="214" y="22">丁</text><text x="278" y="22">戊</text>
+      <text x="34" y="92" fill="#475569">P</text><text x="94" y="92" fill="#475569">P</text><text x="154" y="92" fill="#475569">P</text><text x="214" y="92" fill="#475569">P</text><text x="278" y="92" fill="#475569">P</text>
+    </g>
+  </svg><figcaption>原講義附圖重繪（例題 7）</figcaption></figure>
+          </div>
+
+          <div class="problem-footer">
+            <span class="problem-hint">💡 思考提示：追蹤從 $P$ 點發出、在頂點 $S$ 附近離開透明體的近軸光線：只在「非垂直通過介面」時才會發生折射偏折！特別留意丁的內球面球心剛好在 $P$！</span>
+            <button type="button" class="btn-reveal" aria-expanded="false" aria-controls="sol-ex10">
+              <span class="btn-label">顯示詳解</span>
+              <span class="btn-icon" aria-hidden="true">▼</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sol-ex10" class="solution-panel" hidden>
+          <div class="answer-banner">
+            <span class="answer-tag">官方參考答案</span>
+            <span>(A)(B)(D)（甲、乙、丁三者所見視距皆為 $R/n$）</span>
+          </div>
+
+          <section class="sim-stage" aria-label="例題 7互動模擬">
+            <div class="sim-header">
+              <h2 class="sim-title"><span class="sim-badge">互動光學模擬</span> 五種透明體近軸光路逐一剖析模擬</h2>
+            </div>
+            <div class="sim-legend"><span class="leg-dot" style="background:#dc2626"></span>內部光線　<span class="leg-dot" style="background:#0284c7"></span>折出空氣與虛像延長線　<span class="leg-dot" style="background:#059669"></span>視距為 $R/n$</div>
+            <div class="canvas-frame">
+              <canvas id="canvas-ex10" class="sim-canvas" aria-label="五種透明體近軸光路逐一剖析模擬"></canvas>
+            </div>
+            <div class="sim-controls">
+      <button type="button" id="ex10-s0" class="sim-btn active">甲 (長方體)</button>
+      <button type="button" id="ex10-s1" class="sim-btn">乙 (平頂半球)</button>
+      <button type="button" id="ex10-s2" class="sim-btn">丙 (凸頂半球)</button>
+      <button type="button" id="ex10-s3" class="sim-btn">丁 (挖空半球)</button>
+      <button type="button" id="ex10-s4" class="sim-btn">戊 (圓球)</button>
+      <button type="button" id="ex10-reset" class="sim-btn">重設</button>
+    </div>
+            <div id="ex10-readout" class="readout-strip"></div>
+          </section>
+
+          <section class="derivation-section">
+            <h2 class="sol-heading"><span class="step-tag">DERIVATION</span> 科學推導與詳解</h2>
+            
+      <div class="deriv-step"><p><strong>核心判準：</strong>觀察者從 $S$ 點正上方附近觀察 $P$ 點時，成像位置僅取決於從 $P$ 點發出的近軸光線所經過的各介面形狀與入射角。</p></div>
+      <div class="deriv-step"><p><strong>逐一檢驗五塊透明體：</strong></p>
+        <ul>
+          <li><strong>甲、乙：</strong>光線在壓克力內直線前進距離 $R$ 後，由頂部<strong>平面</strong>（$S$ 處）折射入空氣，符合平介面視深公式：$h' = \dfrac{R}{n}$。</li>
+          <li><strong>丁（最精妙！）：</strong>挖空半球的球心恰好就在 $P$ 點，且半球頂端與上表面相切於 $S$。因此從 $P$ 發出的光線在空氣腔內沿<strong>半徑</strong>方向射向內球面（入射角為 $0^\circ$，<strong>完全不偏折</strong>！），進入極薄的壓克力邊角後，在頂部<strong>平面</strong>附近仍以相同角度 $\theta$ 折射出空氣（$n\sin\theta = \sin\theta'$），反向延長後交於相同視深 $h' = \dfrac{R}{n}$！</li>
+          <li><strong>丙：</strong>半球球心在 $P$，所有光線皆沿半徑<strong>垂直</strong>穿出上球面，完全不折射，故視距仍為 $h' = R$。</li>
+          <li><strong>戊：</strong>上表面為半徑 $R/2$ 的凸球面，具有聚光作用，由球面折射公式得視距 $h' = \dfrac{R}{2 - n} \neq \dfrac{R}{n}$。</li>
+        </ul>
+      </div>
+    
+          </section>
+
+          <div class="callout-tip"><strong>高階考點提醒：</strong>本題考驗的是「光線沿球心半徑通過球面不偏折」的幾何特性！丁雖然中間是空的，但因為球心位於 $P$、且與上平面相切於 $S$，近軸光線抵達上平面時的位置 $x = R\tan\theta$ 與內部傾角 $\theta$ 都與甲、乙一模一樣！</div>
+        </div>
+      </article>
+      <article id="ex-11" class="problem-card" data-sec="10-1">
+        <div class="problem-section">
+          <div class="problem-header">
+            <div class="problem-id-group">
+              <span class="ex-badge">例題 8</span>
+              <span class="ex-sec-tag">§10-1 全反射</span>
+              <span class="ex-topic">雙層平行介質頂面全反射的最大入射角</span>
+            </div>
+            <span class="ex-source-page">講義 10-10</span>
+          </div>
+
+          <div class="problem-body has-fig">
+            <div class="problem-statement"><p>光線由空氣射入一物體中（如圖示），設物體內介質甲之折射率為 $n_1$，介質乙之折射率為 $n_2$，且 $n_1 > n_2 > 1$。若光在介質乙與空氣的界面上發生全反射，則入射角 $\alpha$ 的正弦值最大可為何？</p></div>
+            <figure class="problem-figure"><svg viewBox="0 0 260 135" aria-label="甲乙雙層介質折射全反射示意圖">
+    <rect x="86" y="26" width="150" height="42" fill="#fef08a" opacity="0.65" stroke="#334155" stroke-width="1.5"/>
+    <rect x="86" y="68" width="150" height="46" fill="#bae6fd" opacity="0.65" stroke="#334155" stroke-width="1.5"/>
+    <polyline points="24,122 86,92 126,68 182,26 230,62" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+    <line x1="126" y1="36" x2="126" y2="104" stroke="#94a3b8" stroke-dasharray="3 3"/>
+    <text x="40" y="102" font-size="12" fill="#dc2626" font-style="italic">α</text>
+    <text x="102" y="94" font-size="11" fill="#1e293b" font-style="italic">θ</text>
+    <text x="134" y="54" font-size="11" fill="#1e293b" font-style="italic">φ</text>
+    <text x="208" y="52" font-size="12" fill="#92400e" font-weight="700">乙 (n₂)</text>
+    <text x="208" y="95" font-size="12" fill="#0f5499" font-weight="700">甲 (n₁)</text>
+  </svg><figcaption>原講義附圖重繪（例題 8）</figcaption></figure>
+          </div>
+
+          <div class="problem-footer">
+            <span class="problem-hint">💡 思考提示：沿著光線依序寫出三個界面的司乃耳定律（空氣→甲、甲→乙、乙→空氣），會驚喜地發現中間介質的 $n_2$ 完全消掉！</span>
+            <button type="button" class="btn-reveal" aria-expanded="false" aria-controls="sol-ex11">
+              <span class="btn-label">顯示詳解</span>
+              <span class="btn-icon" aria-hidden="true">▼</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sol-ex11" class="solution-panel" hidden>
+          <div class="answer-banner">
+            <span class="answer-tag">官方參考答案</span>
+            <span>$\sqrt{n_1^2 - 1}$</span>
+          </div>
+
+          <section class="sim-stage" aria-label="例題 8互動模擬">
+            <div class="sim-header">
+              <h2 class="sim-title"><span class="sim-badge">互動光學模擬</span> 雙層介質甲→乙→空氣全反射模擬</h2>
+            </div>
+            <div class="sim-legend"><span class="leg-dot" style="background:#dc2626"></span>空氣入射光　<span class="leg-dot" style="background:#0284c7"></span>甲內光線　<span class="leg-dot" style="background:#d97706"></span>乙內光線　<span class="leg-dot" style="background:#059669"></span>頂面全反射</div>
+            <div class="canvas-frame">
+              <canvas id="canvas-ex11" class="sim-canvas" aria-label="雙層介質甲→乙→空氣全反射模擬"></canvas>
+            </div>
+            <div class="sim-controls">
+      <label class="ctrl-group">入射角 $\alpha$<input type="range" id="ex11-a" min="5" max="85" step="1" value="45"><span class="ctrl-val" id="ex11-a-val">45°</span></label>
+      <label class="ctrl-group">介質甲 $n_1$<input type="range" id="ex11-n1" min="1.15" max="1.60" step="0.02" value="1.35"><span class="ctrl-val" id="ex11-n1-val">1.35</span></label>
+      <label class="ctrl-group">介質乙 $n_2$<input type="range" id="ex11-n2" min="1.05" max="1.45" step="0.02" value="1.20"><span class="ctrl-val" id="ex11-n2-val">1.20</span></label>
+      <button type="button" id="ex11-reset" class="sim-btn">重設</button>
+    </div>
+            <div id="ex11-readout" class="readout-strip"></div>
+          </section>
+
+          <section class="derivation-section">
+            <h2 class="sol-heading"><span class="step-tag">DERIVATION</span> 科學推導與詳解</h2>
+            
+      <div class="deriv-step"><p><strong>步驟 1：左側空氣→甲界面折射</strong></p>
+        <div class="math-block">$$1\cdot\sin\alpha = n_1\sin\theta \implies \sin\theta = \frac{\sin\alpha}{n_1}$$</div>
+      </div>
+      <div class="deriv-step"><p><strong>步驟 2：甲→乙水平界面折射</strong><br>此處入射角與 $\theta$ 互餘（為 $90^\circ - \theta$），折射角為 $\phi$：</p>
+        <div class="math-block">$$n_1\sin(90^\circ - \theta) = n_2\sin\phi \implies n_1\cos\theta = n_2\sin\phi$$</div>
+      </div>
+      <div class="deriv-step"><p><strong>步驟 3：頂面乙→空氣全反射條件</strong><br>頂面與甲乙界面平行，故頂面入射角亦為 $\phi$，全反射要求 $n_2\sin\phi \ge 1$，代入上式使 $n_2$ 直接消去：</p>
+        <div class="math-block">$$n_1\cos\theta \ge 1 \implies n_1\sqrt{1 - \frac{\sin^2\alpha}{n_1^2}} \ge 1 \implies \sqrt{n_1^2 - \sin^2\alpha} \ge 1$$</div>
+        <div class="math-block">$$\sin^2\alpha \le n_1^2 - 1 \implies \sin\alpha_{\max} = \sqrt{n_1^2 - 1}$$</div>
+      </div>
+    
+          </section>
+
+          <div class="callout-tip"><strong>平行層不變量妙用：</strong>因為甲–乙界面與乙–空氣界面互相平行，量值 $n\sin\phi$ 在跨越任意層平行介質時皆守恆！故最終是否全反射只取決於最初始的 $n_1\cos\theta$ 與最外側空氣（$n=1$）的比較，與中間層 $n_2$ 無關（且在臨界點 $n_1\cos\theta = 1 < n_2$，保證不會提前在甲–乙面全反射）。</div>
+        </div>
+      </article>
+      <article id="ex-12" class="problem-card" data-sec="10-1">
+        <div class="problem-section">
+          <div class="problem-header">
+            <div class="problem-id-group">
+              <span class="ex-badge">例題 9</span>
+              <span class="ex-sec-tag">§10-1 全反射</span>
+              <span class="ex-topic">六層平行介質全反射界面判定</span>
+            </div>
+            <span class="ex-source-page">講義 10-11</span>
+          </div>
+
+          <div class="problem-body has-fig">
+            <div class="problem-statement"><p>如右圖有六種介質、界面互相平行，如光線自 $n_1$ 介質射入，則可能發生全反射之界面有哪些？（各層折射率由上而下為 $n_1=1.7,\; n_2=1.5,\; n_3=1.3,\; n_4=1.6,\; n_5=1.4,\; n_6=1.0$；界面由上而下依序為 (A)、(B)、(C)、(D)、(E)）</p></div>
+            <figure class="problem-figure"><svg viewBox="0 0 260 155" aria-label="六層平行介質界面示意圖">
+    <g font-size="11.5" fill="#1e293b">
+      <text x="18" y="22">n₁ = 1.7</text><line x1="78" y1="32" x2="196" y2="32" stroke="#334155" stroke-width="1.5"/><text x="208" y="36">(A)</text>
+      <text x="18" y="46">n₂ = 1.5</text><line x1="78" y1="56" x2="196" y2="56" stroke="#334155" stroke-width="1.5"/><text x="208" y="60">(B)</text>
+      <text x="18" y="70">n₃ = 1.3</text><line x1="78" y1="80" x2="196" y2="80" stroke="#334155" stroke-width="1.5"/><text x="208" y="84">(C)</text>
+      <text x="18" y="94">n₄ = 1.6</text><line x1="78" y1="104" x2="196" y2="104" stroke="#334155" stroke-width="1.5"/><text x="208" y="108">(D)</text>
+      <text x="18" y="118">n₅ = 1.4</text><line x1="78" y1="128" x2="196" y2="128" stroke="#334155" stroke-width="1.5"/><text x="208" y="132">(E)</text>
+      <text x="18" y="142">n₆ = 1.0</text>
+    </g>
+  </svg><figcaption>原講義附圖重繪（例題 9）</figcaption></figure>
+          </div>
+
+          <div class="problem-footer">
+            <span class="problem-hint">💡 思考提示：平行層全程滿足 $n_1\sin\theta_1 = n_k\sin\theta_k$！光線能到達某界面，代表 $n_1\sin\theta_1$ 必須小於「前面所有層」的折射率！</span>
+            <button type="button" class="btn-reveal" aria-expanded="false" aria-controls="sol-ex12">
+              <span class="btn-label">顯示詳解</span>
+              <span class="btn-icon" aria-hidden="true">▼</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sol-ex12" class="solution-panel" hidden>
+          <div class="answer-banner">
+            <span class="answer-tag">官方參考答案</span>
+            <span>(A)(B)(E)</span>
+          </div>
+
+          <section class="sim-stage" aria-label="例題 9互動模擬">
+            <div class="sim-header">
+              <h2 class="sim-title"><span class="sim-badge">互動光學模擬</span> 六層平行介質入射角掃描模擬</h2>
+            </div>
+            <div class="sim-legend"><span class="leg-dot" style="background:#dc2626"></span>透射光路　<span class="leg-dot" style="background:#d97706"></span>全反射折回　<span class="leg-dot" style="background:#059669"></span>可能全反射之界面</div>
+            <div class="canvas-frame">
+              <canvas id="canvas-ex12" class="sim-canvas" aria-label="六層平行介質入射角掃描模擬"></canvas>
+            </div>
+            <div class="sim-controls">
+      <label class="ctrl-group">初始入射角 $\theta_1$<input type="range" id="ex12-th" min="10" max="85" step="1" value="55"><span class="ctrl-val" id="ex12-th-val">55°</span></label>
+      <button type="button" id="ex12-reset" class="sim-btn">重設為 55°</button>
+    </div>
+            <div id="ex12-readout" class="readout-strip"></div>
+          </section>
+
+          <section class="derivation-section">
+            <h2 class="sol-heading"><span class="step-tag">DERIVATION</span> 科學推導與詳解</h2>
+            
+      <div class="deriv-step"><p><strong>步驟 1：平行層司乃耳不變量</strong><br>因所有界面互相平行，光線穿過各層時恆滿足：</p>
+        <div class="math-block">$$n_1\sin\theta_1 = n_2\sin\theta_2 = \cdots = n_k\sin\theta_k \equiv C$$</div>
+      </div>
+      <div class="deriv-step"><p><strong>步驟 2：判定第 $k \to k+1$ 界面能否發生全反射</strong><br>欲在 $k \to k+1$ 界面發生全反射，必須同時滿足：(i) 能穿過前面所有層，即 $C < \min(n_1, n_2, \dots, n_k)$；(ii) 無法進入第 $k+1$ 層，即 $C \ge n_{k+1}$。因此只有當 <strong>$n_{k+1}$ 嚴格小於前面所有層的最小值</strong>（創歷史新低）時才可能發生全反射！</p>
+        <ul>
+          <li><strong>(A) $1.7 \to 1.5$：</strong>$1.5 < 1.7$，<strong>可能</strong>（當 $1.5 \le C < 1.7$）。歷史新低更新為 $1.5$。</li>
+          <li><strong>(B) $1.5 \to 1.3$：</strong>$1.3 < 1.5$，<strong>可能</strong>（當 $1.3 \le C < 1.5$）。歷史新低更新為 $1.3$。</li>
+          <li><strong>(C) $1.3 \to 1.6$：</strong>疏入密，必折射，不可能。</li>
+          <li><strong>(D) $1.6 \to 1.4$：</strong>雖為密入疏，但要到達此界面必已穿過 $n_3=1.3$，故必有 $C < 1.3 < 1.4$，在界面 (D) 處 $\sin\theta_5 = C/1.4 < 1$，<strong>絕不可能</strong>全反射！</li>
+          <li><strong>(E) $1.4 \to 1.0$：</strong>$1.0 < 1.3$，創歷史新低，<strong>可能</strong>（當 $1.0 \le C < 1.3$）。</li>
+        </ul>
+      </div>
+    
+          </section>
+
+          <div class="callout-tip"><strong>大考必殺陷阱：</strong>高達八成學生會誤選 (D)（只看到 $1.6 > 1.4$ 就以為能全反射）！拉動上方模擬的 $\theta_1$ 滑桿就能親眼看見：光線根本不可能在 (D) 處全反射，因為早就在更疏的 $n_3=1.3$ 門檻被過濾掉了！</div>
+        </div>
+      </article>
+      <article id="ex-13" class="problem-card" data-sec="10-1">
+        <div class="problem-section">
+          <div class="problem-header">
+            <div class="problem-id-group">
+              <span class="ex-badge">例題 10</span>
+              <span class="ex-sec-tag">§10-1 全反射</span>
+              <span class="ex-topic">液底點光源的透光圓面積與最長液中光程</span>
+            </div>
+            <span class="ex-source-page">講義 10-11</span>
+          </div>
+
+          <div class="problem-body">
+            <div class="problem-statement"><p>折射率為 $n$ 的某液體，注入瓶內 $h$ 米深，瓶底中央有一光源：</p><ol><li>在液體表面能透光的面積若干 $\text{m}^2$？</li><li>透出之光線在液中所行之最大距離為若干米？</li></ol></div>
+            
+          </div>
+
+          <div class="problem-footer">
+            <span class="problem-hint">💡 思考提示：只有入射角小於臨界角 $\theta_c$（$\sin\theta_c = 1/n$）的光錐能穿出液面，畫出深度 $h$、半徑 $R$、斜邊 $L_{\max}$ 的直角三角形！</span>
+            <button type="button" class="btn-reveal" aria-expanded="false" aria-controls="sol-ex13">
+              <span class="btn-label">顯示詳解</span>
+              <span class="btn-icon" aria-hidden="true">▼</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sol-ex13" class="solution-panel" hidden>
+          <div class="answer-banner">
+            <span class="answer-tag">官方參考答案</span>
+            <span>(1) $\dfrac{h^2\pi}{n^2 - 1}$；(2) $\dfrac{nh}{\sqrt{n^2 - 1}}$</span>
+          </div>
+
+          <section class="sim-stage" aria-label="例題 10互動模擬">
+            <div class="sim-header">
+              <h2 class="sim-title"><span class="sim-badge">互動光學模擬</span> 水底光源史涅耳視窗（Snell's Window）模擬</h2>
+            </div>
+            <div class="sim-legend"><span class="leg-dot" style="background:#dc2626"></span>透射光錐　<span class="leg-dot" style="background:#d97706"></span>臨界光線（最長透出路徑）　<span class="leg-dot" style="background:#64748b"></span>全反射暗區</div>
+            <div class="canvas-frame">
+              <canvas id="canvas-ex13" class="sim-canvas" aria-label="水底光源史涅耳視窗（Snell's Window）模擬"></canvas>
+            </div>
+            <div class="sim-controls">
+      <label class="ctrl-group">折射率 $n$<input type="range" id="ex13-n" min="1.15" max="2.00" step="0.02" value="1.33"><span class="ctrl-val" id="ex13-n-val">1.33</span></label>
+      <label class="ctrl-group">液深 $h$<input type="range" id="ex13-h" min="1.0" max="10.0" step="0.5" value="5.0"><span class="ctrl-val" id="ex13-h-val">5.0 m</span></label>
+      <button type="button" id="ex13-reset" class="sim-btn">重設</button>
+    </div>
+            <div id="ex13-readout" class="readout-strip"></div>
+          </section>
+
+          <section class="derivation-section">
+            <h2 class="sol-heading"><span class="step-tag">DERIVATION</span> 科學推導與詳解</h2>
+            
+      <div class="deriv-step"><p><strong>步驟 1：由臨界角構造直角三角形</strong><br>全反射臨界角滿足 $\sin\theta_c = \dfrac{1}{n}$，故：</p>
+        <div class="math-block">$$\cos\theta_c = \frac{\sqrt{n^2 - 1}}{n}, \qquad \tan\theta_c = \frac{1}{\sqrt{n^2 - 1}}$$</div>
+      </div>
+      <div class="deriv-step"><p><strong>步驟 2：(1) 計算液面透光圓形面積 $A$</strong><br>透光圓半徑 $R = h\tan\theta_c = \dfrac{h}{\sqrt{n^2 - 1}}$，故面積為：</p>
+        <div class="math-block">$$A = \pi R^2 = \frac{h^2\pi}{n^2 - 1}$$</div>
+      </div>
+      <div class="deriv-step"><p><strong>步驟 3：(2) 計算透出光線在液中的最大距離 $L_{\max}$</strong><br>最遠的透出光線即為臨界光線，斜邊長：</p>
+        <div class="math-block">$$L_{\max} = \frac{h}{\cos\theta_c} = \frac{nh}{\sqrt{n^2 - 1}}$$</div>
+      </div>
+    
+          </section>
+
+          <div class="callout-tip"><strong>自然奇觀：</strong>潛水員從水底抬頭往上看，會發現整個 $180^\circ$ 的天空與岸上景物都被壓縮在一個頂角約 $97.6^\circ$（$2\theta_c$）的圓形亮窗（史涅耳視窗）裡，窗外則是銀白色的全反射水底倒影！</div>
+        </div>
+      </article>
+      <article id="ex-14" class="problem-card" data-sec="10-2">
+        <div class="problem-section">
+          <div class="problem-header">
+            <div class="problem-id-group">
+              <span class="ex-badge">例題 1</span>
+              <span class="ex-sec-tag">§10-2 偏向角</span>
+              <span class="ex-topic">正三角形三稜鏡之偏向角與最小偏向角</span>
+            </div>
+            <span class="ex-source-page">講義 10-13</span>
+          </div>
+
+          <div class="problem-body has-fig">
+            <div class="problem-statement"><p>將折射率為 $\sqrt{2}$，主截面為正三角形的三稜鏡置於空氣中，設一入射光與入射面之法線成 $45^\circ$ 角入射此稜鏡，則射出稜鏡光線之方向對原入射方向之偏向角為何？</p><div class="options-grid"><span class="opt-item">(A) $0^\circ$</span><span class="opt-item">(B) $30^\circ$</span><span class="opt-item">(C) $45^\circ$</span><span class="opt-item">(D) $60^\circ$</span><span class="opt-item">(E) $90^\circ$</span></div></div>
+            <figure class="problem-figure"><svg viewBox="0 0 240 140" aria-label="正三角形三稜鏡45度入射示意圖">
+    <polygon points="140,22 86,120 194,120" fill="#e0f2fe" stroke="#334155" stroke-width="1.8"/>
+    <line x1="74" y1="56" x2="146" y2="96" stroke="#94a3b8" stroke-dasharray="4 3"/>
+    <line x1="40" y1="82" x2="112" y2="72" stroke="#dc2626" stroke-width="2.3"/>
+    <text x="58" y="54" font-size="11" fill="#475569">法線</text>
+    <text x="72" y="74" font-size="11.5" fill="#dc2626" font-weight="700">45°</text>
+    <text x="32" y="98" font-size="11" fill="#dc2626">入射光</text>
+    <text x="134" y="50" font-size="11" fill="#334155">60°</text>
+  </svg><figcaption>原講義附圖重繪（例題 1）</figcaption></figure>
+          </div>
+
+          <div class="problem-footer">
+            <span class="problem-hint">💡 思考提示：正三角形頂角 $\theta = 60^\circ$，利用 $r_1 + r_2 = \theta$ 與偏向角公式 $\delta = i_1 + i_2 - \theta$ 一步到位！</span>
+            <button type="button" class="btn-reveal" aria-expanded="false" aria-controls="sol-ex14">
+              <span class="btn-label">顯示詳解</span>
+              <span class="btn-icon" aria-hidden="true">▼</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sol-ex14" class="solution-panel" hidden>
+          <div class="answer-banner">
+            <span class="answer-tag">官方參考答案</span>
+            <span>(B) $30^\circ$</span>
+          </div>
+
+          <section class="sim-stage" aria-label="例題 1互動模擬">
+            <div class="sim-header">
+              <h2 class="sim-title"><span class="sim-badge">互動光學模擬</span> 三稜鏡光路與偏向角曲線 $\delta(i_1)$ 即時對照</h2>
+            </div>
+            <div class="sim-legend"><span class="leg-dot" style="background:#dc2626"></span>入射光　<span class="leg-dot" style="background:#0284c7"></span>稜鏡內光線與 $\delta(i_1)$ 曲線　<span class="leg-dot" style="background:#059669"></span>射出光與當前點</div>
+            <div class="canvas-frame">
+              <canvas id="canvas-ex14" class="sim-canvas" aria-label="三稜鏡光路與偏向角曲線 $\delta(i_1)$ 即時對照"></canvas>
+            </div>
+            <div class="sim-controls">
+      <label class="ctrl-group">入射角 $i_1$<input type="range" id="ex14-i1" min="25" max="80" step="1" value="45"><span class="ctrl-val" id="ex14-i1-val">45°</span></label>
+      <label class="ctrl-group">折射率 $n$<input type="range" id="ex14-n" min="1.25" max="1.75" step="0.01" value="1.414"><span class="ctrl-val" id="ex14-n-val">1.414</span></label>
+      <button type="button" id="ex14-reset" class="sim-btn">重設為題目條件 ($45^\circ, \sqrt{2}$)</button>
+    </div>
+            <div id="ex14-readout" class="readout-strip"></div>
+          </section>
+
+          <section class="derivation-section">
+            <h2 class="sol-heading"><span class="step-tag">DERIVATION</span> 科學推導與詳解</h2>
+            
+      <div class="deriv-step"><p><strong>步驟 1：第一面折射求 $r_1$</strong></p>
+        <div class="math-block">$$1\cdot\sin 45^\circ = \sqrt{2}\sin r_1 \implies \sin r_1 = \frac{1}{2} \implies r_1 = 30^\circ$$</div>
+      </div>
+      <div class="deriv-step"><p><strong>步驟 2：利用頂角關係求第二面入射角 $r_2$ 與射出角 $i_2$</strong><br>正三角形頂角 $\theta = 60^\circ$，故 $r_2 = \theta - r_1 = 60^\circ - 30^\circ = 30^\circ$。由對稱性或司乃耳定律：</p>
+        <div class="math-block">$$\sqrt{2}\sin 30^\circ = 1\cdot\sin i_2 \implies \sin i_2 = \frac{\sqrt{2}}{2} \implies i_2 = 45^\circ$$</div>
+      </div>
+      <div class="deriv-step"><p><strong>步驟 3：計算總偏向角 $\delta$</strong></p>
+        <div class="math-block">$$\delta = i_1 + i_2 - \theta = 45^\circ + 45^\circ - 60^\circ = 30^\circ$$</div>
+      </div>
+    
+          </section>
+
+          <div class="callout-tip"><strong>對稱之美：</strong>觀察右側即時繪製的 $\delta(i_1)$ 曲線，當光路左右對稱（$i_1 = i_2$、$r_1 = r_2 = \theta/2$、稜鏡內光線平行底邊）時，偏向角恰好達到<strong>最小值</strong> $\delta_{\min}$！</div>
+        </div>
+      </article>
+      <article id="ex-15" class="problem-card" data-sec="10-2">
+        <div class="problem-section">
+          <div class="problem-header">
+            <div class="problem-id-group">
+              <span class="ex-badge">例題 2</span>
+              <span class="ex-sec-tag">§10-2 偏向角與全反射</span>
+              <span class="ex-topic">透明半圓柱體的三次全反射與 $180^\circ$ 偏向角</span>
+            </div>
+            <span class="ex-source-page">講義 10-14</span>
+          </div>
+
+          <div class="problem-body has-fig">
+            <div class="problem-statement"><p>半徑為 $r$ 的透明半圓柱體，置於空氣中。今有一光束從此半圓柱體之平面部分垂直射入（如下圖所示），射入點距離圓柱體對稱軸之距離為 $d$，$d = \dfrac{\sqrt{3}}{2}r$。若半圓柱體的折射率為 $\sqrt{2}$，則從半圓柱體射出的光線對原入射方向之偏向角為何？</p></div>
+            <figure class="problem-figure"><svg viewBox="0 0 260 135" aria-label="透明半圓柱體垂直入射示意圖">
+    <path d="M54,48 A76,76 0 0,0 206,48 Z" fill="#fef08a" opacity="0.65" stroke="#334155" stroke-width="1.8"/>
+    <line x1="130" y1="16" x2="130" y2="128" stroke="#94a3b8" stroke-dasharray="4 3"/>
+    <line x1="74" y1="10" x2="74" y2="88" stroke="#dc2626" stroke-width="2.3"/>
+    <line x1="74" y1="36" x2="130" y2="36" stroke="#0f5499" stroke-width="1.5"/>
+    <text x="95" y="30" font-size="11.5" fill="#0f5499" font-weight="700">d</text>
+    <text x="148" y="96" font-size="12" fill="#334155" font-style="italic">r</text>
+  </svg><figcaption>原講義附圖重繪（例題 2）</figcaption></figure>
+          </div>
+
+          <div class="problem-footer">
+            <span class="problem-hint">💡 思考提示：圓柱弧面的法線就是半徑！先算 $\sin\theta = d/r = \sqrt{3}/2$ 得 $\theta = 60^\circ$，再與臨界角 $\theta_c = 45^\circ$ 比較，追蹤每次反射的轉角！</span>
+            <button type="button" class="btn-reveal" aria-expanded="false" aria-controls="sol-ex15">
+              <span class="btn-label">顯示詳解</span>
+              <span class="btn-icon" aria-hidden="true">▼</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sol-ex15" class="solution-panel" hidden>
+          <div class="answer-banner">
+            <span class="answer-tag">官方參考答案</span>
+            <span>$180^\circ$</span>
+          </div>
+
+          <section class="sim-stage" aria-label="例題 2互動模擬">
+            <div class="sim-header">
+              <h2 class="sim-title"><span class="sim-badge">互動光學模擬</span> 半圓柱體三次全反射對稱光路模擬</h2>
+            </div>
+            <div class="sim-legend"><span class="leg-dot" style="background:#dc2626"></span>垂直入射光　<span class="leg-dot" style="background:#d97706"></span>圓弧內全反射光程　<span class="leg-dot" style="background:#059669"></span>垂直平面射出光</div>
+            <div class="canvas-frame">
+              <canvas id="canvas-ex15" class="sim-canvas" aria-label="半圓柱體兩次全反射對稱光路模擬"></canvas>
+            </div>
+            <div class="sim-controls">
+      <label class="ctrl-group">偏離軸距離 $d/r$<input type="range" id="ex15-r" min="0.15" max="0.95" step="0.005" value="0.866"><span class="ctrl-val" id="ex15-r-val">0.866 r</span></label>
+      <button type="button" id="ex15-reset" class="sim-btn">鎖定 $d = (\sqrt{3}/2)r$</button>
+    </div>
+            <div id="ex15-readout" class="readout-strip"></div>
+          </section>
+
+          <section class="derivation-section">
+            <h2 class="sol-heading"><span class="step-tag">DERIVATION</span> 科學推導與詳解</h2>
+            
+      <div class="deriv-step"><p><strong>步驟 1：求第一次到達圓弧面的入射角 $\theta_1$</strong><br>光線垂直入射平面不偏折，射抵圓弧面時，半徑即為法線，由幾何關係：</p>
+        <div class="math-block">$$\sin\theta_1 = \frac{d}{r} = \frac{\sqrt{3}}{2} \implies \theta_1 = 60^\circ$$</div>
+      </div>
+      <div class="deriv-step"><p><strong>步驟 2：比較臨界角並追蹤三次 $60^\circ$ 全反射</strong><br>由 $n = \sqrt{2}$ 得臨界角 $\sin\theta_c = \dfrac{1}{\sqrt{2}} \implies \theta_c = 45^\circ$。因 $\theta_1 = 60^\circ > 45^\circ$，於 $P_1$ 點發生<strong>第一次全反射</strong>，光線偏轉 $\delta_1 = 180^\circ - 2(60^\circ) = 60^\circ$，沿弦前進至最底端 $P_2$（圓心角 $60^\circ$）。由等腰三角形（兩腰皆為半徑 $r$）性質，每次射抵圓弧面之入射角恆為 $60^\circ > 45^\circ$，故於 $P_2$ 發生<strong>第二次全反射</strong>（再偏轉 $60^\circ$），續至對稱點 $P_3$ 發生<strong>第三次全反射</strong>（再偏轉 $60^\circ$），光線恰好變為<strong>鉛直向上</strong>並垂直穿出平面！</p></div>
+      <div class="deriv-step"><p><strong>步驟 3：計算總偏向角</strong><br>每次全反射皆朝同一方向偏轉 $60^\circ$，共歷經三次全反射：</p>
+        <div class="math-block">$$\delta_{\text{總}} = 3 \times (180^\circ - 2 \times 60^\circ) = 3 \times 60^\circ = 180^\circ$$</div>
+      </div>
+    
+          </section>
+
+          <div class="callout-tip"><strong>幾何之美：</strong>當 $d = \dfrac{\sqrt{3}}{2}r$ 時，三次反射點 $P_1 \to P_2 \to P_3$ 恰構成正六邊形的兩條相鄰邊，每次入射角皆為 $60^\circ$、每次偏轉 $60^\circ$，三次累計恰為 $180^\circ$ 反向垂直射出！拖動上方 $d/r$ 滑桿即可觀察單次、二次、三次與更多次全反射的變化。</div>
+        </div>
+      </article>
+      <article id="ex-16" class="problem-card" data-sec="10-2">
+        <div class="problem-section">
+          <div class="problem-header">
+            <div class="problem-id-group">
+              <span class="ex-badge">例題 3</span>
+              <span class="ex-sec-tag">§10-2 色散現象</span>
+              <span class="ex-topic">陽光斜向射入水中之色散與波性比較</span>
+            </div>
+            <span class="ex-source-page">講義 10-14</span>
+          </div>
+
+          <div class="problem-body">
+            <div class="problem-statement"><p>陽光由空氣中斜向射入水中，有關光在水中之性質敘述，下列何者為正確？</p><div class="options-grid stack"><span class="opt-item">(A) 紅光與藍光波長均變長</span><span class="opt-item">(B) 紅光與藍光頻率均變高</span><span class="opt-item">(C) 在水中的波長與在空氣中的波長之比，紅、藍光兩者完全相同</span><span class="opt-item">(D) 紅光的速率變成比藍光的速率快</span><span class="opt-item">(E) 紅光的速率與藍光的速率仍相同</span></div></div>
+            
+          </div>
+
+          <div class="problem-footer">
+            <span class="problem-hint">💡 思考提示：光進入不同介質時，頻率 $f$ 絕對不變！再利用 $v = c/n$ 與 $\lambda = \lambda_0 / n$，搭配水對色光的折射率關係 $n_{\text{藍}} > n_{\text{紅}} > 1$。</span>
+            <button type="button" class="btn-reveal" aria-expanded="false" aria-controls="sol-ex16">
+              <span class="btn-label">顯示詳解</span>
+              <span class="btn-icon" aria-hidden="true">▼</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sol-ex16" class="solution-panel" hidden>
+          <div class="answer-banner">
+            <span class="answer-tag">官方參考答案</span>
+            <span>(D)</span>
+          </div>
+
+          <section class="sim-stage" aria-label="例題 3互動模擬">
+            <div class="sim-header">
+              <h2 class="sim-title"><span class="sim-badge">互動光學模擬</span> 紅光與藍光進入水中之波速、波長與折射角模擬</h2>
+            </div>
+            <div class="sim-legend"><span class="leg-dot" style="background:#dc2626"></span>紅光 ($n_{\text{紅}}=1.332$，較快、偏折小)　<span class="leg-dot" style="background:#2563eb"></span>藍光 ($n_{\text{藍}}=1.339$，較慢、偏折大)</div>
+            <div class="canvas-frame">
+              <canvas id="canvas-ex16" class="sim-canvas" aria-label="紅光與藍光進入水中之波速、波長與折射角模擬"></canvas>
+            </div>
+            <div class="sim-controls">
+      <label class="ctrl-group">入射角 $i$<input type="range" id="ex16-i" min="15" max="80" step="1" value="55"><span class="ctrl-val" id="ex16-i-val">55°</span></label>
+      <button type="button" id="ex16-reset" class="sim-btn">重設</button>
+    </div>
+            <div id="ex16-readout" class="readout-strip"></div>
+          </section>
+
+          <section class="derivation-section">
+            <h2 class="sol-heading"><span class="step-tag">DERIVATION</span> 科學推導與詳解</h2>
+            
+      <div class="deriv-step"><p><strong>逐項物理分析：</strong></p>
+        <ul>
+          <li><strong>(A) 錯：</strong>進入水中（$n > 1$）後，波長 $\lambda = \dfrac{\lambda_0}{n} < \lambda_0$，紅、藍光波長皆<strong>變短</strong>。</li>
+          <li><strong>(B) 錯：</strong>光的頻率由光源決定，進入不同介質時頻率 $f$ <strong>保持不變</strong>。</li>
+          <li><strong>(C) 錯：</strong>波長比 $\dfrac{\lambda}{\lambda_0} = \dfrac{1}{n}$，因水對藍光折射率大於紅光（$n_{\text{藍}} > n_{\text{紅}}$），故兩者比值不同（藍光縮短比例較大）。</li>
+          <li><strong>(D) 正確、(E) 錯：</strong>真空中各色光速率皆為 $c$；進入水中後 $v = \dfrac{c}{n}$，因 $n_{\text{紅}} < n_{\text{藍}}$，故 $v_{\text{紅}} > v_{\text{藍}}$！</li>
+        </ul>
+      </div>
+    
+          </section>
+
+          <div class="callout-tip"><strong>口訣速記：</strong>「紅長低小快小」——在一般透明介質中，紅光波長<strong>長</strong>、頻率<strong>低</strong>、折射率<strong>小</strong>、波速<strong>快</strong>、偏向角<strong>小</strong>；紫／藍光則全部相反！</div>
+        </div>
+      </article>
+      <article id="ex-17" class="problem-card" data-sec="10-3">
+        <div class="problem-section">
+          <div class="problem-header">
+            <div class="problem-id-group">
+              <span class="ex-badge">例題 1</span>
+              <span class="ex-sec-tag">§10-3 薄透鏡成像</span>
+              <span class="ex-topic">凸透鏡成像位置、放大率與性質判斷</span>
+            </div>
+            <span class="ex-source-page">講義 10-29</span>
+          </div>
+
+          <div class="problem-body">
+            <div class="problem-statement"><p>一物體位於凸透鏡一側，物距為 $p$，透鏡焦距為 $f$，像距為 $q$。下列敘述何者正確？</p><div class="options-grid stack"><span class="opt-item">(A) 把一點光源放在焦點，則其光線經折射後會聚於透鏡另一側的焦點</span><span class="opt-item">(B) 若 $p = 2q$，則放大率為 $2$</span><span class="opt-item">(C) 若 $p = 2f$，則物與像大小相同</span><span class="opt-item">(D) 若 $p > 2f$，則 $q < p$</span><span class="opt-item">(E) 若 $p > 3f$，則在透鏡另一側產生一倒立縮小之實像</span></div></div>
+            
+          </div>
+
+          <div class="problem-footer">
+            <span class="problem-hint">💡 思考提示：拖曳模擬器中的物距 $p/f$，直接套用薄透鏡公式 $\dfrac{1}{p} + \dfrac{1}{q} = \dfrac{1}{f}$ 與 $|M| = \left|\dfrac{q}{p}\right|$ 檢驗五個選項！</span>
+            <button type="button" class="btn-reveal" aria-expanded="false" aria-controls="sol-ex17">
+              <span class="btn-label">顯示詳解</span>
+              <span class="btn-icon" aria-hidden="true">▼</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sol-ex17" class="solution-panel" hidden>
+          <div class="answer-banner">
+            <span class="answer-tag">官方參考答案</span>
+            <span>(C)(D)(E)</span>
+          </div>
+
+          <section class="sim-stage" aria-label="例題 1互動模擬">
+            <div class="sim-header">
+              <h2 class="sim-title"><span class="sim-badge">互動光學模擬</span> 凸透鏡全區域光具座即時成像模擬</h2>
+            </div>
+            <div class="sim-legend"><span class="leg-dot" style="background:#0f5499"></span>實物　<span class="leg-dot" style="background:#d97706"></span>實像　<span class="leg-dot" style="background:#7c3aed"></span>虛像　<span class="leg-dot" style="background:#dc2626"></span>平行→焦點光線　<span class="leg-dot" style="background:#059669"></span>過鏡心光線</div>
+            <div class="canvas-frame">
+              <canvas id="canvas-ex17" class="sim-canvas" aria-label="凸透鏡全區域光具座即時成像模擬"></canvas>
+            </div>
+            <div class="sim-controls">
+      <label class="ctrl-group">物距 $p/f$<input type="range" id="ex17-pf" min="0.35" max="3.80" step="0.05" value="2.50"><span class="ctrl-val" id="ex17-pf-val">2.50 f</span></label>
+      <button type="button" id="ex17-reset" class="sim-btn">重設 ($2.5f$)</button>
+    </div>
+            <div id="ex17-readout" class="readout-strip"></div>
+          </section>
+
+          <section class="derivation-section">
+            <h2 class="sol-heading"><span class="step-tag">DERIVATION</span> 科學推導與詳解</h2>
+            
+      <div class="deriv-step"><p><strong>逐項驗證：</strong></p>
+        <ul>
+          <li><strong>(A) 錯：</strong>點光源置於焦點（$p = f$）時，由 $\dfrac{1}{f} + \dfrac{1}{q} = \dfrac{1}{f}$ 得 $q = \infty$，折射光線互相<strong>平行主軸</strong>射出，不會聚於另一側焦點。</li>
+          <li><strong>(B) 錯：</strong>橫向放大率量值 $|M| = \left|\dfrac{q}{p}\right|$，若 $p = 2q$ 則 $|M| = \dfrac{1}{2}$（縮小一半，而非 $2$ 倍）。</li>
+          <li><strong>(C) 正確：</strong>$p = 2f \implies q = 2f \implies |M| = \dfrac{2f}{2f} = 1$，成倒立等大實像。</li>
+          <li><strong>(D) 正確：</strong>當 $p > 2f$ 時，像必落在 $f < q < 2f$ 區間，故必滿足 $q < 2f < p$。</li>
+          <li><strong>(E) 正確：</strong>$p > 3f$ 屬於 $p > 2f$ 區間，故在鏡後成倒立縮小實像（$f < q < 1.5f$）。</li>
+        </ul>
+      </div>
+    
+          </section>
+
+          <div class="callout-tip"><strong>快速檢查法：</strong>記住「物像同向移動」原則與對稱點 $p = q = 2f$！物體往左遠離 $2f$，像就往左縮進 $f \sim 2f$ 之間，所以 $p > 2f$ 必得 $q < p$（縮小）；反之 $f < p < 2f$ 必得 $q > p$（放大）。</div>
+        </div>
+      </article>
+      <article id="ex-18" class="problem-card" data-sec="10-3">
+        <div class="problem-section">
+          <div class="problem-header">
+            <div class="problem-id-group">
+              <span class="ex-badge">例題 2</span>
+              <span class="ex-sec-tag">§10-3 薄透鏡公式</span>
+              <span class="ex-topic">凸透鏡產生 $n$ 倍大像之實像／虛像雙解</span>
+            </div>
+            <span class="ex-source-page">講義 10-29</span>
+          </div>
+
+          <div class="problem-body">
+            <div class="problem-statement"><p>一焦距為 $f$ 之凸透鏡，欲用以產生為實物 $n$ 倍大之像（$n > 1$），其物距為：</p><div class="options-grid"><span class="opt-item">(A) $nf$</span><span class="opt-item">(B) $(n+1)f$</span><span class="opt-item">(C) $\dfrac{(n-1)f}{n}$</span><span class="opt-item">(D) $(n-1)f$</span><span class="opt-item">(E) $\dfrac{(n+1)f}{n}$</span></div></div>
+            
+          </div>
+
+          <div class="problem-footer">
+            <span class="problem-hint">💡 思考提示：凸透鏡可以成「放大倒立實像（$M = -n$）」也能成「放大正立虛像（$M = +n$）」，千萬別漏掉其中一組解！</span>
+            <button type="button" class="btn-reveal" aria-expanded="false" aria-controls="sol-ex18">
+              <span class="btn-label">顯示詳解</span>
+              <span class="btn-icon" aria-hidden="true">▼</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sol-ex18" class="solution-panel" hidden>
+          <div class="answer-banner">
+            <span class="answer-tag">官方參考答案</span>
+            <span>(C)(E)（前者為正立放大虛像，後者為倒立放大實像）</span>
+          </div>
+
+          <section class="sim-stage" aria-label="例題 2互動模擬">
+            <div class="sim-header">
+              <h2 class="sim-title"><span class="sim-badge">互動光學模擬</span> 凸透鏡 $n$ 倍放大像：實像 vs 虛像雙解切換模擬</h2>
+            </div>
+            <div class="sim-legend"><span class="leg-dot" style="background:#0f5499"></span>實物　<span class="leg-dot" style="background:#d97706"></span>$n$ 倍實像　<span class="leg-dot" style="background:#7c3aed"></span>$n$ 倍虛像</div>
+            <div class="canvas-frame">
+              <canvas id="canvas-ex18" class="sim-canvas" aria-label="凸透鏡 $n$ 倍放大像：實像 vs 虛像雙解切換模擬"></canvas>
+            </div>
+            <div class="sim-controls">
+      <label class="ctrl-group">放大倍率 $n$<input type="range" id="ex18-n" min="1.5" max="4.5" step="0.1" value="2.5"><span class="ctrl-val" id="ex18-n-val">2.5 倍</span></label>
+      <button type="button" id="ex18-real" class="sim-btn active">倒立實像 (E)</button>
+      <button type="button" id="ex18-virt" class="sim-btn">正立虛像 (C)</button>
+      <button type="button" id="ex18-reset" class="sim-btn">重設</button>
+    </div>
+            <div id="ex18-readout" class="readout-strip"></div>
+          </section>
+
+          <section class="derivation-section">
+            <h2 class="sol-heading"><span class="step-tag">DERIVATION</span> 科學推導與詳解</h2>
+            
+      <div class="deriv-step"><p><strong>關鍵條件：</strong>放大倍率量值 $|M| = \left|-\dfrac{q}{p}\right| = n \implies q = \pm np$，分兩類討論：</p></div>
+      <div class="deriv-step"><p><strong>情況一：正立放大虛像（$q = -np < 0$）</strong></p>
+        <div class="math-block">$$\frac{1}{p} + \frac{1}{-np} = \frac{1}{f} \implies \frac{n - 1}{np} = \frac{1}{f} \implies p = \frac{n - 1}{n} f \quad \text{【選項 (C)】}$$</div>
+      </div>
+      <div class="deriv-step"><p><strong>情況二：倒立放大實像（$q = +np > 0$）</strong></p>
+        <div class="math-block">$$\frac{1}{p} + \frac{1}{np} = \frac{1}{f} \implies \frac{n + 1}{np} = \frac{1}{f} \implies p = \frac{n + 1}{n} f \quad \text{【選項 (E)】}$$</div>
+      </div>
+    
+          </section>
+
+          <div class="callout-tip"><strong>優美的對稱性：</strong>兩組解 $p_1 = f - \dfrac{f}{n}$ 與 $p_2 = f + \dfrac{f}{n}$ 恰好以焦點 $F$ 為中心左右對稱，各距離焦點 $\dfrac{f}{n}$！</div>
+        </div>
+      </article>
+      <article id="ex-19" class="problem-card" data-sec="10-3">
+        <div class="problem-section">
+          <div class="problem-header">
+            <div class="problem-id-group">
+              <span class="ex-badge">例題 3</span>
+              <span class="ex-sec-tag">§10-3 共軛焦點法</span>
+              <span class="ex-topic">固定物屏距 $d$ 時凸透鏡兩共軛成像位置間距</span>
+            </div>
+            <span class="ex-source-page">講義 10-29</span>
+          </div>
+
+          <div class="problem-body has-fig">
+            <div class="problem-statement"><p>凸透鏡的主軸和光屏垂直，物體置於透鏡的主軸上某處，和光屏之間的距離為 $d$。透鏡的焦距為 $f$，位於物體和光屏之間。可在光屏上成實像之透鏡位置共有兩個，則這兩個位置間的距離為何？</p></div>
+            <figure class="problem-figure"><svg viewBox="0 0 280 125" aria-label="凸透鏡兩個成像位置共軛法示意圖">
+    <line x1="16" y1="68" x2="264" y2="68" stroke="#94a3b8" stroke-width="1.2"/>
+    <line x1="36" y1="68" x2="36" y2="36" stroke="#0f5499" stroke-width="3"/>
+    <ellipse cx="96" cy="68" rx="6" ry="38" fill="#e0f2fe" stroke="#334155" stroke-width="1.5"/>
+    <ellipse cx="188" cy="68" rx="6" ry="38" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <rect x="246" y="24" width="6" height="88" fill="#475569"/>
+    <text x="26" y="84" font-size="11" fill="#0f5499">物體</text>
+    <text x="220" y="20" font-size="11" fill="#334155">光屏</text>
+    <text x="136" y="22" font-size="11.5" fill="#1e293b" font-style="italic">d</text>
+    <text x="64" y="116" font-size="11" fill="#475569" font-style="italic">p</text>
+    <text x="162" y="116" font-size="11" fill="#475569" font-style="italic">q = d - p</text>
+  </svg><figcaption>原講義附圖重繪（例題 3）</figcaption></figure>
+          </div>
+
+          <div class="problem-footer">
+            <span class="problem-hint">💡 思考提示：令物距為 $p$，則像距必為 $q = d - p$！代入薄透鏡公式整理成 $p$ 的一元二次方程式，直接求兩根之差 $|p_2 - p_1|$！</span>
+            <button type="button" class="btn-reveal" aria-expanded="false" aria-controls="sol-ex19">
+              <span class="btn-label">顯示詳解</span>
+              <span class="btn-icon" aria-hidden="true">▼</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sol-ex19" class="solution-panel" hidden>
+          <div class="answer-banner">
+            <span class="answer-tag">官方參考答案</span>
+            <span>$\sqrt{d^2 - 4fd}$</span>
+          </div>
+
+          <section class="sim-stage" aria-label="例題 3互動模擬">
+            <div class="sim-header">
+              <h2 class="sim-title"><span class="sim-badge">互動光學模擬</span> 白塞爾共軛焦點法（雙位置成像）光具座模擬</h2>
+            </div>
+            <div class="sim-legend"><span class="leg-dot" style="background:#0f5499"></span>固定物體　<span class="leg-dot" style="background:#059669"></span>兩共軛位置與清晰成像　<span class="leg-dot" style="background:#d97706"></span>失焦像位置</div>
+            <div class="canvas-frame">
+              <canvas id="canvas-ex19" class="sim-canvas" aria-label="白塞爾共軛焦點法（雙位置成像）光具座模擬"></canvas>
+            </div>
+            <div class="sim-controls">
+      <label class="ctrl-group">透鏡位置 $p$<input type="range" id="ex19-p" min="22" max="78" step="0.2" value="27.6"><span class="ctrl-val" id="ex19-p-val">27.6 cm</span></label>
+      <button type="button" id="ex19-p1" class="sim-btn">跳至位置 1 (放大)</button>
+      <button type="button" id="ex19-p2" class="sim-btn">跳至位置 2 (縮小)</button>
+      <button type="button" id="ex19-reset" class="sim-btn">重設</button>
+    </div>
+            <div id="ex19-readout" class="readout-strip"></div>
+          </section>
+
+          <section class="derivation-section">
+            <h2 class="sol-heading"><span class="step-tag">DERIVATION</span> 科學推導與詳解</h2>
+            
+      <div class="deriv-step"><p><strong>步驟 1：建立物距 $p$ 的一元二次方程式</strong><br>物體與光屏相距 $d$，欲在光屏上成實像須滿足 $q = d - p > 0$，代入薄透鏡公式：</p>
+        <div class="math-block">$$\frac{1}{p} + \frac{1}{d - p} = \frac{1}{f} \implies \frac{d}{p(d - p)} = \frac{1}{f} \implies p^2 - dp + fd = 0$$</div>
+      </div>
+      <div class="deriv-step"><p><strong>步驟 2：求兩實根與間距</strong><br>因有兩相異實根（必滿足判別式 $d^2 - 4fd > 0 \implies d > 4f$），由公式解得：</p>
+        <div class="math-block">$$p_1 = \frac{d - \sqrt{d^2 - 4fd}}{2}, \qquad p_2 = \frac{d + \sqrt{d^2 - 4fd}}{2}$$</div>
+        <p>因此兩透鏡位置之間的距離 $\Delta x$ 為：</p>
+        <div class="math-block">$$\Delta x = p_2 - p_1 = \sqrt{d^2 - 4fd}$$</div>
+      </div>
+    
+          </section>
+
+          <div class="callout-tip"><strong>實驗物理名法（白塞爾測焦距法）：</strong>只要測出物屏總距 $L$ 與透鏡移動量 $D = \sqrt{L^2 - 4fL}$，反解即得焦距 $f = \dfrac{L^2 - D^2}{4L}$，完全不需精確量測透鏡中心點的位置！且兩次放大率互為倒數（$m_1 m_2 = 1$），物高 $h_0 = \sqrt{h_1 h_2}$。</div>
+        </div>
+      </article>
+      <article id="ex-20" class="problem-card" data-sec="10-3">
+        <div class="problem-section">
+          <div class="problem-header">
+            <div class="problem-id-group">
+              <span class="ex-badge">例題 4</span>
+              <span class="ex-sec-tag">§10-3 孔徑與光束幾何</span>
+              <span class="ex-topic">凸透鏡與凹透鏡孔徑在光幕上之亮區面積</span>
+            </div>
+            <span class="ex-source-page">講義 10-30</span>
+          </div>
+
+          <div class="problem-body">
+            <div class="problem-statement"><p>在焦距 $20\text{ cm}$ 之凸透鏡前主軸上距透鏡 $30\text{ cm}$ 處置一光點，在鏡後 $40\text{ cm}$ 置一幕，已知透鏡孔徑為 $6\text{ cm}$，則：</p><ol><li>折射光照在幕上之面積為多少？</li><li>若凸透鏡改為焦距為 $20\text{ cm}$ 之凹透鏡時，則折射光在幕上的面積為多少？</li></ol></div>
+            
+          </div>
+
+          <div class="problem-footer">
+            <span class="problem-hint">💡 思考提示：注意「孔徑 $6\text{ cm}$」是指透鏡的<strong>直徑</strong>（半徑 $r_0 = 3\text{ cm}$）！先用薄透鏡公式求像點 $q$，再以相似三角形求光束圓錐在鏡後 $40\text{ cm}$ 處的截圓半徑！</span>
+            <button type="button" class="btn-reveal" aria-expanded="false" aria-controls="sol-ex20">
+              <span class="btn-label">顯示詳解</span>
+              <span class="btn-icon" aria-hidden="true">▼</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sol-ex20" class="solution-panel" hidden>
+          <div class="answer-banner">
+            <span class="answer-tag">官方參考答案</span>
+            <span>(1) $\pi\text{ cm}^2$；(2) $169\pi\text{ cm}^2$</span>
+          </div>
+
+          <section class="sim-stage" aria-label="例題 4互動模擬">
+            <div class="sim-header">
+              <h2 class="sim-title"><span class="sim-badge">互動光學模擬</span> 透鏡孔徑光錐與光幕亮圓面積模擬</h2>
+            </div>
+            <div class="sim-legend"><span class="leg-dot" style="background:#dc2626"></span>入射光錐　<span class="leg-dot" style="background:#0284c7"></span>折射光錐　<span class="leg-dot" style="background:#d97706"></span>幕上亮圓截面</div>
+            <div class="canvas-frame">
+              <canvas id="canvas-ex20" class="sim-canvas" aria-label="透鏡孔徑光錐與光幕亮圓面積模擬"></canvas>
+            </div>
+            <div class="sim-controls">
+      <button type="button" id="ex20-conv" class="sim-btn active">(1) 凸透鏡 ($f = +20\text{ cm}$)</button>
+      <button type="button" id="ex20-conc" class="sim-btn">(2) 凹透鏡 ($f = -20\text{ cm}$)</button>
+      <label class="ctrl-group">幕距 $L$<input type="range" id="ex20-L" min="10" max="80" step="2" value="40"><span class="ctrl-val" id="ex20-L-val">40 cm</span></label>
+      <button type="button" id="ex20-reset" class="sim-btn">重設 ($40\text{ cm}$)</button>
+    </div>
+            <div id="ex20-readout" class="readout-strip"></div>
+          </section>
+
+          <section class="derivation-section">
+            <h2 class="sol-heading"><span class="step-tag">DERIVATION</span> 科學推導與詳解</h2>
+            
+      <div class="deriv-step"><p><strong>前提：</strong>透鏡孔徑（直徑）$D = 6\text{ cm} \implies$ 透鏡半徑 $r_0 = 3\text{ cm}$，物距 $p = 30\text{ cm}$，光幕位於鏡後 $L = 40\text{ cm}$。</p></div>
+      <div class="deriv-step"><p><strong>(1) 凸透鏡（$f = +20\text{ cm}$）</strong><br>先求實像位置 $q_1$：</p>
+        <div class="math-block">$$\frac{1}{30} + \frac{1}{q_1} = \frac{1}{20} \implies q_1 = +60\text{ cm}$$</div>
+        <p>光束會聚向鏡後 $60\text{ cm}$ 處，光幕位於 $40\text{ cm}$ 處（距像點 $60 - 40 = 20\text{ cm}$）。由相似三角形得亮圓半徑 $r_1$ 與面積 $A_1$：</p>
+        <div class="math-block">$$\frac{r_1}{r_0} = \frac{60 - 40}{60} = \frac{1}{3} \implies r_1 = 3 \times \frac{1}{3} = 1\text{ cm} \implies A_1 = \pi r_1^2 = \pi\text{ cm}^2$$</div>
+      </div>
+      <div class="deriv-step"><p><strong>(2) 凹透鏡（$f = -20\text{ cm}$）</strong><br>先求虛像位置 $q_2$：</p>
+        <div class="math-block">$$\frac{1}{30} + \frac{1}{q_2} = \frac{1}{-20} \implies q_2 = -12\text{ cm}$$</div>
+        <p>折射光束宛如從鏡前 $12\text{ cm}$ 的虛像點發散而出，該虛像點距鏡後光幕 $12 + 40 = 52\text{ cm}$。由相似三角形得亮圓半徑 $r_2$ 與面積 $A_2$：</p>
+        <div class="math-block">$$\frac{r_2}{r_0} = \frac{12 + 40}{12} = \frac{13}{3} \implies r_2 = 3 \times \frac{13}{3} = 13\text{ cm} \implies A_2 = \pi r_2^2 = 169\pi\text{ cm}^2$$</div>
+      </div>
+    
+          </section>
+
+          <div class="callout-tip"><strong>實戰易錯點：</strong>(1) 「孔徑」在光學中指的是直徑而非半徑，別忘記先除以 $2$！ (2) 拖曳上方幕距滑桿 $L$ 可見：若把光幕移到 $L = 60\text{ cm}$，凸透鏡亮斑會縮成一點；移超過 $60\text{ cm}$ 後光束又會重新發散變大！</div>
+        </div>
+      </article>
+    </div>
+
+    <footer class="site-footer">
+      <p>第十章 幾何光學全章例題互動詳解（參考講義：張峻輔老師）· <strong>✨ Gemini 版</strong></p>
+      <p>
+        <a href="../ch10-geometric-optics-handout-gemini/">← 回到第十章原版動態講義（43 頁 103 組動態圖）</a> ·
+        <a href="../works.html">返回 APG 全部作品總覽</a>
+      </p>
+    </footer>
+  </main>
+</body>
+</html>
