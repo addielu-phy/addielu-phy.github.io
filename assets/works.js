@@ -23,6 +23,22 @@ const CATS = ['自學評量', '錯題詳解', '探究與實作', '課程工具',
 
 const WORKS = [
 {
+  "id": "science-exchange",
+  "title": "國際科學交流｜微觀世界的探究",
+  "desc": "用手機顯微鏡比較校園裡的兩處視野，校正比例尺、整理科學筆記，再以英文自介信、90 秒分享與探究海報展開跨校交流。",
+  "url": "https://addielu-phy.github.io/science-exchange/",
+  "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/science-exchange",
+  "cat": "探究與實作",
+  "tags": [
+    "國際交流",
+    "手機顯微鏡",
+    "雙語探究",
+    "GPT 版"
+  ],
+  "date": "2026-12",
+  "featured": true
+},
+{
   "id": "ch10-geometric-optics-handout-gemini",
   "title": "第十章 幾何光學｜原版動態講義（Gemini 版）",
   "desc": "完整保留張峻輔老師第十章講義 43 頁原版版面，點選全章 103 張圖表即可在原位播放動態光學概念圖，涵蓋司乃耳定律、視深、全反射、三稜鏡色散與薄透鏡成像。",
