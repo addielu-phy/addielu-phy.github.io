@@ -25,7 +25,7 @@ const WORKS = [
 {
   "id": "inkclass",
   "title": "隨堂收卷｜手寫作答與即時作答牆",
-  "desc": "投影題目與 QR Code，學生用手機拍照交卷，教師可逐份放大、標記補拍並匯出。作答存於教師瀏覽器，請先以範例試用。",
+  "desc": "投影題目與 QR Code，支援 iPhone 拍照、HEIC 轉檔與即時作答牆。可先在本機試交，校內版經 Google 授權部署後可自動歸檔至 Drive。",
   "url": "https://addielu-phy.github.io/inkclass/",
   "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/inkclass",
   "cat": "課程工具",
@@ -38,7 +38,7 @@ const WORKS = [
   "date": "2026-12",
   "featured": true,
   "embed": false,
-  "note": "教師端本機收件"
+  "note": "本機試用與校內版設定"
 },
 {
   "id": "science-exchange",
