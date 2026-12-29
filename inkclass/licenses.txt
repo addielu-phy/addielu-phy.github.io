@@ -1164,3 +1164,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+
+HEIC/HEIF fallback: heic-to 1.6.7 (Hopper Gee, LGPL-3.0), unmodified, dynamically loaded with SHA-384 integrity from jsDelivr only on unsupported devices.
+Source and license: https://github.com/hoppergee/heic-to
+https://www.gnu.org/licenses/lgpl-3.0.html
