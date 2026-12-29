@@ -23,6 +23,24 @@ const CATS = ['自學評量', '錯題詳解', '探究與實作', '課程工具',
 
 const WORKS = [
 {
+  "id": "inkclass",
+  "title": "隨堂收卷｜手寫作答與即時作答牆",
+  "desc": "投影題目與 QR Code，學生用手機拍照交卷，教師可逐份放大、標記補拍並匯出。作答存於教師瀏覽器，請先以範例試用。",
+  "url": "https://addielu-phy.github.io/inkclass/",
+  "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/inkclass",
+  "cat": "課程工具",
+  "tags": [
+    "隨堂測驗",
+    "手寫作答",
+    "即時講評",
+    "GPT版"
+  ],
+  "date": "2026-12",
+  "featured": true,
+  "embed": false,
+  "note": "教師端本機收件"
+},
+{
   "id": "science-exchange",
   "title": "國際科學交流｜微觀世界的探究",
   "desc": "用手機顯微鏡比較校園裡的兩處視野，校正比例尺、整理科學筆記，再以英文自介信、90 秒分享與探究海報展開跨校交流。",
