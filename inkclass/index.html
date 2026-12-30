@@ -7,7 +7,18 @@
 @media(max-width:960px){.problemBody{flex-direction:column}.problemBody .statement{flex:auto}.art{width:85%}.localTip{align-items:start}.localTip .actions{gap:4px}.headerNew{font-size:14px}.hero{grid-template-columns:minmax(0,1fr) 235px}}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.localTip{padding:10px 12px;margin-bottom:17px}.localTip button{padding:4px 3px;min-height:28px}.localTip small{font-size:13px}.waitQR{gap:7px}.waitQR>.ic{width:46px;height:46px}.bar{padding-inline:12px;gap:6px}.headerNew{padding:8px;min-height:37px;gap:3px}.qr h3{font-size:17px}.art{min-width:0}.profile{display:none}.bar .actions{flex-wrap:nowrap}.brand{font-size:17px}.tabs button{white-space:nowrap}}
 </style></head><body>
-<div id="app"><div class="loading">正在開啟隨堂收卷…</div></div>
+<div id="app"><div class="loading"><a id="school" href="https://script.google.com/a/macros/mail.kshs.kh.edu.tw/s/AKfycbwy0twHqDNXPfqRJU9XhbFXrJlcPcustge-FAkTU1phaqzWNbNDtiJFRzfT5XlAoUW5zw/exec">開啟雄中隨堂收卷正式版</a></div></div>
 <dialog id="modal"></dialog><div id="toast" role="status"></div>
 
-<script src="app.js?v=20261229-3"></script></body></html>
+<script>
+const query = new URLSearchParams(location.search)
+const legacyRoom = ['student','project'].includes(query.get('view')) && query.has('id')
+if (query.get('local') === '1' || legacyRoom) {
+  document.querySelector('.loading').textContent = '正在開啟本機試用版…'
+  const script = document.createElement('script')
+  script.src = 'app.js?v=20261229-3'
+  document.body.append(script)
+} else {
+  location.replace(document.getElementById('school').href)
+}
+</script></body></html>

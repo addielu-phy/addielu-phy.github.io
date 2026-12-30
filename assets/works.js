@@ -25,8 +25,8 @@ const WORKS = [
 {
   "id": "inkclass",
   "title": "隨堂收卷｜手寫作答與即時作答牆",
-  "desc": "投影題目與 QR Code，支援 iPhone 拍照、HEIC 轉檔與即時作答牆。可先在本機試交，校內版經 Google 授權部署後可自動歸檔至 Drive。",
-  "url": "https://addielu-phy.github.io/inkclass/",
+  "desc": "雄中正式版。學生用校內帳號掃碼，輸入座號即可拍照交卷。支援 iPhone HEIC、即時作答牆與 Google Drive 自動歸檔。",
+  "url": "https://script.google.com/a/macros/mail.kshs.kh.edu.tw/s/AKfycbwy0twHqDNXPfqRJU9XhbFXrJlcPcustge-FAkTU1phaqzWNbNDtiJFRzfT5XlAoUW5zw/exec",
   "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/inkclass",
   "cat": "課程工具",
   "tags": [
@@ -38,7 +38,7 @@ const WORKS = [
   "date": "2026-12",
   "featured": true,
   "embed": false,
-  "note": "本機試用與校內版設定"
+  "note": "雄中正式版・限校內帳號"
 },
 {
   "id": "science-exchange",
