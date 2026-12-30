@@ -25,7 +25,7 @@ const WORKS = [
 {
   "id": "inkclass",
   "title": "隨堂收卷｜手寫作答與即時作答牆",
-  "desc": "雄中正式版。學生用校內帳號掃碼，輸入座號即可拍照交卷。支援 iPhone HEIC、即時作答牆與 Google Drive 自動歸檔。",
+  "desc": "教師用雄中帳號開啟。學生掃碼免登入，輸入座號即可拍照交卷。支援 iPhone HEIC、即時作答牆與 Google Drive 自動歸檔。",
   "url": "https://script.google.com/a/macros/mail.kshs.kh.edu.tw/s/AKfycbwy0twHqDNXPfqRJU9XhbFXrJlcPcustge-FAkTU1phaqzWNbNDtiJFRzfT5XlAoUW5zw/exec",
   "repo": "https://github.com/addielu-phy/addielu-phy.github.io/tree/main/inkclass",
   "cat": "課程工具",
@@ -38,7 +38,7 @@ const WORKS = [
   "date": "2026-12",
   "featured": true,
   "embed": false,
-  "note": "雄中正式版・限校內帳號"
+  "note": "雄中正式版・學生免登入"
 },
 {
   "id": "science-exchange",
