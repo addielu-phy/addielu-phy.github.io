@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>全部作品｜盧政良 Addie Lu</title>
-<meta name="description" content="盧政良（Addie Lu）的教學網站作品集：自學評量、錯題詳解、探究與實作、課程工具、社群共備與 AI × 教育。">
+<meta name="description" content="盧政良（Addie Lu）的教學網站作品集：可依 AI 種類、學制、內容年級、學科、主題與類型（含動態講義）篩選與搜尋。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="全部作品｜盧政良 Addie Lu">
 <meta property="og:description" content="自學評量、錯題詳解、探究與實作、課程工具、社群共備與 AI × 教育的教學網站作品集。">
@@ -18,6 +18,7 @@ document.documentElement.setAttribute('data-theme',t)})();</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/browse.css?v=20261231-grok">
   <script data-goatcounter="https://addielu-phy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -25,8 +26,10 @@ document.documentElement.setAttribute('data-theme',t)})();</script>
 <div class="topbar">
   <div class="wrap bar">
     <a class="brand" href="./">盧政良 <span class="en">ADDIE LU</span></a>
-    <nav class="mainnav" aria-label="主選單">
+    <button class="iconbtn navtoggle" id="nav-toggle" aria-expanded="false" aria-controls="mainnav" aria-label="開啟選單">☰</button>
+    <nav class="mainnav" id="mainnav" aria-label="主選單">
       <a href="./#about" class="hide-sm">關於</a>
+      <a href="./#browse" class="hide-sm">找作品</a>
       <a href="ai-showcase/">AI 展示</a>
       <a href="works.html" class="active">全部作品</a>
       <a href="./#community" class="hide-sm">社群</a>
@@ -43,12 +46,9 @@ document.documentElement.setAttribute('data-theme',t)})();</script>
       <p class="eyebrow">Index · All Works</p>
       <h2>全部作品</h2>
     </div>
-    <p class="lead">每一個都是課堂上長出來的需求：點卡片直接開啟網站，想看程式碼可以進 GitHub。想先看預覽再操作，請到 <a href="ai-showcase/">AI 作品展示</a>。</p>
-    <div class="filters" id="filters" role="group" aria-label="依分類篩選"></div>
-    <p class="count-line" id="count-line"></p>
-    <div class="grid" id="works-grid">
-      <noscript><p>作品清單需要 JavaScript 才能顯示。你也可以直接造訪 <a href="https://github.com/addielu-phy" rel="noopener">GitHub</a> 瀏覽所有專案。</p></noscript>
-    </div>
+    <p class="lead">每一個都是課堂上長出來的需求：點卡片直接開啟網站，想看程式碼可以進 GitHub。想先看預覽再操作，請到 <a href="ai-showcase/">AI 作品展示</a>。可以用關鍵字搜尋，或用下拉選單同時依 AI 種類、學制、內容年級、學科、主題、類型篩選；呈現方式可切換卡片牆、分組、清單與統計。</p>
+    <noscript><p>作品清單需要 JavaScript 才能顯示。你也可以直接造訪 <a href="https://github.com/addielu-phy" rel="noopener">GitHub</a> 瀏覽所有專案。</p></noscript>
+    <div id="works-browser"></div>
   </div>
 </section>
 
@@ -59,7 +59,12 @@ document.documentElement.setAttribute('data-theme',t)})();</script>
   </div>
 </footer>
 
-<script src="assets/works.js?v=20261223-ch10-optics-gemini"></script>
+<button class="to-top" id="to-top" type="button" aria-label="回到頂端">↑</button>
+
+<script src="assets/works.js?v=20261231-grok"></script>
+<script src="assets/works-data.js?v=20261231-grok"></script>
 <script src="assets/main.js"></script>
+<script src="assets/works-browser.js?v=20261231-grok"></script>
+<script src="assets/home.js?v=20261231-grok"></script>
 </body>
 </html>

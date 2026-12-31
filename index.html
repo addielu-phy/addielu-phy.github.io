@@ -18,6 +18,7 @@ document.documentElement.setAttribute('data-theme',t)})();</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/browse.css?v=20261231-grok">
   <script data-goatcounter="https://addielu-phy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -25,9 +26,11 @@ document.documentElement.setAttribute('data-theme',t)})();</script>
 <div class="topbar">
   <div class="wrap bar">
     <a class="brand" href="./">盧政良 <span class="en">ADDIE LU</span></a>
-    <nav class="mainnav" aria-label="主選單">
+    <button class="iconbtn navtoggle" id="nav-toggle" aria-expanded="false" aria-controls="mainnav" aria-label="開啟選單">☰</button>
+    <nav class="mainnav" id="mainnav" aria-label="主選單">
       <a href="#about" class="hide-sm">關於</a>
-      <a href="#works" class="hide-sm">作品</a>
+      <a href="#browse" class="hide-sm">找作品</a>
+      <a href="#works" class="hide-sm">精選</a>
       <a href="#community" class="hide-sm">社群</a>
       <a href="#contact" class="hide-sm">聯絡</a>
       <a href="ai-showcase/">AI 展示</a>
@@ -50,8 +53,9 @@ document.documentElement.setAttribute('data-theme',t)})();</script>
       </p>
       <p class="tagline rise d3">把課堂上的真實需求，做成上線就能用的網站——為學生做自學評量與錯題詳解，為老師經營共備社群，讓 AI 真正走進教學現場。</p>
       <div class="cta rise d4">
-        <a class="btn primary" href="#works">看精選作品 <span class="arr">→</span></a>
-        <a class="btn" href="works.html">全部作品</a>
+        <a class="btn primary" href="works.html">瀏覽全部作品 <span class="arr">→</span></a>
+        <a class="btn" href="#browse">快速找作品</a>
+        <a class="btn" href="#works">看精選作品</a>
         <a class="btn" href="#contact">聯絡我</a>
       </div>
     </div>
@@ -61,7 +65,7 @@ document.documentElement.setAttribute('data-theme',t)})();</script>
 <div class="wrap">
   <div class="stats" aria-label="數字總覽">
     <div class="stat"><div class="num">25</div><div class="lbl">年物理教學</div></div>
-    <div class="stat"><div class="num" id="stat-works">85</div><div class="lbl">個上線作品</div></div>
+    <div class="stat"><div class="num" id="stat-works">156</div><div class="lbl">個上線作品</div></div>
     <div class="stat"><div class="num" id="stat-cats">6</div><div class="lbl">個作品分類</div></div>
     <div class="stat"><div class="num">2</div><div class="lbl">個教師社群平台</div></div>
   </div>
@@ -101,15 +105,74 @@ document.documentElement.setAttribute('data-theme',t)})();</script>
   </div>
 </section>
 
+<section class="block" id="browse">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">§02 · Browse</p>
+      <h2>快速找作品</h2>
+    </div>
+    <p class="lead">目前共 <span id="browse-total">156</span> 件上線作品。可以直接搜尋，或依類型、AI 種類、學制、年級、學科、主題進入作品頁，作品頁還能同時組合多個條件篩選。</p>
+    <form class="browse-search" action="works.html" method="get" role="search">
+      <label class="wb-sr" for="home-q">搜尋作品</label>
+      <input type="search" id="home-q" name="q" placeholder="搜尋作品，例如：靜電、國三">
+      <button class="btn primary" type="submit">搜尋</button>
+    </form>
+    <div class="browse-grid">
+      <div class="browse-card">
+        <h3><span class="ico" aria-hidden="true">📘</span>依類型</h3>
+        <div class="browse-links" id="browse-type"><noscript><a href="works.html?type=動態講義">動態講義</a></noscript></div>
+      </div>
+      <div class="browse-card">
+        <h3><span class="ico" aria-hidden="true">🤖</span>依 AI 種類</h3>
+        <div class="browse-links" id="browse-ai"></div>
+      </div>
+      <div class="browse-card">
+        <h3><span class="ico" aria-hidden="true">🏫</span>依學制</h3>
+        <div class="browse-links" id="browse-level"></div>
+      </div>
+      <div class="browse-card">
+        <h3><span class="ico" aria-hidden="true">🎓</span>依內容年級</h3>
+        <div class="browse-links" id="browse-grade"></div>
+      </div>
+      <div class="browse-card">
+        <h3><span class="ico" aria-hidden="true">📚</span>依學科</h3>
+        <div class="browse-links" id="browse-subject"></div>
+      </div>
+      <div class="browse-card">
+        <h3><span class="ico" aria-hidden="true">🧭</span>換個方式看</h3>
+        <div class="browse-links">
+          <a href="works.html?type=動態講義" class="hl">動態講義</a>
+          <a href="works.html?view=group&amp;group=ai">依 AI 分組</a>
+          <a href="works.html?view=group&amp;group=level">依學制分組</a>
+          <a href="works.html?view=group&amp;group=subject">依學科分組</a>
+          <a href="works.html?view=list">清單檢視</a>
+          <a href="works.html?view=stats">統計概覽</a>
+          <a href="ai-showcase/">AI 作品展示</a>
+        </div>
+      </div>
+      <div class="browse-card wide">
+        <h3><span class="ico" aria-hidden="true">🏷️</span>依主題（作品較多的單元）</h3>
+        <div class="browse-links" id="browse-topic"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="block" id="works">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">§02 · Selected Works</p>
+      <p class="eyebrow">§03 · Selected Works</p>
       <h2>精選作品</h2>
     </div>
-    <p class="lead">從已上線的作品中挑出最能代表方向的幾個：自學評量、錯題詳解、探究與實作、社群共備。</p>
+    <p class="lead">從已上線的作品中挑出能代表方向的作品：自學評量、錯題詳解、探究與實作、社群共備。先顯示前 9 件，其餘可展開查看。</p>
+    <h3 class="sub-head">依原本的作品分類瀏覽</h3>
+    <div class="cat-tiles" id="cat-tiles"></div>
+    <h3 class="sub-head">從主打作品與最新精選開始看</h3>
     <div class="grid" id="featured-grid">
       <noscript><p>作品清單需要 JavaScript 才能顯示。你也可以直接造訪 <a href="https://github.com/addielu-phy" rel="noopener">GitHub</a> 瀏覽所有專案。</p></noscript>
+    </div>
+    <div class="featured-more">
+      <button class="btn" id="featured-toggle" type="button" hidden aria-expanded="false" aria-controls="featured-grid">展開全部精選作品</button>
     </div>
     <div class="more-row">
       <a class="btn primary" href="ai-showcase/">AI 作品展示 <span class="arr">→</span></a>
@@ -121,7 +184,7 @@ document.documentElement.setAttribute('data-theme',t)})();</script>
 <section class="block" id="community">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">§03 · Community</p>
+      <p class="eyebrow">§04 · Community</p>
       <h2>社群與共備</h2>
     </div>
     <p class="lead">好的做法值得被更多老師拿去用。這兩個平台是我投入的教師社群入口：</p>
@@ -145,7 +208,7 @@ document.documentElement.setAttribute('data-theme',t)})();</script>
 <section class="block" id="contact">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">§04 · Contact</p>
+      <p class="eyebrow">§05 · Contact</p>
       <h2>聯絡我</h2>
     </div>
     <p class="contact-line">教學合作、研習邀約、社群共備，<br>或想聊聊 AI 怎麼用進課堂——都歡迎來信。</p>
@@ -164,7 +227,11 @@ document.documentElement.setAttribute('data-theme',t)})();</script>
   </div>
 </footer>
 
-<script src="assets/works.js?v=20261223-ch10-optics-gemini"></script>
+<button class="to-top" id="to-top" type="button" aria-label="回到頂端">↑</button>
+
+<script src="assets/works.js?v=20261231-grok"></script>
+<script src="assets/works-data.js?v=20261231-grok"></script>
 <script src="assets/main.js"></script>
+<script src="assets/home.js?v=20261231-grok"></script>
 </body>
 </html>

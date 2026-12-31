@@ -23,6 +23,102 @@ const CATS = ['自學評量', '錯題詳解', '探究與實作', '課程工具',
 
 const WORKS = [
 {
+  "id": "claude-measurement-uncertainty-handout-claude",
+  "title": "測量與不確定度｜動態講義（Claude 版）",
+  "desc": "陳立群老師的 7 頁講義動態版，保留原版面，15 處圖與表格可動態呈現。涵蓋有效數字與不確定度，14 題例題與練習可展開詳解與互動模擬。",
+  "url": "https://addielu-phy.github.io/claude-sims/measurement-uncertainty-handout-claude/",
+  "repo": "https://github.com/addielu-phy/claude-sims/tree/main/measurement-uncertainty-handout-claude",
+  "cat": "課程工具",
+  "tags": [
+    "高中物理",
+    "測量與不確定度",
+    "動態講義",
+    "Claude 版"
+  ],
+  "date": "2026-12",
+  "featured": false
+},
+{
+  "id": "claude-current-13-handout-claude",
+  "title": "第十三章 電流｜動態講義（Claude 版）",
+  "desc": "廖寶瑾老師的 24 頁電流講義動態版，54 張圖可放大操作。涵蓋電動勢、電阻、電功率、克希何夫定律與電表測量，48 題可展開詳解與互動模擬。",
+  "url": "https://addielu-phy.github.io/claude-sims/current-13-handout-claude/",
+  "repo": "https://github.com/addielu-phy/claude-sims/tree/main/current-13-handout-claude",
+  "cat": "課程工具",
+  "tags": [
+    "高中物理",
+    "電流",
+    "動態講義",
+    "Claude 版"
+  ],
+  "date": "2026-12",
+  "featured": false
+},
+{
+  "id": "claude-kinematics-g10-handout-claude",
+  "title": "高一探究｜直線運動與相對運動動態講義（Claude 版）",
+  "desc": "蔡萍實老師的高一探究講義理論部分，35 頁保留原版面，56 張圖可放大操作。涵蓋直線運動、等加速度與落體、相對運動，130 題可展開詳解與模擬。",
+  "url": "https://addielu-phy.github.io/claude-sims/kinematics-g10-handout-claude/",
+  "repo": "https://github.com/addielu-phy/claude-sims/tree/main/kinematics-g10-handout-claude",
+  "cat": "課程工具",
+  "tags": [
+    "高一物理",
+    "運動學",
+    "動態講義",
+    "Claude 版"
+  ],
+  "date": "2026-12",
+  "featured": false
+},
+{
+  "id": "claude-electricity-g9-ch4-handout-claude",
+  "title": "國三理化第四章 靜電現象與電路｜動態講義（Claude 版）",
+  "desc": "國三理化自編講義的動態版，42 頁保留原版面，151 張圖會動。涵蓋靜電、感應起電、電流、電壓、電阻與歐姆定律，165 題可展開詳解與模擬。",
+  "url": "https://addielu-phy.github.io/claude-sims/electricity-g9-ch4-handout-claude/",
+  "repo": "https://github.com/addielu-phy/claude-sims/tree/main/electricity-g9-ch4-handout-claude",
+  "cat": "課程工具",
+  "tags": [
+    "國三理化",
+    "靜電與電路",
+    "動態講義",
+    "Claude 版"
+  ],
+  "date": "2026-12",
+  "featured": false
+},
+{
+  "id": "claude-geometric-optics-10-handout-claude",
+  "title": "第十章 幾何光學｜動態講義（Claude 版）",
+  "desc": "張峻輔老師的 43 頁幾何光學講義動態版，101 張圖可放大操作。涵蓋折射、視深、全反射、色散與薄透鏡成像，34 題可展開詳解與互動模擬。",
+  "url": "https://addielu-phy.github.io/claude-sims/geometric-optics-10-handout-claude/",
+  "repo": "https://github.com/addielu-phy/claude-sims/tree/main/geometric-optics-10-handout-claude",
+  "cat": "課程工具",
+  "tags": [
+    "高中物理",
+    "幾何光學",
+    "動態講義",
+    "Claude 版"
+  ],
+  "date": "2026-12",
+  "featured": false
+},
+{
+  "id": "claude-ch3-work-energy-handout",
+  "title": "國三理化第三章 功與能｜動態講義（Claude 版）",
+  "desc": "國三理化自編講義的動態版，34 頁保留原版面，113 張圖會動。涵蓋功、動能、位能、力學能守恆、功率、力矩與簡單機械。",
+  "url": "https://addielu-phy.github.io/claude-sims/ch3-work-energy-handout/",
+  "repo": "https://github.com/addielu-phy/claude-sims/tree/main/ch3-work-energy-handout",
+  "cat": "課程工具",
+  "tags": [
+    "國三理化",
+    "功與能",
+    "動態講義",
+    "Claude 版"
+  ],
+  "date": "2026-12",
+  "featured": false
+},
+{
   "id": "inkclass",
   "title": "隨堂收卷｜手寫作答與即時作答牆",
   "desc": "教師用雄中帳號開啟。學生掃碼免登入，輸入座號即可拍照交卷。支援 iPhone HEIC、即時作答牆與 Google Drive 自動歸檔。",

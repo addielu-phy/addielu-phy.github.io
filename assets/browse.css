@@ -1,0 +1,253 @@
+/* =========================================================
+   首頁導覽與作品頁多維度瀏覽樣式（grok 製作，2026-12-31）
+   沿用 style.css 的色彩變數，深淺主題自動套用
+   ========================================================= */
+.wb-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- 手機版選單 ---------- */
+.navtoggle{display:none}
+@media (max-width:640px){
+  .navtoggle{display:inline-flex;font-size:.9rem;letter-spacing:.05em}
+  nav.mainnav{
+    display:none; position:absolute; top:58px; left:0; right:0;
+    flex-direction:column; gap:2px; padding:10px 16px 14px;
+    background:var(--card); border-bottom:1px solid var(--line); box-shadow:var(--shadow);
+  }
+  nav.mainnav.open{display:flex}
+  nav.mainnav a{padding:10px 12px; font-size:1rem}
+  nav.mainnav a.hide-sm{display:block}
+}
+
+/* ---------- 首頁：快速找作品 ---------- */
+.browse-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:24px}
+.browse-card{
+  background:var(--card); border:1px solid var(--line); border-radius:16px;
+  padding:18px 20px 16px; box-shadow:var(--shadow);
+}
+.browse-card h3{margin:0 0 10px; font-size:1rem; font-weight:700; display:flex; align-items:center; gap:8px}
+.browse-card h3 .ico{font-size:1.1rem}
+.browse-links{display:flex; flex-wrap:wrap; gap:7px}
+.browse-links a{
+  display:inline-flex; align-items:center; gap:5px; font-size:.86rem;
+  background:var(--chip); border:1px solid var(--line); color:var(--ink);
+  padding:4px 11px; border-radius:999px;
+}
+.browse-links a:hover{border-color:var(--accent); color:var(--accent); text-decoration:none}
+.browse-links a .n{font-family:"IBM Plex Mono",monospace; font-size:.78em; color:var(--muted)}
+.browse-links a.hl{background:var(--accent2-soft); border-color:var(--accent2); color:var(--accent2); font-weight:700}
+.browse-card.wide{grid-column:span 3}
+.browse-search{display:flex; gap:10px; margin-top:18px; flex-wrap:wrap}
+.browse-search input{
+  flex:1 1 260px; min-width:0; padding:11px 16px; border-radius:12px;
+  border:1px solid var(--line); background:var(--card); color:var(--ink); font:inherit; font-size:.97rem;
+}
+.browse-search input:focus{border-color:var(--accent); outline:none; box-shadow:0 0 0 3px var(--accent-soft)}
+@media (max-width:860px){ .browse-grid{grid-template-columns:repeat(2,1fr)} .browse-card.wide{grid-column:span 2} }
+@media (max-width:560px){ .browse-grid{grid-template-columns:1fr} .browse-card.wide{grid-column:span 1} }
+
+/* ---------- 首頁：分類入口 ---------- */
+.cat-tiles{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:22px}
+.cat-tile{
+  display:flex; flex-direction:column; gap:4px; padding:16px 18px;
+  background:var(--card); border:1px solid var(--line); border-radius:14px; color:var(--ink);
+  border-top:4px solid var(--cat-c, var(--accent)); transition:transform .15s, border-color .15s;
+}
+.cat-tile:hover{text-decoration:none; transform:translateY(-2px); border-color:var(--accent); border-top-color:var(--cat-c, var(--accent))}
+.cat-tile .t{font-weight:700; font-size:1.02rem}
+.cat-tile .n{font-family:"IBM Plex Mono",monospace; color:var(--muted); font-size:.84rem}
+.cat-tile.c0{--cat-c:var(--cat0)} .cat-tile.c1{--cat-c:var(--cat1)} .cat-tile.c2{--cat-c:var(--cat2)}
+.cat-tile.c3{--cat-c:var(--cat3)} .cat-tile.c4{--cat-c:var(--cat4)} .cat-tile.c5{--cat-c:var(--cat5)}
+@media (max-width:760px){ .cat-tiles{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:420px){ .cat-tiles{grid-template-columns:1fr} }
+
+.featured-more{display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin:30px 0 8px}
+.sub-head{margin:44px 0 0; font-size:1.15rem; font-weight:700}
+.sub-head + p.lead{margin-top:.3em}
+
+/* ---------- 作品頁：控制面板 ---------- */
+.wb-panel{
+  background:var(--card); border:1px solid var(--line); border-radius:18px;
+  padding:18px 20px 16px; box-shadow:var(--shadow); margin-top:22px;
+}
+.wb-searchrow{display:flex; gap:10px; flex-wrap:wrap}
+.wb-search{flex:1 1 320px; min-width:0; position:relative}
+.wb-search input{
+  width:100%; padding:12px 16px 12px 42px; border-radius:12px; font:inherit; font-size:1rem;
+  border:1px solid var(--line); background:var(--bg); color:var(--ink);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%235a6578' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:14px 50%;
+}
+.wb-search input:focus{border-color:var(--accent); outline:none; box-shadow:0 0 0 3px var(--accent-soft)}
+.wb-clear{padding:10px 18px}
+.wb-clear:disabled{opacity:.45; cursor:default; transform:none}
+.wb-selects{display:grid; grid-template-columns:repeat(6,1fr); gap:10px; margin-top:14px}
+.wb-field{display:flex; flex-direction:column; gap:4px; min-width:0}
+.wb-field label{font-size:.8rem; color:var(--muted); font-weight:600; letter-spacing:.04em}
+.wb-field select, .wb-inline select{
+  width:100%; padding:9px 10px; border-radius:10px; font:inherit; font-size:.92rem;
+  border:1px solid var(--line); background:var(--bg); color:var(--ink); min-width:0;
+}
+.wb-field select.on{border-color:var(--accent); background:var(--accent-soft); color:var(--accent); font-weight:700}
+.wb-cats{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:14px; padding-top:12px; border-top:1px dashed var(--line)}
+.wb-cats-label{font-size:.8rem; color:var(--muted); font-weight:600; margin-right:4px}
+.wb-cats .filter{padding:5px 13px; font-size:.82rem}
+@media (max-width:960px){ .wb-selects{grid-template-columns:repeat(3,1fr)} }
+@media (max-width:560px){ .wb-selects{grid-template-columns:repeat(2,1fr)} }
+
+.wb-toolbar{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 16px; margin:18px 0 6px}
+.wb-count{margin:0; font-family:"IBM Plex Mono",monospace; color:var(--muted); font-size:.88rem; letter-spacing:.04em}
+.wb-tools{display:flex; flex-wrap:wrap; align-items:center; gap:10px}
+.wb-views{display:inline-flex; border:1px solid var(--line); border-radius:11px; overflow:hidden; background:var(--card)}
+.wb-view{border:0; background:transparent; color:var(--muted); padding:8px 14px; font:inherit; font-size:.9rem; cursor:pointer; border-right:1px solid var(--line)}
+.wb-view:last-child{border-right:0}
+.wb-view:hover{color:var(--accent)}
+.wb-view.active{background:var(--accent); color:#fff; font-weight:700}
+.wb-inline{display:inline-flex; align-items:center; gap:6px; font-size:.86rem; color:var(--muted)}
+.wb-inline select{width:auto; padding:7px 8px}
+.wb-inline[hidden]{display:none}
+
+.wb-active{display:flex; flex-wrap:wrap; gap:7px; margin:8px 0 0}
+.wb-active[hidden]{display:none}
+.wb-active-chip{
+  display:inline-flex; align-items:center; gap:6px; font:inherit; font-size:.84rem; cursor:pointer;
+  background:var(--accent-soft); color:var(--accent); border:1px solid var(--accent); border-radius:999px; padding:3px 11px;
+}
+.wb-active-chip .x{font-size:.8em; opacity:.8}
+
+/* ---------- 卡片上的分類徽章 ---------- */
+.wb-grid{margin-top:16px}
+.wb-badges{display:flex; flex-wrap:wrap; gap:6px; margin-top:2px}
+.wb-badge{
+  font:inherit; font-size:.75rem; cursor:pointer; padding:2px 9px; border-radius:7px;
+  background:var(--chip); border:1px solid var(--line); color:var(--muted);
+}
+.wb-badge:hover{border-color:var(--accent); color:var(--accent)}
+.wb-badge.ai{color:var(--accent); border-color:color-mix(in srgb, var(--accent) 40%, var(--line)); font-weight:600}
+.wb-badge.type.handout{background:var(--accent2-soft); border-color:var(--accent2); color:var(--accent2); font-weight:700}
+.wb-note{color:var(--muted); margin-left:auto}
+
+/* ---------- 分組 ---------- */
+.wb-groupnav{display:flex; flex-wrap:wrap; gap:7px; margin:16px 0 4px; padding:12px 14px; background:var(--bg2); border-radius:12px}
+.wb-chip{
+  display:inline-flex; align-items:center; gap:5px; font-size:.84rem; padding:3px 11px; border-radius:999px;
+  background:var(--card); border:1px solid var(--line); color:var(--ink);
+}
+.wb-chip:hover{border-color:var(--accent); color:var(--accent); text-decoration:none}
+.wb-chip .n{font-family:"IBM Plex Mono",monospace; font-size:.78em; color:var(--muted)}
+.wb-group{margin-top:26px; scroll-margin-top:76px}
+.wb-group-head{display:flex; align-items:baseline; gap:12px; padding-bottom:6px; border-bottom:2px solid var(--line)}
+.wb-group-head h3{margin:0; font-size:1.25rem; font-family:"Noto Serif TC",serif; font-weight:900; letter-spacing:.04em}
+.wb-group-n{font-family:"IBM Plex Mono",monospace; color:var(--muted); font-size:.84rem}
+.wb-linkbtn{margin-left:auto; border:0; background:none; color:var(--accent); font:inherit; font-size:.86rem; cursor:pointer; padding:0}
+.wb-linkbtn:hover{text-decoration:underline}
+
+/* ---------- 清單／表格 ---------- */
+.wb-tablewrap{margin-top:16px; overflow-x:auto; background:var(--card); border:1px solid var(--line); border-radius:14px}
+.wb-table{width:100%; border-collapse:collapse; font-size:.9rem}
+.wb-table th, .wb-table td{padding:10px 12px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line)}
+.wb-table th{font-size:.8rem; color:var(--muted); background:var(--bg2); white-space:nowrap; position:static}
+.wb-table tbody tr:hover{background:var(--accent-soft)}
+.wb-td-title{min-width:240px}
+.wb-td-title a{color:var(--ink); font-weight:700}
+.wb-td-title a:hover{color:var(--accent)}
+.wb-td-desc{display:block; color:var(--muted); font-size:.82rem; margin-top:2px; max-width:420px}
+.wb-td-date{font-family:"IBM Plex Mono",monospace; white-space:nowrap; color:var(--muted)}
+.wb-table td.handout{color:var(--accent2); font-weight:700}
+@media (max-width:760px){
+  .wb-tablewrap{background:transparent; border:0; overflow:visible}
+  .wb-table, .wb-table tbody, .wb-table tr, .wb-table td{display:block; width:100%}
+  .wb-table thead{display:none}
+  .wb-table tr{background:var(--card); border:1px solid var(--line); border-radius:14px; margin-bottom:12px; padding:8px 4px}
+  .wb-table td{border:0; padding:4px 14px; display:flex; gap:10px}
+  .wb-table td::before{content:attr(data-label); flex:0 0 4.6em; color:var(--muted); font-size:.8rem; padding-top:2px}
+  .wb-td-title{display:block !important}
+  .wb-td-title::before{display:none}
+}
+
+/* ---------- 統計 ---------- */
+.wb-stats{display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-top:16px}
+.wb-stat{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px; box-shadow:var(--shadow)}
+.wb-stat h3{margin:0 0 10px; font-size:1.02rem}
+.wb-bar{
+  display:grid; grid-template-columns:minmax(6em, 34%) 1fr 2.6em; align-items:center; gap:10px; width:100%;
+  border:0; background:none; font:inherit; font-size:.88rem; color:var(--ink); padding:4px 2px; cursor:pointer; text-align:left; border-radius:6px;
+}
+.wb-bar:hover{background:var(--accent-soft)}
+.wb-bar-label{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.wb-bar-track{display:block; height:10px; background:var(--chip); border-radius:999px; overflow:hidden}
+.wb-bar-fill{display:block; height:100%; background:var(--accent); border-radius:999px}
+.wb-bar-n{font-family:"IBM Plex Mono",monospace; text-align:right; color:var(--muted)}
+.wb-stats-note{color:var(--muted); font-size:.84rem; margin-top:12px}
+@media (max-width:760px){ .wb-stats{grid-template-columns:1fr} }
+
+.wb-empty{margin-top:24px; padding:36px 20px; text-align:center; background:var(--card); border:1px dashed var(--line); border-radius:16px}
+.wb-empty p{margin:0 0 14px; color:var(--muted)}
+.wb-empty-small{color:var(--muted); font-size:.86rem}
+
+/* 回到頂端 */
+.to-top{
+  position:fixed; right:18px; bottom:18px; z-index:40; width:44px; height:44px; border-radius:50%;
+  border:1px solid var(--line); background:var(--card); color:var(--ink); font-size:1.1rem; cursor:pointer;
+  box-shadow:var(--shadow); opacity:0; pointer-events:none; transition:opacity .2s;
+}
+.to-top.show{opacity:1; pointer-events:auto}
+
+/* hidden 屬性優先於元件本身的 display */
+[hidden]{display:none !important}
+
+/* 卡片整張可點的覆蓋層之上，讓分類徽章仍可點選 */
+.wb-card .wb-badges, .wb-card .links{position:relative; z-index:1}
+.wb-card .tags{margin-top:4px}
+
+/* 以下清單樣式已由後面的規則取代 */
+.wb-table td:not(.wb-td-title){white-space:nowrap}
+.wb-table td[data-label="主題"], .wb-table td[data-label="類型"]{white-space:normal; min-width:6em}
+@media (max-width:760px){ .wb-table td:not(.wb-td-title){white-space:normal} }
+
+/* 複查後的版面修正：清單改為五欄，手機導覽與數字列對齊 */
+.wb-table{line-height:1.6}
+@media (min-width:761px){
+  .wb-table{table-layout:fixed}
+  .wb-table th:nth-child(1){width:39%}
+  .wb-table th:nth-child(2){width:10%}
+  .wb-table th:nth-child(3){width:15%}
+  .wb-table th:nth-child(4){width:21%}
+  .wb-table th:nth-child(5){width:15%}
+  .wb-table td, .wb-table td:not(.wb-td-title), .wb-table td[data-label="類型"]{white-space:normal;min-width:0;overflow-wrap:anywhere;padding:12px 10px}
+  .wb-table th{position:static;padding:10px}
+  .wb-td-title{min-width:0}
+}
+.wb-td-info{display:block;margin-top:6px;color:var(--muted);font-size:.78rem}
+.wb-table .wb-td-title a.wb-td-gh{color:var(--accent);font-weight:500}
+.card h3, .wb-td-title{line-break:strict;word-break:normal;overflow-wrap:break-word}
+#all-works .lead{max-width:none}
+#all-works{padding-top:40px;scroll-margin-top:58px}
+#browse,#works,#about,#community,#contact,#featured-grid{scroll-margin-top:70px}
+@media (max-width:640px){
+  .navtoggle{margin-left:auto;order:1}
+  .topbar #theme-toggle{order:2}
+  .topbar nav.mainnav{max-height:calc(100vh - 58px);overflow-y:auto}
+  .topbar nav.mainnav a.hide-sm{display:block}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:22px 0}
+  .hero .inner{padding:48px 0 44px}
+  .hero .cta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .hero .cta .btn{justify-content:center;padding:10px 8px;text-align:center;font-size:.92rem}
+  section.block{padding-top:48px}
+  #all-works{padding-top:28px}
+  .wb-search{flex:1 1 180px}
+  .wb-searchrow{flex-wrap:nowrap;gap:8px}
+  .wb-clear{padding:8px 10px;font-size:.85rem;white-space:nowrap}
+  .browse-search{flex-wrap:nowrap}
+  .browse-search input{flex:1 1 auto;width:0}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .cat-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .contact-row .btn{max-width:100%;overflow-wrap:anywhere}
+  .wb-panel{padding:14px}
+}
+@media (max-width:350px){
+  .wb-searchrow,.browse-search{flex-wrap:wrap}
+  .wb-search,.browse-search input{flex:1 1 100%;width:100%}
+}
+@media (max-width:760px){
+  .wb-table td::before{flex:0 0 5.6em;white-space:nowrap}
+}
